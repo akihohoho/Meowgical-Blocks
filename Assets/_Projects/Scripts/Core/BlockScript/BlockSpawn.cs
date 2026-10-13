@@ -16,14 +16,14 @@ public class BlockSpawn : MonoBehaviour
             Vector2Int newPos = blockPlacement.pos;
             
             // Setup ID và position
-            newBlock.Initialize(nextId, blockPlacement.blockType, newPos);
-            nextId++;
-            
+            int id = nextId++;
+            newBlock.Initialize(id, blockPlacement.blockType, newPos);
+
             // Đặt vào đúng vị trí trong world
             newBlock.transform.position = GridManager.instance.GridToWorld(newPos);
-            
+
             // Đăng ký cells trên GridManager
-            GridManager.instance.RegisterOccupiedCell(nextId - 1, newBlock.GetOccupiedCells(newPos));
+            GridManager.instance.RegisterOccupiedCell(id, newBlock.GetOccupiedCells(newPos));
 
         }
     }

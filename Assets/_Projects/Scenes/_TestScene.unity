@@ -533,6 +533,8 @@ GameObject:
   - component: {fileID: 1661720708}
   - component: {fileID: 1661720709}
   - component: {fileID: 1661720710}
+  - component: {fileID: 1661720711}
+  - component: {fileID: 1661720712}
   m_Layer: 0
   m_Name: Manager
   m_TagString: Untagged
@@ -625,6 +627,31 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoardSpawn
   boardPrefab: {fileID: 5846078520327285154, guid: 7b495b922502db44d8870f719df2600b, type: 3}
+--- !u!114 &1661720711
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1661720704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 232a49eab215df548adf6bd8b2d31eed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputHandler
+--- !u!114 &1661720712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1661720704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3321deb5a128e86478bcf31f967d23f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DragController
+  inputHandler: {fileID: 1661720711}
 --- !u!1 &1788976271
 GameObject:
   m_ObjectHideFlags: 0

@@ -19,17 +19,19 @@ public class BlockInstance : MonoBehaviour // Dùng để cập nhật vị trí
         this.pos = startPos;
         isActive = true;
 
+        // [FIX nhỏ] Lấy size/distance 1 lần ngoài vòng lặp + sửa dấu ";" bị rớt dòng
+        float size = GridManager.instance.cellSize;
+        Vector2 distance = GridManager.instance.cellDistance;
+
         foreach (Vector2Int offset in dataType.Child)
         {
             GameObject cell =  Instantiate(cellPrefab, transform);
-            float size = GridManager.instance.cellSize;
-            Vector2 distance = GridManager.instance.cellDistance
-                ;
             cell.transform.localPosition = new Vector3(
-                offset.x * size * distance.x, 
+                offset.x * size * distance.x,
                 offset.y * size * distance.y, 0);
-            
-            GridVisual.FitToCell(cell, GridManager.instance.cellSize);
+
+            GridVisual.FitToCell(cell, size);
+            ColorPalette.ApplyColor(cell, dataType.colorType); // [FIX #6] Tô màu cell theo ColorType của block
         }
     }
     
@@ -50,5 +52,15 @@ public class BlockInstance : MonoBehaviour // Dùng để cập nhật vị trí
     {
         isActive = false;
         gameObject.SetActive(false);
+    }
+
+    public void SetGridPos(Vector2Int newPos)
+    {
+        pos = newPos;
+    }
+
+    public void MoveBlock(Vector2 worldPos)
+    {
+        transform.position = worldPos;
     }
 }

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "LevelData", menuName = "Scriptable Objects/LevelData")]
-public class LevelData : ScriptableObje
+public class LevelData : ScriptableObject
 {
     [SerializeField] private int levelNumber;
     [SerializeField] private float timeLimit;
