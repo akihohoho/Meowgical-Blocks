@@ -19,7 +19,7 @@ public class DoorSpawn : MonoBehaviour
             DoorInstance newDoor = newObj.GetComponent<DoorInstance>();
             Vector2Int newPos = doorPlacement.pos;
             
-            newDoor.Initialize(nextId, doorPlacement.doorType, newPos, cellSize, cellDistance);
+            newDoor.Initialize(nextId, doorPlacement.doorType, newPos, doorPlacement.direction, cellSize, cellDistance);
             doorManager.Register(newDoor);
             nextId++;
             // Đặt vào đúng vị trí trong world

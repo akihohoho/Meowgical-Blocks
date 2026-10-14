@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8671362602613548966}
   - component: {fileID: 1276798910263195217}
+  - component: {fileID: 4595035547719208931}
   m_Layer: 0
   m_Name: BlockPref
   m_TagString: Untagged
@@ -47,3 +48,17 @@ MonoBehaviour:
   dataType: {fileID: 0}
   cellPrefab: {fileID: 3687631917306189126, guid: b054598c21b529445b0dcef15a2f9bc7, type: 3}
   isActive: 0
+--- !u!114 &4595035547719208931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4545882971668239418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c3e126aa7eb12b438ee17e8827f9409, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlockEaterEffects
+  duration: 1.7
+  isPlaying: 0

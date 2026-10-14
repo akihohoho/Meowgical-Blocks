@@ -22,6 +22,12 @@ MonoBehaviour:
   - blockType: {fileID: 11400000, guid: 5dc7db647a7a483429a5cfeed4bbd23c, type: 2}
     pos: {x: 3, y: 2}
   doorList:
-  - pos: {x: -3, y: 1}
+  - pos: {x: 2, y: -1}
     doorType: {fileID: 11400000, guid: 35ffdd626fa16a247ad8527272999e0c, type: 2}
-    direction: 1
+    direction: 2
+  - pos: {x: 5, y: 2}
+    doorType: {fileID: 11400000, guid: 93a84240306c5504cbc459611d8181d4, type: 2}
+    direction: 4
+  - pos: {x: 0, y: -1}
+    doorType: {fileID: 11400000, guid: 5b7206ec1f35b18409d9c2002ad18f3f, type: 2}
+    direction: 2

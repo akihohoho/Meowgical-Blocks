@@ -14,12 +14,7 @@ public class DoorManager : MonoBehaviour
 
         return null;
     }
-    public bool CanEnterDoor(Vector2Int cell, ColorType color)
-    {
-        DoorInstance doorIns = FindDoorAt(cell);
-        if (doorIns == null) return false;
-        return color == doorIns.ColorType;
-    }
+
     public void Register(DoorInstance door)
     {
         doorList.Add(door);

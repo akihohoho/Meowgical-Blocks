@@ -1,9 +1,10 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class DragController : MonoBehaviour
 {
     [SerializeField]private InputHandler inputHandler;
-    [SerializeField] private DoorManager doorManager;
+    [SerializeField] private PlacementRule placementRule;
     private BlockInstance selectedBlock;
     private Vector2Int dragOffset;
     private Vector2Int targetCell;
@@ -70,47 +71,22 @@ public class DragController : MonoBehaviour
         HorizontalStep();
         VerticalStep();
         selectedBlock.MoveBlock(GridManager.instance.GridToWorld(selectedBlock.Pos));
-    }
-    public bool CanPlace(Vector2Int pos)
-    {
-        foreach(Vector2Int cell in selectedBlock.GetOccupiedCells(pos))
-        {
-            if (CheckBound(cell))
-            {
-                if (CheckBlockCell(cell)) return false;
-            }
-            else
-            {
-                if (!doorManager.CanEnterDoor(cell, selectedBlock.ColorType)) return false;
-            }
-        }
-        return true;
-    }
 
+        if (placementRule.IsInDoor(selectedBlock))
+        {
+            selectedBlock.GetComponent<BlockEaterEffects>().Play();
+            selectedBlock = null;
+        }
+    }
     // Xem xem là step liền kề có bị occupied hay chưa? (Áp dụng khi drag Block)
     public bool CheckStep(Vector2Int step)
     {
         Vector2Int newStep = selectedBlock.Pos + step;
 
-        if (!CanPlace(newStep)) return false;
+        if (!placementRule.CanPlace(selectedBlock, newStep)) return false;
         
         selectedBlock.SetGridPos(newStep);
         return true;
-    }
-    
-    public bool CheckBound(Vector2Int pos)
-    {
-        if(GridManager.instance.IsInsideTheBoard(pos)) return true;
-        return false;
-    }
-    public bool CheckBlockCell(Vector2Int pos)
-    {
-        if (GridManager.instance.IsOccupied(pos))
-        {
-            Debug.Log("Đã có block khác chiếm chỗ!!!");
-            return true;
-        }
-        return false;
     }
 
     private void HorizontalStep()
