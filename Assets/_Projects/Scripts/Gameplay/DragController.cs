@@ -3,6 +3,7 @@ using UnityEngine;
 public class DragController : MonoBehaviour
 {
     [SerializeField]private InputHandler inputHandler;
+    [SerializeField] private DoorManager doorManager;
     private BlockInstance selectedBlock;
     private Vector2Int dragOffset;
     private Vector2Int targetCell;
@@ -74,12 +75,18 @@ public class DragController : MonoBehaviour
     {
         foreach(Vector2Int cell in selectedBlock.GetOccupiedCells(pos))
         {
-            if (!CheckBound(cell)) return false;
-            if (CheckBlockCell(cell)) return false;
+            if (CheckBound(cell))
+            {
+                if (CheckBlockCell(cell)) return false;
+            }
+            else
+            {
+                if (!doorManager.CanEnterDoor(cell, selectedBlock.ColorType)) return false;
+            }
         }
-
         return true;
     }
+
     // Xem xem là step liền kề có bị occupied hay chưa? (Áp dụng khi drag Block)
     public bool CheckStep(Vector2Int step)
     {

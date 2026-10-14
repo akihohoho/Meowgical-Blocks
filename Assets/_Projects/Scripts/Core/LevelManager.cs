@@ -4,9 +4,9 @@ using UnityEngine;
 
 public class LevelManager : MonoBehaviour
 {
-    
     //Test
     [SerializeField] private LevelData levelTest;
+    [SerializeField] private DoorManager doorManager;
     
     //Tạo Gameobject trống để gom vào và xóa
     [Header("Object Container")]
@@ -16,11 +16,9 @@ public class LevelManager : MonoBehaviour
     //
     [Header("Object Spawner")]
     [SerializeField] private BoardSpawn boardSpawn;
-    [SerializeField] private BlockSpawn  blockSpawn;
+    [SerializeField] private BlockSpawn blockSpawn;
     [SerializeField] private DoorSpawn doorSpawn;
 
-    // [FIX #2] Tự load level test khi vào game
-    // Gọi ở Start (không phải Awake) để chắc chắn GridManager.instance đã được gán trong Awake của nó
     private void Start()
     {
         if (levelTest != null)
@@ -29,12 +27,13 @@ public class LevelManager : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("LevelManager: chưa gán levelTest trong Inspector");
+            Debug.Log("LevelManager: chưa gán levelTest trong Inspector");
         }
     }
 
     public void LoadLevel(LevelData levelData)
     {
+        doorManager.Clear();
         ClearPreLevel();
         GridManager.instance.Initialize(levelData.BoardData); // SetUp board các cell valid
         boardSpawn.SpawnBoard(levelData, boardContainer);

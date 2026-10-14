@@ -18,7 +18,7 @@ public static class GridVisual
         obj.transform.localScale = new Vector3(scaleX, scaleY, 1f);
     }
 
-    // [FIX #5] Scale sprite theo kích thước world bất kỳ (dùng cho door trải dài nhiều cell)
+    //Scale sprite theo kích thước world bất kỳ
     public static void FitToSize(GameObject obj, Vector2 worldSize)
     {
         SpriteRenderer sprite = obj.GetComponent<SpriteRenderer>();

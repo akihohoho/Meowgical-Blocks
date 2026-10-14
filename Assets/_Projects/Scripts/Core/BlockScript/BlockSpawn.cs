@@ -6,6 +6,8 @@ public class BlockSpawn : MonoBehaviour
 
     public void SpawnBlock(LevelData levelData, Transform container)
     {
+        float cellSize = GridManager.instance.cellSize;
+        Vector2 cellDistance = GridManager.instance.cellDistance;
         int nextId = 0;
         // Xử lý Load BlockList
         foreach (BlockPlacement blockPlacement in levelData.BlockList)
@@ -17,7 +19,7 @@ public class BlockSpawn : MonoBehaviour
             
             // Setup ID và position
             int id = nextId++;
-            newBlock.Initialize(id, blockPlacement.blockType, newPos);
+            newBlock.Initialize(id, blockPlacement.blockType, newPos, cellSize, cellDistance);
 
             // Đặt vào đúng vị trí trong world
             newBlock.transform.position = GridManager.instance.GridToWorld(newPos);
