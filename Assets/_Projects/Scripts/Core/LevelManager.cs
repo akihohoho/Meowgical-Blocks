@@ -5,7 +5,10 @@ using UnityEngine;
 public class LevelManager : MonoBehaviour
 {
     //Test
-    [SerializeField] private LevelData levelTest;
+    [SerializeField] private GameManager _gameManager;
+    [SerializeField] private List<LevelData> levels; 
+    private int startIndex = 0;
+    private int currentIndex = 0;
     [SerializeField] private DoorManager doorManager;
     
     //Tạo Gameobject trống để gom vào và xóa
@@ -18,19 +21,17 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private BoardSpawn boardSpawn;
     [SerializeField] private BlockSpawn blockSpawn;
     [SerializeField] private DoorSpawn doorSpawn;
-
-    private void Start()
+    
+    public void LoadLevelByIndex(int index)
     {
-        if (levelTest != null)
+        if (index < 0 || index >= levels.Count)
         {
-            LoadLevel(levelTest);
+            Debug.Log("Hết level");
+            return;
         }
-        else
-        {
-            Debug.Log("LevelManager: chưa gán levelTest trong Inspector");
-        }
+        currentIndex = index;
+        LoadLevel(levels[index]);
     }
-
     public void LoadLevel(LevelData levelData)
     {
         doorManager.Clear();
@@ -39,6 +40,18 @@ public class LevelManager : MonoBehaviour
         boardSpawn.SpawnBoard(levelData, boardContainer);
         blockSpawn.SpawnBlock(levelData, blockContainer);
         doorSpawn.SpawnDoor(levelData, doorContainer);
+        
+        _gameManager.StartLevel(levelData);
+    }
+    
+    public void NextLevel()
+    {
+        LoadLevelByIndex(currentIndex + 1);
+    }
+    
+    public void RestartLevel()
+    {
+        LoadLevelByIndex(currentIndex);
     }
 
     private void ClearPreLevel()

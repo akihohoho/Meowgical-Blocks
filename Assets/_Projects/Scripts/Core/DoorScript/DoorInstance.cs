@@ -8,11 +8,13 @@ public class DoorInstance : MonoBehaviour
     private Direction direction;
     [SerializeField] private DoorDataSO doorData;
     [SerializeField] private GameObject doorPref;
+    [SerializeField] private GameObject catPref;
     private List<Vector2Int> cell = new List<Vector2Int>();  
 
     public int ID => id;
     public Vector2Int Pos => pos;
     public List<Vector2Int> Cell => cell;
+
     public DoorDataSO DoorData => doorData;
     public ColorType ColorType => doorData.Color;
     public Direction Direction => direction;
@@ -41,6 +43,7 @@ public class DoorInstance : MonoBehaviour
         }
     }
     // Tạo đúng 1 hình, đặt giữa các ô của cửa và phóng to cho vừa kích thước cửa
+    
     private void BuildVisual(float cellSize, Vector2 cellDistance)
     {
         GameObject door = Instantiate(doorPref, transform);
@@ -53,7 +56,7 @@ public class DoorInstance : MonoBehaviour
             height *= 0.5f;
         }
         else width *= 0.5f;
-        
+
         float x = (doorData.Size.x - 1) * 0.5f * cellSize * cellDistance.x;
         float y = (doorData.Size.y - 1) * 0.5f * cellSize * cellDistance.y;
 

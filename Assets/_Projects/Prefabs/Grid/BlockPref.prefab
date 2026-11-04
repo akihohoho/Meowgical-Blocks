@@ -60,5 +60,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c3e126aa7eb12b438ee17e8827f9409, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlockEaterEffects
-  duration: 1.7
+  duration: 0.7
   isPlaying: 0

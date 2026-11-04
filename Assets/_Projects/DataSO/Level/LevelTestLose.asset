@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0793ebba6650a8946a60eaaf396b94d5, type: 3}
+  m_Name: LevelTestLose
+  m_EditorClassIdentifier: Assembly-CSharp::LevelData
+  levelNumber: 2
+  timeLimit: 5
+  difficulty: 0
+  boardData: {fileID: 11400000, guid: bdfc5c5a744052548aa22ba01128e401, type: 2}
+  blockList:
+  - blockType: {fileID: 11400000, guid: c700a7d57bf79904e883d47c5ab3079f, type: 2}
+    pos: {x: 2, y: 2}
+  - blockType: {fileID: 11400000, guid: c607f7a968ce23c49af34954e5b73ac7, type: 2}
+    pos: {x: 3, y: 1}
+  - blockType: {fileID: 11400000, guid: 6fb952bee89017f4b8b2df65a07419db, type: 2}
+    pos: {x: 1, y: 4}
+  doorList:
+  - pos: {x: 3, y: -1}
+    doorType: {fileID: 11400000, guid: e5fb297e0c57aab489bb744cb891e11a, type: 2}
+    direction: 2
+  - pos: {x: -1, y: 2}
+    doorType: {fileID: 11400000, guid: c4b91518a6350b2439d138e330113777, type: 2}
+    direction: 3
+  - pos: {x: 5, y: 2}
+    doorType: {fileID: 11400000, guid: c4b91518a6350b2439d138e330113777, type: 2}
+    direction: 4
+  - pos: {x: 0, y: 6}
+    doorType: {fileID: 11400000, guid: 5b7206ec1f35b18409d9c2002ad18f3f, type: 2}
+    direction: 1

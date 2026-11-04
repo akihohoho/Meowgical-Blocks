@@ -6,6 +6,7 @@ public class BlockEaterEffects : MonoBehaviour
     [SerializeField] private float duration = 2f;
 
     [SerializeField]private bool isPlaying = false;
+    public static event Action OnBlockEaten;
     private float timer = 0;
     private Vector3 startScale;
 
@@ -22,6 +23,7 @@ public class BlockEaterEffects : MonoBehaviour
         {
             isPlaying = false;
             GetComponent<BlockInstance>().Deactivate();
+            OnBlockEaten?.Invoke();;
         }
     }
 

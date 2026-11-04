@@ -1,0 +1,663 @@
+fileFormatVersion: 2
+guid: 9287067ee9319344f9ff995809173fd0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8429026606856978121
+    second: you win_0
+  - first:
+      213: 1059335627048515918
+    second: you win_1
+  - first:
+      213: 7990788528998111836
+    second: you win_2
+  - first:
+      213: -8572185652654510788
+    second: you win_3
+  - first:
+      213: 470021683860307655
+    second: you win_4
+  - first:
+      213: -8511598346869477917
+    second: you win_5
+  - first:
+      213: 9125065743156557273
+    second: you win_6
+  - first:
+      213: -250364043404947406
+    second: you win_7
+  - first:
+      213: 706042679174717742
+    second: you win_8
+  - first:
+      213: 3580035495390235393
+    second: you win_9
+  - first:
+      213: 1397546474938856361
+    second: you win_10
+  - first:
+      213: -5549377253097258315
+    second: you win_11
+  - first:
+      213: -5142394440496205692
+    second: you win_12
+  - first:
+      213: -3382370517596727400
+    second: you win_13
+  - first:
+      213: -6942286760935046362
+    second: you win_14
+  - first:
+      213: 8451193287925251404
+    second: you win_15
+  - first:
+      213: 521313437827193340
+    second: you win_16
+  - first:
+      213: -4921017497583980173
+    second: you win_17
+  - first:
+      213: -8208564448699829248
+    second: you win_18
+  - first:
+      213: 6059091024466149643
+    second: you win_19
+  - first:
+      213: -5482037146672774520
+    second: you win_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: you win_0
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 426
+        width: 33
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ceb6004a0be9f470800000000000000
+      internalID: 8429026606856978121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: you win_1
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 457
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e497424e32483be00800000000000000
+      internalID: 1059335627048515918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: you win_2
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 437
+        width: 30
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5ad23284dbf4ee60800000000000000
+      internalID: 7990788528998111836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: you win_3
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 448
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3de3d8f09a790980800000000000000
+      internalID: -8572185652654510788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: you win_4
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 433
+        width: 25
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ce793f2b3ad58600800000000000000
+      internalID: 470021683860307655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: you win_5
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 20
+        width: 350
+        height: 428
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3edea00666ab0e980800000000000000
+      internalID: -8511598346869477917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: you win_6
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 420
+        width: 26
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d5beec52feb2ae70800000000000000
+      internalID: 9125065743156557273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: you win_7
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 429
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2305150aa37868cf0800000000000000
+      internalID: -250364043404947406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: you win_8
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 370
+        width: 25
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e216970731e5cc900800000000000000
+      internalID: 706042679174717742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: you win_9
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 388
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10b4602b057dea130800000000000000
+      internalID: 3580035495390235393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: you win_10
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 326
+        width: 29
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a374db4d15156310800000000000000
+      internalID: 1397546474938856361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: you win_11
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 353
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b241884ac6acf2b0800000000000000
+      internalID: -5549377253097258315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: you win_12
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 265
+        width: 56
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 480b74f708b82a8b0800000000000000
+      internalID: -5142394440496205692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: you win_13
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 321
+        width: 29
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89794ef4fe76f01d0800000000000000
+      internalID: -3382370517596727400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: you win_14
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 262
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 623c19509fa08af90800000000000000
+      internalID: -6942286760935046362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: you win_15
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 265
+        width: 51
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4d33fed48ba84570800000000000000
+      internalID: 8451193287925251404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: you win_16
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 248
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf9d3564fc31c3700800000000000000
+      internalID: 521313437827193340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: you win_17
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 217
+        width: 28
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 371760b98a805bbb0800000000000000
+      internalID: -4921017497583980173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: you win_18
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 215
+        width: 31
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 004b85fef12551e80800000000000000
+      internalID: -8208564448699829248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: you win_19
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 169
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b01001f2f27361450800000000000000
+      internalID: 6059091024466149643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: you win_20
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 172
+        width: 35
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 882c21b9244ebe3b0800000000000000
+      internalID: -5482037146672774520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      you win_0: 8429026606856978121
+      you win_1: 1059335627048515918
+      you win_10: 1397546474938856361
+      you win_11: -5549377253097258315
+      you win_12: -5142394440496205692
+      you win_13: -3382370517596727400
+      you win_14: -6942286760935046362
+      you win_15: 8451193287925251404
+      you win_16: 521313437827193340
+      you win_17: -4921017497583980173
+      you win_18: -8208564448699829248
+      you win_19: 6059091024466149643
+      you win_2: 7990788528998111836
+      you win_20: -5482037146672774520
+      you win_3: -8572185652654510788
+      you win_4: 470021683860307655
+      you win_5: -8511598346869477917
+      you win_6: 9125065743156557273
+      you win_7: -250364043404947406
+      you win_8: 706042679174717742
+      you win_9: 3580035495390235393
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -7,13 +7,15 @@ public static class DoorFitRule
     {
         if (door.ColorType != color) return false;
 
-        int doorLength = GetLength(door.Cell, door.Direction);
-        int blockLength = GetLength(blockCells, door.Direction);
+        Vector2Int doorRange = GetRange(door.Cell, door.Direction);
+        Vector2Int blockRange = GetRange(blockCells, door.Direction);
 
-        return doorLength >= blockLength;
+        // Toàn bộ chiều ngang của block phải nằm gọn trong cửa, không chỉ dài vừa cửa
+        return blockRange.x >= doorRange.x && blockRange.y <= doorRange.y;
     }
 
-    private static int GetLength(List<Vector2Int> cell, Direction direction)
+    // Trả về (min, max) của các ô theo trục dọc theo cửa
+    private static Vector2Int GetRange(List<Vector2Int> cell, Direction direction)
     {
         int min = 999;
         int max = -999;
@@ -27,6 +29,6 @@ public static class DoorFitRule
             if (vec > max) max = vec;
         }
 
-        return max - min + 1;
+        return new Vector2Int(min, max);
     }
 }
