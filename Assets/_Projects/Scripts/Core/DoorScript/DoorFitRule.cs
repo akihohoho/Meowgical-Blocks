@@ -1,21 +1,28 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public static class DoorFitRule 
+public static class DoorFitRule
 {
-    public static bool DoorAccept(DoorInstance door, List<Vector2Int> blockCells, ColorType color)
+    // [SỬA] Nhận RuleDoor thay vì DoorInstance để Level Tool dùng được cùng luật này mà không cần scene
+    public static bool DoorAccept(RuleDoor door, List<Vector2Int> blockCells, ColorType color)
     {
-        if (door.ColorType != color) return false;
+        if (door.Color != color) return false;
 
-        Vector2Int doorRange = GetRange(door.Cell, door.Direction);
+        Vector2Int doorRange = GetRange(door.Cells, door.Direction);
         Vector2Int blockRange = GetRange(blockCells, door.Direction);
 
         // Toàn bộ chiều ngang của block phải nằm gọn trong cửa, không chỉ dài vừa cửa
         return blockRange.x >= doorRange.x && blockRange.y <= doorRange.y;
     }
 
+    // Giữ cách gọi cũ cho code đang dùng DoorInstance
+    public static bool DoorAccept(DoorInstance door, List<Vector2Int> blockCells, ColorType color)
+    {
+        return DoorAccept(new RuleDoor(door.ColorType, door.Direction, door.Cell), blockCells, color);
+    }
+
     // Trả về (min, max) của các ô theo trục dọc theo cửa
-    private static Vector2Int GetRange(List<Vector2Int> cell, Direction direction)
+    private static Vector2Int GetRange(IEnumerable<Vector2Int> cell, Direction direction)
     {
         int min = 999;
         int max = -999;

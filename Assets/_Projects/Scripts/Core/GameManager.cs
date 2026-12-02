@@ -58,6 +58,13 @@ public class GameManager : MonoBehaviour
         OnGameEnd?.Invoke(win);
     }
 
+    // [MỚI] Dừng đếm giờ khi về Home giữa chừng, nếu không đồng hồ vẫn chạy ngầm rồi báo thua
+    public void StopLevel()
+    {
+        isPlaying = false;
+        inputHandler.enabled = false;
+    }
+
     public void Restart()
     {
         levelManager.LoadLevel(currentLevel);

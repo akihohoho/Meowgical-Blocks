@@ -4,33 +4,40 @@ using UnityEngine;
 public class PlacementRule : MonoBehaviour
 {
     [SerializeField] private DoorManager _doorManager;
-    
+
+    // [SỬA] Luật nằm trong GameRules (dùng chung với Level Tool). Lớp này chỉ nối luật với scene
+    private class SceneBoard : IRuleBoard
+    {
+        private readonly DoorManager doorManager;
+
+        public SceneBoard(DoorManager doorManager)
+        {
+            this.doorManager = doorManager;
+        }
+
+        public bool IsInside(Vector2Int cell) => GridManager.instance.IsInsideTheBoard(cell);
+
+        public bool IsOccupied(Vector2Int cell) => GridManager.instance.IsOccupied(cell);
+
+        public bool TryGetDoor(Vector2Int cell, out RuleDoor door)
+        {
+            DoorInstance instance = doorManager.FindDoorAt(cell);
+            door = instance != null ? new RuleDoor(instance.ColorType, instance.Direction, instance.Cell) : default;
+            return instance != null;
+        }
+    }
+
+    private SceneBoard sceneBoard;
+    private SceneBoard Board => sceneBoard ??= new SceneBoard(_doorManager);
+
     public bool CanPlace(BlockInstance selectedBlock, Vector2Int pos)
     {
         List<Vector2Int> blockCells = selectedBlock.GetOccupiedCells(pos);
-        foreach(Vector2Int cell in blockCells)
-        {
-            if (GridManager.instance.IsInsideTheBoard(cell))
-            {
-                if (GridManager.instance.IsOccupied(cell)) return false;
-            }
-            else
-            {
-                DoorInstance doorInstance = _doorManager.FindDoorAt(cell);
-                if (doorInstance == null) return false;
-                if (!DoorFitRule.DoorAccept(doorInstance, blockCells, selectedBlock.ColorType)) return false;
-            }
-        }
-        return true;
+        return GameRules.CanPlace(blockCells, selectedBlock.ColorType, Board);
     }
 
     public bool IsInDoor(BlockInstance block)
     {
-        foreach (Vector2Int blockCells in block.GetOccupiedCells(block.Pos))
-        {
-            if (_doorManager.FindDoorAt(blockCells) != null) return true;
-        }
-
-        return false;
+        return GameRules.TouchesDoor(block.GetOccupiedCells(block.Pos), Board);
     }
 }

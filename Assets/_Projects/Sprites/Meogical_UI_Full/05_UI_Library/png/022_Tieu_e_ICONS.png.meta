@@ -1,0 +1,689 @@
+fileFormatVersion: 2
+guid: 70ad77d5c3a52f146869f884f67480c3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3492554714933033249
+    second: 022_Tieu_e_ICONS_0
+  - first:
+      213: 5010996925077849300
+    second: 022_Tieu_e_ICONS_1
+  - first:
+      213: -319380606824678708
+    second: 022_Tieu_e_ICONS_2
+  - first:
+      213: -5461218361718388663
+    second: 022_Tieu_e_ICONS_3
+  - first:
+      213: 3880195277869295368
+    second: 022_Tieu_e_ICONS_4
+  - first:
+      213: 6001601955913658544
+    second: 022_Tieu_e_ICONS_5
+  - first:
+      213: -1440189328822366735
+    second: 022_Tieu_e_ICONS_6
+  - first:
+      213: -3346927977628292278
+    second: 022_Tieu_e_ICONS_7
+  - first:
+      213: 7563107199241569707
+    second: 022_Tieu_e_ICONS_8
+  - first:
+      213: 1322432504101144975
+    second: 022_Tieu_e_ICONS_9
+  - first:
+      213: 7681638923860443349
+    second: 022_Tieu_e_ICONS_10
+  - first:
+      213: -8293237756544470474
+    second: 022_Tieu_e_ICONS_11
+  - first:
+      213: 7548346541111695912
+    second: 022_Tieu_e_ICONS_12
+  - first:
+      213: -5708979067652136447
+    second: 022_Tieu_e_ICONS_13
+  - first:
+      213: -4360706778256147868
+    second: 022_Tieu_e_ICONS_14
+  - first:
+      213: 962489529427968941
+    second: 022_Tieu_e_ICONS_15
+  - first:
+      213: -3146802434629114723
+    second: 022_Tieu_e_ICONS_16
+  - first:
+      213: -2440690664744517480
+    second: 022_Tieu_e_ICONS_17
+  - first:
+      213: 3700069550661230902
+    second: 022_Tieu_e_ICONS_18
+  - first:
+      213: -8565777987812098023
+    second: 022_Tieu_e_ICONS_19
+  - first:
+      213: 8549006418559212365
+    second: 022_Tieu_e_ICONS_20
+  - first:
+      213: 540681841583379468
+    second: 022_Tieu_e_ICONS_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 022_Tieu_e_ICONS_0
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 24
+        width: 9
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd60dc9bdf3f78fc0800000000000000
+      internalID: -3492554714933033249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 022_Tieu_e_ICONS_1
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 23
+        width: 24
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d407d96723aa8540800000000000000
+      internalID: 5010996925077849300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 022_Tieu_e_ICONS_2
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 23
+        width: 29
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccaf01eb705519bf0800000000000000
+      internalID: -319380606824678708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 022_Tieu_e_ICONS_3
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 24
+        width: 26
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9484fe4b5dad534b0800000000000000
+      internalID: -5461218361718388663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 022_Tieu_e_ICONS_4
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 23
+        width: 23
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8072c8c0c0939d530800000000000000
+      internalID: 3880195277869295368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 022_Tieu_e_ICONS_5
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 19
+        width: 17
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b0f5895e29f94350800000000000000
+      internalID: 6001601955913658544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 022_Tieu_e_ICONS_6
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 23
+        width: 24
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fd0c369f6b630ce0800000000000000
+      internalID: -1440189328822366735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 022_Tieu_e_ICONS_7
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 23
+        width: 29
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4b26a4bcb25d81d0800000000000000
+      internalID: -3346927977628292278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 022_Tieu_e_ICONS_8
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 23
+        width: 29
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba54ef83ded85f860800000000000000
+      internalID: 7563107199241569707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 022_Tieu_e_ICONS_9
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 23
+        width: 23
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f89016e1b593a5210800000000000000
+      internalID: 1322432504101144975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 022_Tieu_e_ICONS_10
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 24
+        width: 24
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d00485f6e9aa9a60800000000000000
+      internalID: 7681638923860443349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 022_Tieu_e_ICONS_11
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 24
+        width: 21
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6323f4b233088ec80800000000000000
+      internalID: -8293237756544470474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 022_Tieu_e_ICONS_12
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 24
+        width: 24
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82ad280bf2d11c860800000000000000
+      internalID: 7548346541111695912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 022_Tieu_e_ICONS_13
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 23
+        width: 23
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 102247219c1a5c0b0800000000000000
+      internalID: -5708979067652136447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 022_Tieu_e_ICONS_14
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 19
+        width: 17
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46a77680a48ab73c0800000000000000
+      internalID: -4360706778256147868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 022_Tieu_e_ICONS_15
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 23
+        width: 24
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da34695a0237b5d00800000000000000
+      internalID: 962489529427968941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 022_Tieu_e_ICONS_16
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 24
+        width: 27
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d94e891bbdf4454d0800000000000000
+      internalID: -3146802434629114723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 022_Tieu_e_ICONS_17
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 23
+        width: 26
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8908a4195cce02ed0800000000000000
+      internalID: -2440690664744517480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 022_Tieu_e_ICONS_18
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 23
+        width: 27
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 631e66b07a9495330800000000000000
+      internalID: 3700069550661230902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 022_Tieu_e_ICONS_19
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 24
+        width: 21
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9108993bd4e302980800000000000000
+      internalID: -8565777987812098023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 022_Tieu_e_ICONS_20
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 23
+        width: 23
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4b91c80b0c24a670800000000000000
+      internalID: 8549006418559212365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 022_Tieu_e_ICONS_21
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 566
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c04d4103543e08700800000000000000
+      internalID: 540681841583379468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      022_Tieu_e_ICONS_0: -3492554714933033249
+      022_Tieu_e_ICONS_1: 5010996925077849300
+      022_Tieu_e_ICONS_10: 7681638923860443349
+      022_Tieu_e_ICONS_11: -8293237756544470474
+      022_Tieu_e_ICONS_12: 7548346541111695912
+      022_Tieu_e_ICONS_13: -5708979067652136447
+      022_Tieu_e_ICONS_14: -4360706778256147868
+      022_Tieu_e_ICONS_15: 962489529427968941
+      022_Tieu_e_ICONS_16: -3146802434629114723
+      022_Tieu_e_ICONS_17: -2440690664744517480
+      022_Tieu_e_ICONS_18: 3700069550661230902
+      022_Tieu_e_ICONS_19: -8565777987812098023
+      022_Tieu_e_ICONS_2: -319380606824678708
+      022_Tieu_e_ICONS_20: 8549006418559212365
+      022_Tieu_e_ICONS_21: 540681841583379468
+      022_Tieu_e_ICONS_3: -5461218361718388663
+      022_Tieu_e_ICONS_4: 3880195277869295368
+      022_Tieu_e_ICONS_5: 6001601955913658544
+      022_Tieu_e_ICONS_6: -1440189328822366735
+      022_Tieu_e_ICONS_7: -3346927977628292278
+      022_Tieu_e_ICONS_8: 7563107199241569707
+      022_Tieu_e_ICONS_9: 1322432504101144975
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

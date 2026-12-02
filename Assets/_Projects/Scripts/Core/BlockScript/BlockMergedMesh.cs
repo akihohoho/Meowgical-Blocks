@@ -8,8 +8,10 @@ public static class BlockMergedMesh
     private const float Border = 48f / 256f;
     private static readonly Vector2 FlatUV = new Vector2(36f / 256f, 1f - 36f / 256f); // 1 điểm trên mặt phẳng, không dính viền và nút
 
-    public static Mesh Build(Sprite sprite, List<Vector2Int> cells, float cellSize, Vector2 cellDistance, Color color)
+    // flatUV: điểm trên ảnh có màu mặt phẳng, dùng để tô chỗ 2 ô liền nhau (mặc định theo ảnh block_cell cũ)
+    public static Mesh Build(Sprite sprite, List<Vector2Int> cells, float cellSize, Vector2 cellDistance, Color color, Vector2? flatUV = null)
     {
+        Vector2 flat = flatUV ?? FlatUV;
         HashSet<Vector2Int> cellSet = new HashSet<Vector2Int>(cells);
         List<Vector3> vertices = new List<Vector3>();
         List<Vector2> uvs = new List<Vector2>();
@@ -37,7 +39,7 @@ public static class BlockMergedMesh
             {
                 for (int row = 0; row < 3; row++)
                 {
-                    GetPatchUV(col, row, joinedX[col], joinedY[row], out Vector2 uvMin, out Vector2 uvMax);
+                    GetPatchUV(col, row, joinedX[col], joinedY[row], flat, out Vector2 uvMin, out Vector2 uvMax);
 
                     int start = vertices.Count;
                     vertices.Add(center + new Vector3(xs[col], ys[row], 0));
@@ -72,13 +74,13 @@ public static class BlockMergedMesh
         return mesh;
     }
 
-    private static void GetPatchUV(int col, int row, bool joinedX, bool joinedY, out Vector2 uvMin, out Vector2 uvMax)
+    private static void GetPatchUV(int col, int row, bool joinedX, bool joinedY, Vector2 flat, out Vector2 uvMin, out Vector2 uvMax)
     {
         // Giáp ô bên cạnh mà phần còn lại không phải viền ngoài -> tô mặt phẳng
         if ((joinedX && (joinedY || row == 1)) || (joinedY && col == 1))
         {
-            uvMin = FlatUV;
-            uvMax = FlatUV;
+            uvMin = flat;
+            uvMax = flat;
             return;
         }
 

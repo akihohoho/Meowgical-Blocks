@@ -12,7 +12,9 @@ public class BoardSpawn : MonoBehaviour
         {
             GameObject boardCell = Instantiate(boardPrefab, container);
             // Xem lại
-            boardCell.GetComponent<SpriteRenderer>().sprite = (cell.x + cell.y) % 2 == 0 ? tileA : tileB;
+            Sprite a = BlockSkin.BoardA != null ? BlockSkin.BoardA : tileA;
+            Sprite b = BlockSkin.BoardB != null ? BlockSkin.BoardB : tileB;
+            boardCell.GetComponent<SpriteRenderer>().sprite = (cell.x + cell.y) % 2 == 0 ? a : b;
             boardCell.transform.position = GridManager.instance.GridToWorld(cell);
             GridVisual.FitToCell(boardCell, GridManager.instance.cellSize);
         }

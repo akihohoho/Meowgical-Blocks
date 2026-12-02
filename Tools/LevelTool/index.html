@@ -1,0 +1,1155 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meowgical Level Tool</title>
+<style>
+  /* Giao diện kiểu phần mềm biên tập: xám trung tính, góc vuông nhẹ, 1 màu nhấn xanh cho trạng thái đang chọn */
+  :root {
+    --bg:#e3e2de; --panel:#f7f7f5; --soft:#ecebe7; --line:#d2d0ca; --text:#1e1e1c; --muted:#6c6a64;
+    --accent:#2d63c8; --accent-soft:#e2eaf8; --ink:#26262a; --ok:#2e8b57; --warn:#b7791f; --err:#c8373f;
+    --font:"Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; background:var(--bg); color:var(--text); font:13px/1.45 var(--font); display:grid; grid-template-rows:42px 1fr; overflow:hidden; }
+
+  button { font:500 13px var(--font); color:var(--text); background:#fff; border:1px solid var(--line); border-radius:4px; height:28px; padding:0 10px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px; white-space:nowrap; }
+  button:hover { background:var(--soft); border-color:#bdbab2; }
+  button:active { background:#e2e0da; }
+  button:disabled { opacity:.4; cursor:default; }
+  button.primary { background:var(--ink); border-color:var(--ink); color:#fff; }
+  button.primary:hover { background:#3a3a40; }
+  button.big { height:32px; padding:0 16px; }
+  button.danger { color:var(--err); }
+  button.small { height:24px; padding:0 8px; font-size:12px; }
+  button.on { background:var(--accent-soft); border-color:var(--accent); color:var(--accent); }
+  input, select, textarea { font:13px var(--font); color:var(--text); background:#fff; border:1px solid var(--line); border-radius:4px; height:28px; padding:0 8px; min-width:0; width:100%; }
+  textarea { height:auto; padding:6px 8px; resize:vertical; }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 2px var(--accent-soft); }
+  input[type=number] { width:64px; text-align:right; font-variant-numeric:tabular-nums; }
+  input[type=checkbox] { width:15px; height:15px; accent-color:var(--accent); }
+
+  /* ---- Thanh trên: tối như thanh tiêu đề phần mềm ---- */
+  header { display:flex; align-items:center; gap:6px; padding:0 10px; background:var(--ink); color:#e8e8e6; }
+  header button { background:transparent; border-color:transparent; color:#e8e8e6; }
+  header button:hover { background:#3a3a40; border-color:#3a3a40; }
+  header button.primary { background:#e8e8e6; border-color:#e8e8e6; color:var(--ink); font-weight:600; }
+  header button.primary:hover { background:#fff; }
+  header button:disabled { opacity:.35; }
+  header .sep { width:1px; height:18px; background:#48484e; margin:0 4px; }
+  .brand { font:600 13px var(--font); letter-spacing:.02em; margin-right:10px; color:#fff; }
+  .brand span { color:#9a9aa0; font-weight:400; }
+  .spacer { flex:1; }
+  .folder { color:#a3a3a8; font-size:12px; }
+
+  .app { display:grid; grid-template-columns:200px 1fr 320px; min-height:0; }
+  aside { background:var(--panel); overflow:auto; min-height:0; }
+  aside.left { border-right:1px solid var(--line); padding:10px 0; display:flex; flex-direction:column; }
+  aside.right { border-left:1px solid var(--line); display:flex; flex-direction:column; }
+  h4 { margin:0 12px 6px; font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+
+  .lv { display:grid; grid-template-columns:24px 1fr auto; gap:6px; align-items:center; width:100%; height:28px; padding:0 12px; cursor:pointer; border-left:3px solid transparent; }
+  .lv:hover { background:var(--soft); }
+  .lv.cur { background:var(--accent-soft); border-left-color:var(--accent); font-weight:600; }
+  .lv .n { color:var(--muted); text-align:right; font-variant-numeric:tabular-nums; }
+  .dot { width:8px; height:8px; border-radius:50%; display:inline-block; flex:none; }
+  .dot.ok { background:var(--ok); } .dot.warn { background:var(--warn); } .dot.err { background:var(--err); } .dot.dirty { background:#9a9890; }
+  .lv-actions { display:flex; gap:4px; flex-wrap:wrap; margin:10px 12px 0; }
+
+  /* ---- Giữa: thanh bước dạng tab + bàn ---- */
+  .center { display:grid; grid-template-rows:auto 1fr; min-width:0; min-height:0; }
+  .steps { display:flex; gap:0; padding:0 12px; background:var(--panel); border-bottom:1px solid var(--line); overflow-x:auto; }
+  .step { height:36px; border:none; border-radius:0; background:transparent; padding:0 12px; gap:6px; color:var(--muted); border-bottom:2px solid transparent; }
+  .step:hover { background:transparent; color:var(--text); }
+  .step b { font-weight:500; font-size:11px; color:#9a9890; font-variant-numeric:tabular-nums; }
+  .step.on { color:var(--text); font-weight:600; border-bottom-color:var(--ink); background:transparent; }
+  .step.on b { color:var(--text); }
+  .stage { position:relative; min-height:0; }
+  #board { position:absolute; inset:0; width:100%; height:100%; }
+  .welcome { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:18px 20px; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+  .welcome .card { width:360px; display:flex; flex-direction:column; gap:12px; }
+  .welcome h2 { margin:0; font:600 16px var(--font); }
+  .tip { position:absolute; left:50%; bottom:12px; transform:translateX(-50%); background:var(--ink); color:#fff; padding:5px 12px; border-radius:4px; font-size:12px; white-space:nowrap; }
+
+  /* ---- Phải: bảng thuộc tính ---- */
+  .panel { padding:12px 14px; display:flex; flex-direction:column; gap:10px; }
+  .panel h3 { margin:0 -14px; padding:0 14px 10px; font:600 13px var(--font); border-bottom:1px solid var(--line); }
+  .guide { color:var(--muted); font-size:12px; border-left:2px solid var(--line); padding:2px 0 2px 10px; }
+  .row { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .f { display:grid; grid-template-columns:104px 1fr; gap:8px; align-items:center; }
+  .f > span { color:var(--muted); font-size:12px; }
+  .f small { display:block; color:var(--warn); font-size:11px; }
+  .sides { display:grid; grid-template-columns:auto auto auto; gap:4px 6px; align-items:center; justify-content:start; }
+  .sides span { color:var(--muted); font-size:12px; width:50px; }
+  .seg { display:flex; border:1px solid var(--line); border-radius:4px; overflow:hidden; background:#fff; }
+  .seg button { flex:1; height:26px; border:none; border-radius:0; background:transparent; }
+  .seg button + button { border-left:1px solid var(--line); }
+  .seg button.on { background:var(--ink); color:#fff; }
+  .swatches { display:grid; grid-template-columns:repeat(10,1fr); gap:4px; }
+  .swatch { aspect-ratio:1; border-radius:3px; cursor:pointer; border:1px solid rgba(0,0,0,.15); }
+  .swatch.on { outline:2px solid var(--ink); outline-offset:2px; }
+  .shapes { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; }
+  .shape { height:44px; padding:0; background:#fff; }
+  .shape.on { border-color:var(--accent); background:var(--accent-soft); }
+  .custom { display:grid; grid-template-columns:repeat(5,22px); gap:3px; }
+  .custom div { width:22px; height:22px; background:#fff; border:1px solid var(--line); border-radius:3px; cursor:pointer; }
+  .custom div.on { background:var(--ink); border-color:var(--ink); }
+  .sub { background:#fff; border:1px solid var(--line); border-radius:4px; padding:10px; display:flex; flex-direction:column; gap:8px; }
+  .item { display:flex; gap:8px; align-items:center; padding:4px 6px; border-radius:3px; cursor:pointer; background:#fff; border:1px solid var(--line); }
+  .item.on { border-color:var(--accent); background:var(--accent-soft); }
+  .item .sw { width:12px; height:12px; border-radius:2px; }
+  .issue { display:flex; gap:8px; padding:5px 6px; border-radius:3px; font-size:12px; }
+  .issue:hover { background:var(--soft); }
+  .issue .dot { margin-top:5px; }
+  .muted { color:var(--muted); font-size:12px; }
+  .status { font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Meowgical <span>Level Tool</span></div>
+  <button id="btnOpenDir" title="Mở thư mục chứa các file JSON level (Chrome/Edge)">Mở thư mục</button>
+  <button id="btnImport" title="Mở thêm file JSON lẻ">Mở file</button>
+  <button id="btnExport" title="Tải file JSON của level đang mở">Tải JSON</button>
+  <input id="fileInput" type="file" accept=".json" multiple hidden>
+  <span class="sep"></span>
+  <button id="btnUndo" title="Undo (Ctrl+Z)">↶ Undo</button>
+  <button id="btnRedo" title="Redo (Ctrl+Y)">↷ Redo</button>
+  <span class="sep"></span>
+  <button id="btnSave" class="primary" title="Lưu các level đã sửa vào thư mục (Ctrl+S)">Lưu  Ctrl+S</button>
+  <div class="spacer"></div>
+  <span class="folder" id="folder">Chưa chọn thư mục lưu</span>
+</header>
+
+<div class="app">
+  <aside class="left">
+    <h4>Level</h4>
+    <div id="levelList"></div>
+    <div class="lv-actions">
+      <button class="small" id="btnNewSide" title="Tạo level mới">+ Mới</button>
+      <button class="small" id="btnDup" title="Nhân bản level đang mở">Nhân bản</button>
+      <button class="small" id="btnUp" title="Đưa lên">▲</button>
+      <button class="small" id="btnDown" title="Đưa xuống">▼</button>
+      <button class="small danger" id="btnDelete" title="Xóa level">Xóa</button>
+    </div>
+  </aside>
+
+  <section class="center">
+    <div class="steps" id="steps"></div>
+    <div class="stage" id="stage">
+      <canvas id="board"></canvas>
+      <div class="welcome" id="welcome"></div>
+      <div class="tip" id="tip"></div>
+    </div>
+  </section>
+
+  <aside class="right" id="right"></aside>
+</div>
+
+<script>
+"use strict";
+// ================= Hằng số khớp với game =================
+const COLORS = { Red:[231,76,60], Yellow:[241,196,15], Orange:[230,126,34], LightBlue:[93,173,226], DarkBlue:[40,70,160],
+  LightGreen:[130,224,120], DarkGreen:[30,130,76], Purple:[142,68,173], Pink:[255,130,190], Cyan:[0,210,220] };
+const COLOR_NAMES = Object.keys(COLORS);
+const DIFFICULTIES = ["Easy", "Hard", "SuperHard"];
+const AXES = ["Free", "Horizontal", "Vertical"];
+const UNLOCK = { Arrow:7, Layer:15, Ice:25, Magic:35, KeyLock:45 };
+const PRESETS = [
+  [[0,0]], [[0,0],[1,0]], [[0,0],[1,0],[2,0]], [[0,0],[1,0],[2,0],[3,0]], [[0,0],[1,0],[0,1],[1,1]],
+  [[0,0],[1,0],[0,1]], [[0,0],[1,0],[0,1],[0,2]], [[0,0],[1,0],[1,1],[1,2]], [[0,0],[1,0],[2,0],[1,1]],
+  [[0,0],[1,0],[1,1],[2,1]], [[1,0],[2,0],[0,1],[1,1]], [[0,0],[1,0],[2,0],[0,1],[2,1]], [[1,0],[0,1],[1,1],[2,1],[1,2]]
+].map(s => s.map(([x,y]) => ({x,y})));
+// Các bước tạo level, mỗi bước 1 chế độ bấm trên bàn
+const STEPS = [
+  ["board", "Bàn"], ["blocked", "Ô chặn"], ["blocks", "Khối"], ["doors", "Cửa"], ["info", "Thông tin & kiểm tra"], ["play", "Chơi thử"]
+];
+const SIDES = { Top: "Up", Bottom: "Down", Left: "Left", Right: "Right" };
+
+// ================= Trạng thái =================
+const state = {
+  dir: null, levels: [], cur: -1, step: "board", place: true, paint: true, color: "Red", shape: PRESETS[2], doorLen: 2,
+  doorSide: "Bottom", doorStart: 0, sel: null, undo: [], redo: [], custom: new Set(), focusIssue: null, tip: ""
+};
+const key = c => c.x + "," + c.y;
+const add = (a, b) => ({ x: a.x + b.x, y: a.y + b.y });
+const level = () => state.levels[state.cur]?.data;
+
+function normalize(cells) {
+  const minX = Math.min(...cells.map(c => c.x)), minY = Math.min(...cells.map(c => c.y));
+  const seen = new Set(), out = [];
+  for (const c of cells) { const n = { x: c.x - minX, y: c.y - minY }; if (!seen.has(key(n))) { seen.add(key(n)); out.push(n); } }
+  return out.sort((a, b) => a.y - b.y || a.x - b.x);
+}
+const shapeKey = cells => normalize(cells).map(key).join(";");
+const rotate = cells => normalize(cells.map(c => ({ x: c.y, y: -c.x })));
+const flip = cells => normalize(cells.map(c => ({ x: -c.x, y: c.y })));
+const blockCells = b => b.cells.map(c => add(b.pos, c));
+function doorCells(d) {
+  const step = d.direction === "Up" || d.direction === "Down" ? { x: 1, y: 0 } : { x: 0, y: 1 };
+  return Array.from({ length: d.length }, (_, i) => ({ x: d.pos.x + step.x * i, y: d.pos.y + step.y * i }));
+}
+function today() { const d = new Date(); return String(d.getDate()).padStart(2, "0") + String(d.getMonth() + 1).padStart(2, "0") + String(d.getFullYear()).slice(2); }
+function newLevel(name, w, h, number) {
+  return { version: 1, name, levelNumber: number, timeLimit: 300, difficulty: "Easy",
+    maker: "", date: today(), revision: "01", note: "",
+    board: { width: w, height: h, blocked: [] }, blocks: [], doors: [] };
+}
+function blankBlock(color, cells, pos) {
+  return { color, cells: normalize(cells), pos, arrowAxis: "Free", hasLayer: false, innerColor: color,
+    iceCount: 0, isMagic: false, isKey: false, lockCount: 0 };
+}
+// Bổ sung trường còn thiếu khi đọc file. maker/date/revision/note chỉ để quản lý, game bỏ qua
+function sanitize(d) {
+  d.version = 1; d.board = d.board || { width: 5, height: 6, blocked: [] }; d.board.blocked = d.board.blocked || [];
+  d.blocks = (d.blocks || []).map(b => Object.assign(blankBlock(b.color || "Red", b.cells || [{x:0,y:0}], b.pos || {x:0,y:0}), b, { cells: normalize(b.cells || [{x:0,y:0}]) }));
+  d.doors = (d.doors || []).map(x => Object.assign({ color: "Red", direction: "Down", pos: {x:0,y:-1}, length: 1, isMagic: false, iceCount: 0 }, x));
+  d.timeLimit = d.timeLimit ?? 300; d.difficulty = d.difficulty || "Easy"; d.levelNumber = d.levelNumber ?? 0;
+  d.maker = d.maker || ""; d.date = d.date || ""; d.revision = d.revision || "01"; d.note = d.note || "";
+  return d;
+}
+function isInside(d, c) { return c.x >= 0 && c.y >= 0 && c.x < d.board.width && c.y < d.board.height; }
+function blockedSet(d) { return new Set(d.board.blocked.map(key)); }
+function isValid(d, c, blocked = blockedSet(d)) { return isInside(d, c) && !blocked.has(key(c)); }
+
+// ================= Undo / lưu =================
+function change(fn) {
+  const d = level(); if (!d) return;
+  state.undo.push({ cur: state.cur, json: JSON.stringify(d) }); if (state.undo.length > 200) state.undo.shift();
+  state.redo = [];
+  fn(d);
+  state.levels[state.cur].dirty = true;
+  refresh();
+}
+function undoRedo(from, to) {
+  const snap = from.pop(); if (!snap) return;
+  const entry = state.levels[snap.cur]; if (!entry) return;
+  to.push({ cur: snap.cur, json: JSON.stringify(entry.data) });
+  entry.data = JSON.parse(snap.json); entry.dirty = true; state.cur = snap.cur; state.sel = null;
+  refresh();
+}
+function tip(text) { state.tip = text; $("tip").textContent = text; $("tip").style.display = text ? "" : "none"; }
+
+async function pickDir() {
+  if (!window.showDirectoryPicker) { alert("Trình duyệt này không chọn được thư mục. Hãy mở bằng Chrome hoặc Edge, hoặc dùng nút Tải JSON."); return false; }
+  try { state.dir = await window.showDirectoryPicker({ mode: "readwrite" }); return true; } catch { return false; }
+}
+async function openDir() {
+  if (!(await pickDir())) return;
+  const loaded = [];
+  for await (const [name, handle] of state.dir.entries()) {
+    if (handle.kind !== "file" || !name.toLowerCase().endsWith(".json")) continue;
+    try { loaded.push({ fileName: name, data: sanitize(JSON.parse(await (await handle.getFile()).text())), dirty: false }); }
+    catch (e) { console.warn("Bỏ qua file lỗi", name, e); }
+  }
+  // Giữ lại level đang làm dở chưa lưu, để lần lưu tới ghi vào thư mục vừa chọn
+  state.levels = loaded.concat(state.levels.filter(e => e.dirty && !e.fileName));
+  sortLevels(); state.cur = state.levels.length ? 0 : -1; state.undo = []; state.redo = []; state.sel = null;
+  tip(`Đã mở ${loaded.length} level`); refresh();
+}
+// Chưa có thư mục thì hỏi chọn thư mục lưu trước, không bắt mở lại
+async function save() {
+  if (!state.levels.some(e => e.dirty)) { tip("Không có gì cần lưu"); return; }
+  if (!state.dir && !(await pickDir())) return;
+  let n = 0;
+  for (const entry of state.levels.filter(e => e.dirty)) {
+    const fileName = entry.data.name + ".json";
+    const handle = await state.dir.getFileHandle(fileName, { create: true });
+    const w = await handle.createWritable(); await w.write(JSON.stringify(entry.data, null, 2)); await w.close();
+    if (entry.fileName && entry.fileName !== fileName) { try { await state.dir.removeEntry(entry.fileName); } catch {} }
+    entry.fileName = fileName; entry.dirty = false; n++;
+  }
+  tip(`Đã lưu ${n} level vào thư mục ${state.dir.name}`); refresh();
+}
+function exportCurrent() {
+  const d = level(); if (!d) return;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], { type: "application/json" }));
+  a.download = d.name + ".json"; a.click(); URL.revokeObjectURL(a.href);
+}
+async function importFiles(files) {
+  for (const f of files) {
+    try { state.levels.push({ fileName: null, data: sanitize(JSON.parse(await f.text())), dirty: true }); } catch { tip("Không đọc được " + f.name); }
+  }
+  sortLevels(); if (state.cur < 0 && state.levels.length) state.cur = 0; refresh();
+}
+function sortLevels() {
+  const current = level();
+  state.levels.sort((a, b) => a.data.levelNumber - b.data.levelNumber || a.data.name.localeCompare(b.data.name));
+  if (current) state.cur = state.levels.findIndex(e => e.data === current);
+}
+function nextName() {
+  const names = new Set(state.levels.map(e => e.data.name));
+  for (let i = 1; ; i++) { const n = "Level_" + String(i).padStart(3, "0"); if (!names.has(n)) return n; }
+}
+
+// ================= Bàn: tạo, thêm/bớt hàng cột =================
+const clampSize = v => Math.max(2, Math.min(20, Number(v) || 2));
+function createLevel(w, h) {
+  const number = Math.max(0, ...state.levels.map(e => e.data.levelNumber)) + 1;
+  state.levels.push({ fileName: null, data: newLevel(nextName(), clampSize(w), clampSize(h), number), dirty: true });
+  state.cur = state.levels.length - 1; state.sel = null; state.undo = []; state.redo = [];
+  setStep("blocked");
+  tip("Đã tạo bàn. Bước 2: bấm vào các ô muốn chặn (hoặc bấm Tiếp để bỏ qua)");
+}
+// Dời mọi thứ trên bàn đi (dx, dy) ô
+function shift(d, dx, dy) {
+  d.board.blocked = d.board.blocked.map(c => ({ x: c.x + dx, y: c.y + dy }));
+  d.blocks.forEach(b => { b.pos = { x: b.pos.x + dx, y: b.pos.y + dy }; });
+  d.doors.forEach(x => { x.pos = { x: x.pos.x + dx, y: x.pos.y + dy }; });
+}
+// Thêm (+1) hoặc bớt (-1) 1 hàng/cột ở 1 cạnh. Cửa nằm trên cạnh đó dời theo
+function growSide(side, delta) {
+  change(d => {
+    const w = d.board.width, h = d.board.height;
+    if ((side === "Top" || side === "Bottom") && h + delta < 2) return;
+    if ((side === "Left" || side === "Right") && w + delta < 2) return;
+    if (side === "Top") { d.board.height += delta; d.doors.filter(x => x.direction === "Up").forEach(x => { x.pos.y += delta; }); }
+    if (side === "Right") { d.board.width += delta; d.doors.filter(x => x.direction === "Right").forEach(x => { x.pos.x += delta; }); }
+    if (side === "Bottom") { d.board.height += delta; shift(d, 0, delta); d.doors.filter(x => x.direction === "Down").forEach(x => { x.pos.y -= delta; }); }
+    if (side === "Left") { d.board.width += delta; shift(d, delta, 0); d.doors.filter(x => x.direction === "Left").forEach(x => { x.pos.x -= delta; }); }
+    d.board.blocked = d.board.blocked.filter(c => isInside(d, c));
+  });
+}
+
+// ================= Kiểm tra hợp lệ =================
+function spanFits(cells, door) {
+  const vertical = door.direction === "Up" || door.direction === "Down";
+  const vals = cells.map(c => vertical ? c.x : c.y);
+  return Math.max(...vals) - Math.min(...vals) + 1 <= door.length;
+}
+const inward = dir => ({ Down:{x:0,y:1}, Up:{x:0,y:-1}, Left:{x:1,y:0}, Right:{x:-1,y:0} })[dir] || {x:0,y:0};
+function validate(d) {
+  const issues = [], blocked = blockedSet(d);
+  const push = (sev, msg, cells = []) => issues.push({ sev, msg, cells });
+  const bname = (i, b) => `Khối ${i + 1} (${b.color})`;
+  if (!(d.timeLimit > 0)) push("err", "Hẹn giờ phải lớn hơn 0.");
+  if (d.blocks.length === 0) push("err", "Level chưa có khối nào.");
+  if (d.doors.length === 0) push("err", "Level chưa có cửa nào.");
+
+  const owner = new Map();
+  d.blocks.forEach((b, i) => {
+    const cells = blockCells(b), out = cells.filter(c => !isValid(d, c, blocked));
+    if (out.length) push("err", bname(i, b) + ": có ô nằm ngoài bàn hoặc trên ô chặn.", out);
+    for (const c of cells) {
+      if (owner.has(key(c))) push("err", `${bname(i, b)} chồng lên ${bname(owner.get(key(c)), d.blocks[owner.get(key(c))])}.`, [c]);
+      else owner.set(key(c), i);
+    }
+  });
+
+  const doorOwner = new Map();
+  d.doors.forEach((door, i) => {
+    const cells = doorCells(door), name = "Cửa " + (i + 1);
+    const onBoard = cells.filter(c => isValid(d, c, blocked));
+    if (onBoard.length) push("err", name + ": nằm đè lên ô của bàn.", onBoard);
+    const floating = cells.filter(c => !isValid(d, add(c, inward(door.direction)), blocked));
+    if (floating.length) push("err", `${name}: có ô không sát mép bàn.`, floating);
+    for (const c of cells) {
+      if (doorOwner.has(key(c))) push("err", `${name} chồng lên Cửa ${doorOwner.get(key(c)) + 1}.`, [c]);
+      else doorOwner.set(key(c), i);
+    }
+  });
+
+  const checkExit = (b, color, name) => {
+    let doors = d.doors.filter(x => x.color === color);
+    if (b.isMagic) doors = doors.filter(x => x.isMagic);
+    if (!doors.length) { push("err", `${name}: không có cửa ${b.isMagic ? "phép " : ""}màu ${color}.`, blockCells(b)); return; }
+    const fitting = doors.filter(x => spanFits(b.cells, x));
+    if (!fitting.length) { push("err", `${name}: rộng hơn mọi cửa màu ${color}.`, blockCells(b)); return; }
+    if (b.arrowAxis !== "Free") {
+      const ok = fitting.some(x => b.arrowAxis === "Horizontal" ? (x.direction === "Left" || x.direction === "Right") : (x.direction === "Up" || x.direction === "Down"));
+      if (!ok) push("err", `${name}: đi theo trục ${b.arrowAxis} nhưng cửa vừa với nó không nằm trên trục này.`, blockCells(b));
+    }
+  };
+  d.blocks.forEach((b, i) => { checkExit(b, b.color, bname(i, b)); if (b.hasLayer) checkExit(b, b.innerColor, `${bname(i, b)} lớp trong ${b.innerColor}`); });
+
+  const used = new Set(d.blocks.flatMap(b => b.hasLayer ? [b.color, b.innerColor] : [b.color]));
+  d.doors.filter(x => !used.has(x.color)).forEach(x => push("warn", `Cửa màu ${x.color} không có khối nào cùng màu.`, doorCells(x)));
+
+  const exits = d.blocks.length + d.blocks.filter(b => b.hasLayer).length;
+  const sched = (usedMech, name, from) => { if (usedMech && d.levelNumber < from) push("warn", `${name} mở từ level ${from}, level này là ${d.levelNumber}.`); };
+  sched(d.blocks.some(b => b.arrowAxis !== "Free"), "Arrow", UNLOCK.Arrow);
+  sched(d.blocks.some(b => b.hasLayer), "Layer", UNLOCK.Layer);
+  sched(d.blocks.some(b => b.iceCount > 0) || d.doors.some(x => x.iceCount > 0), "Ice", UNLOCK.Ice);
+  sched(d.blocks.some(b => b.isMagic) || d.doors.some(x => x.isMagic), "Magic", UNLOCK.Magic);
+  sched(d.blocks.some(b => b.isKey || b.lockCount > 0), "Key & Lock", UNLOCK.KeyLock);
+  d.blocks.filter(b => b.iceCount > exits - 1).forEach(b => push("err", `Khối băng cần ${b.iceCount} lần thoát nhưng chỉ có ${exits - 1} lần thoát khác.`, blockCells(b)));
+  d.doors.filter(x => x.iceCount > exits).forEach(x => push("err", `Cửa băng cần ${x.iceCount} lần thoát nhưng level chỉ có ${exits}.`, doorCells(x)));
+  if (d.doors.some(x => x.isMagic) && !d.blocks.some(b => b.isMagic)) push("warn", "Có cửa phép nhưng không có khối phép.");
+  const locks = d.blocks.filter(b => b.lockCount > 0), keys = d.blocks.filter(b => b.isKey).length;
+  if (locks.length > 1) push("err", `Mỗi level chỉ được 1 ổ khóa, đang có ${locks.length}.`, locks.flatMap(blockCells));
+  locks.forEach(b => { if (b.lockCount > keys) push("err", `Ổ khóa cần ${b.lockCount} chìa nhưng chỉ có ${keys} khối chìa.`, blockCells(b)); if (b.isKey) push("warn", "Khối vừa bị khóa vừa là chìa.", blockCells(b)); });
+  if (keys > 0 && !locks.length) push("warn", "Có khối chìa nhưng không có ổ khóa.");
+  return issues;
+}
+
+// ================= Vẽ bàn =================
+const canvas = document.getElementById("board"), ctx = canvas.getContext("2d");
+let view = { cs: 40, ox: 0, oy: 0 }, hover = null, drag = null;
+function rgb(name, a = 1, shade = 0) {
+  const c = (COLORS[name] || [255, 0, 255]).map(v => Math.max(0, Math.min(255, Math.round(v * (1 + shade)))));
+  return `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+}
+function layout() {
+  const d = level(), r = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  canvas.width = r.width * dpr; canvas.height = r.height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (!d) return;
+  const cols = d.board.width + 2, rows = d.board.height + 2, availW = r.width - 40, availH = r.height - 70;
+  view.cs = Math.max(14, Math.min(64, Math.floor(Math.min(availW / cols, availH / rows))));
+  view.ox = 20 + (availW - cols * view.cs) / 2; view.oy = 10 + (availH - rows * view.cs) / 2;
+}
+// Lưới game: y hướng lên; canvas: y hướng xuống
+const cellX = x => view.ox + (x + 1) * view.cs;
+const cellY = (d, y) => view.oy + (d.board.height - y) * view.cs;
+function mouseCell(e) {
+  const d = level(); if (!d) return null;
+  const r = canvas.getBoundingClientRect();
+  const x = Math.floor((e.clientX - r.left - view.ox) / view.cs) - 1;
+  const y = d.board.height - Math.floor((e.clientY - r.top - view.oy) / view.cs);
+  return x < -1 || y < -1 || x > d.board.width || y > d.board.height ? null : { x, y };
+}
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function cellBox(d, c, inset) { return [cellX(c.x) + inset, cellY(d, c.y) + inset, view.cs - inset * 2, view.cs - inset * 2]; }
+function fillCell(d, c, color, inset = 1, radius = 5) { const [x, y, w, h] = cellBox(d, c, inset); ctx.fillStyle = color; rr(x, y, w, h, radius); ctx.fill(); }
+function strokeCell(d, c, color, width = 2, inset = 2, dash = null) { const [x, y, w, h] = cellBox(d, c, inset); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash || []); rr(x, y, w, h, 7); ctx.stroke(); ctx.setLineDash([]); }
+function label(d, c, text, color = "#fff", size = 0.34) {
+  ctx.font = `700 ${Math.round(view.cs * size)}px "Segoe UI", sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const x = cellX(c.x) + view.cs / 2, y = cellY(d, c.y) + view.cs / 2 + 1;
+  ctx.lineWidth = 3; ctx.strokeStyle = "rgba(0,0,0,.45)"; ctx.strokeText(text, x, y); ctx.fillStyle = color; ctx.fillText(text, x, y);
+}
+// Vẽ khối thành 1 mảng liền giống trong game
+function drawBlock(d, b, color, alpha = 1) {
+  const cells = blockCells(b), set = new Set(cells.map(key)), inset = Math.max(2, view.cs * 0.06), r = view.cs * 0.18;
+  for (const [fill, dy] of [[rgb(color, alpha, -0.25), 3], [rgb(color, alpha), 0]]) {
+    ctx.fillStyle = fill;
+    for (const c of cells) {
+      const [x, y0, w, h] = cellBox(d, c, inset), y = y0 + dy;
+      rr(x, y, w, h, r); ctx.fill();
+      if (set.has(key(add(c, { x: 1, y: 0 })))) ctx.fillRect(x + w - r, y, inset * 2 + r * 2, h);
+      if (set.has(key(add(c, { x: 0, y: 1 })))) ctx.fillRect(x, y - inset * 2 - r, w, inset * 2 + r * 2);
+    }
+  }
+  ctx.fillStyle = rgb(color, alpha * 0.95, 0.22);
+  for (const c of cells) { const [x, y, w] = cellBox(d, c, inset); ctx.beginPath(); ctx.arc(x + w / 2, y + w / 2, w * 0.23, 0, Math.PI * 2); ctx.fill(); }
+}
+function doorRect(d, door) {
+  const cells = doorCells(door), xs = cells.map(c => cellX(c.x)), ys = cells.map(c => cellY(d, c.y));
+  const vertical = door.direction === "Up" || door.direction === "Down", thick = view.cs * 0.42;
+  let x = Math.min(...xs) + 4, y = Math.min(...ys) + 4, w = Math.max(...xs) - Math.min(...xs) + view.cs - 8, h = Math.max(...ys) - Math.min(...ys) + view.cs - 8;
+  if (vertical) { y += door.direction === "Down" ? 2 : h - thick - 2; h = thick; } else { x += door.direction === "Left" ? w - thick - 2 : 2; w = thick; }
+  return [x, y, w, h, thick];
+}
+function draw() {
+  layout();
+  let d = level();
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  renderWelcome();
+  if (!d) return;
+  const play = state.step === "play" ? state.play : null;
+  if (play) d = { ...d, blocks: play.blocks, doors: play.doors };
+  const blocked = blockedSet(d);
+
+  // Làn cửa quanh bàn: luôn thấy, rõ hơn ở bước Cửa
+  for (let x = -1; x <= d.board.width; x++) for (let y = -1; y <= d.board.height; y++) {
+    const c = { x, y }; if (!doorSide(d, c)) continue;
+    if (state.step === "doors") { fillCell(d, c, "rgba(0,0,0,0.04)", 4, 4); strokeCell(d, c, "rgba(0,0,0,0.35)", 1.2, 4, [4, 3]); }
+  }
+  ctx.fillStyle = "#b9b6ae"; rr(cellX(0) - 7, cellY(d, d.board.height - 1) - 7, d.board.width * view.cs + 14, d.board.height * view.cs + 14, 8); ctx.fill();
+  for (let x = 0; x < d.board.width; x++) for (let y = 0; y < d.board.height; y++) {
+    const c = { x, y };
+    if (!blocked.has(key(c))) fillCell(d, c, (x + y) % 2 ? "#fbfbf9" : "#f0efeb", 1, 3);
+  }
+  // Ô chặn = lỗ khoét trên bàn (giống trong game: không vẽ ô đó), có sọc mờ để dễ nhận ra
+  for (const c of d.board.blocked) {
+    if (!isInside(d, c)) continue;
+    const m = 7, cs = view.cs;
+    let x = cellX(c.x), y = cellY(d, c.y), w = cs, h = cs;
+    if (c.x === 0) { x -= m; w += m; } if (c.x === d.board.width - 1) w += m;
+    if (c.y === d.board.height - 1) { y -= m; h += m; } if (c.y === 0) h += m;
+    ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+    ctx.fillStyle = "#e3e2de"; ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = "rgba(0,0,0,0.13)"; ctx.lineWidth = 2; ctx.beginPath();
+    for (let s = -h; s < w; s += 9) { ctx.moveTo(x + s, y + h); ctx.lineTo(x + s + h, y); }
+    ctx.stroke(); ctx.restore();
+  }
+  // Số hàng/cột giúp đặt đúng vị trí
+  ctx.fillStyle = "#8a877f"; ctx.font = `500 ${Math.max(10, Math.round(view.cs * 0.24))}px "Segoe UI"`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  if (state.step !== "doors") {
+    for (let x = 0; x < d.board.width; x++) ctx.fillText(x, cellX(x) + view.cs / 2, cellY(d, -1) + view.cs / 2);
+    for (let y = 0; y < d.board.height; y++) ctx.fillText(y, cellX(-1) + view.cs / 2, cellY(d, y) + view.cs / 2);
+  }
+
+  d.doors.forEach((door, i) => {
+    const [x, y, w, h, thick] = doorRect(d, door), sel = state.sel?.kind === "door" && state.sel.index === i;
+    ctx.fillStyle = rgb(door.color, 1, -0.25); rr(x, y + 3, w, h, thick / 2); ctx.fill();
+    ctx.fillStyle = rgb(door.color); rr(x, y, w, h, thick / 2); ctx.fill();
+    if (door.isMagic) { ctx.strokeStyle = "#26262a"; ctx.lineWidth = 3; rr(x, y, w, h, thick / 2); ctx.stroke(); }
+    if (sel) { ctx.strokeStyle = "#2d63c8"; ctx.lineWidth = 2.5; rr(x - 4, y - 4, w + 8, h + 8, thick / 2 + 4); ctx.stroke(); }
+    const tag = (door.isMagic ? "✦" : "") + (door.iceCount ? "❄" + door.iceCount : "");
+    if (tag) label(d, doorCells(door)[0], tag, "#fff", 0.3);
+  });
+
+  const counts = new Map();
+  d.blocks.forEach(b => blockCells(b).forEach(c => counts.set(key(c), (counts.get(key(c)) || 0) + 1)));
+  d.blocks.forEach((b, i) => {
+    drawBlock(d, b, b.color);
+    const cells = blockCells(b);
+    if (b.hasLayer) cells.forEach(c => { const [x, y, w] = cellBox(d, c, view.cs * 0.33); ctx.fillStyle = rgb(b.innerColor); rr(x, y, w, w, 4); ctx.fill(); });
+    if (b.iceCount > 0) cells.forEach(c => fillCell(d, c, "rgba(220,245,255,0.6)", 2, 7));
+    cells.forEach(c => { if (counts.get(key(c)) > 1 || !isValid(d, c, blocked)) fillCell(d, c, "rgba(224,68,79,0.55)", 2, 7); });
+    if (!play && state.sel?.kind === "block" && state.sel.index === i) cells.forEach(c => strokeCell(d, c, "#2d63c8", 2.5, 0));
+    const tag = (b.arrowAxis === "Horizontal" ? "↔" : b.arrowAxis === "Vertical" ? "↕" : "") + (b.isMagic ? "✦" : "") + (b.isKey ? "⚿" : "") + (b.lockCount ? "🔒" + b.lockCount : "") + (b.iceCount ? "❄" + b.iceCount : "");
+    if (tag) label(d, cells[0], tag);
+  });
+  if (play) { drawFx(d); return; }
+
+  if (state.focusIssue) state.focusIssue.cells.forEach(c => strokeCell(d, c, "#e0444f", 3, 0));
+  if (drag?.stroke) {
+    if (drag.own) { const b = d.blocks[drag.ext]; drawBlock(d, { cells: blockCells(b).concat(drag.stroke.filter(c => !drag.own.has(key(c)))), pos: { x: 0, y: 0 } }, b.color, 0.85); }
+    else drawBlock(d, { cells: drag.stroke, pos: { x: 0, y: 0 } }, state.color, 0.8);
+    return;
+  }
+  if (hover) {
+    if (state.step === "blocks" && state.paint) { if (canPaint(d, hover)) drawBlock(d, { cells: [{ x: 0, y: 0 }], pos: hover }, state.color, 0.4); }
+    else if (state.step === "blocks" && state.place) drawBlock(d, { cells: state.shape, pos: hover }, state.color, 0.5);
+    else if (state.step === "doors" && state.place) {
+      const side = doorSide(d, hover);
+      if (side) { const door = { pos: hover, direction: side, length: state.doorLen }; const [x, y, w, h, t] = doorRect(d, door); ctx.fillStyle = rgb(state.color, 0.55); rr(x, y, w, h, t / 2); ctx.fill(); }
+    } else if (state.step === "blocked" && isInside(d, hover)) strokeCell(d, hover, "#2d63c8", 2);
+    else strokeCell(d, hover, "rgba(45,99,200,0.5)", 1.5);
+  }
+}
+
+// ================= Thao tác trên bàn =================
+function blockAt(d, c) { for (let i = d.blocks.length - 1; i >= 0; i--) if (blockCells(d.blocks[i]).some(x => x.x === c.x && x.y === c.y)) return i; return -1; }
+function doorAt(d, c) { for (let i = d.doors.length - 1; i >= 0; i--) if (doorCells(d.doors[i]).some(x => x.x === c.x && x.y === c.y)) return i; return -1; }
+// Hướng cửa = phía ngoài bàn: ô bàn nằm ngay trên thì cửa hướng xuống
+function doorSide(d, c) {
+  const blocked = blockedSet(d);
+  if (isValid(d, c, blocked)) return null;
+  if (isValid(d, add(c, {x:0,y:1}), blocked)) return "Down";
+  if (isValid(d, add(c, {x:0,y:-1}), blocked)) return "Up";
+  if (isValid(d, add(c, {x:1,y:0}), blocked)) return "Left";
+  if (isValid(d, add(c, {x:-1,y:0}), blocked)) return "Right";
+  return null;
+}
+// Tách danh sách ô thành các nhóm liền nhau (4 hướng)
+function groups(cells) {
+  const left = new Map(cells.map(c => [key(c), c])), out = [];
+  while (left.size) {
+    const [k0, c0] = left.entries().next().value; left.delete(k0);
+    const g = [c0], queue = [c0];
+    while (queue.length) {
+      const c = queue.pop();
+      for (const n of [{x:1,y:0},{x:-1,y:0},{x:0,y:1},{x:0,y:-1}].map(o => add(c, o)))
+        if (left.has(key(n))) { left.delete(key(n)); g.push(n); queue.push(n); }
+    }
+    out.push(g);
+  }
+  return out;
+}
+// Chuột phải: chỉ xóa đúng ô đó. Ở bước Ô chặn thì bỏ chặn; ở bước khác thì gỡ 1 ô khỏi khối
+// (khối bị đứt đôi thì tách thành các khối riêng, giữ nguyên màu và cơ chế). Ngoài bàn thì xóa cửa.
+function erase(c) {
+  const d = level();
+  if (state.step === "blocked") {
+    if (blockedSet(d).has(key(c))) change(d => toggleBlocked(d, c, false));
+    return;
+  }
+  const bi = blockAt(d, c);
+  if (bi >= 0) {
+    state.sel = null;
+    change(d => {
+      const b = d.blocks[bi], rest = blockCells(b).filter(x => key(x) !== key(c));
+      const parts = groups(rest).map(g => {
+        const min = { x: Math.min(...g.map(p => p.x)), y: Math.min(...g.map(p => p.y)) };
+        return { ...b, cells: normalize(g), pos: min };
+      });
+      d.blocks.splice(bi, 1, ...parts);
+    });
+    return;
+  }
+  const di = doorAt(d, c);
+  if (di >= 0) { state.sel = null; change(d => d.doors.splice(di, 1)); }
+}
+function toggleBlocked(d, c, on) {
+  d.board.blocked = d.board.blocked.filter(x => key(x) !== key(c));
+  if (on) d.board.blocked.push({ ...c });
+}
+function addDoor(pos, direction) {
+  const d = level();
+  state.sel = { kind: "door", index: d.doors.length };
+  change(d => d.doors.push({ color: state.color, direction, pos: { ...pos }, length: state.doorLen, isMagic: false, iceCount: 0 }));
+}
+// ---- Vẽ khối bằng kéo chuột: các ô đi qua liền nhau thành 1 khối ----
+function canPaint(d, c) { return isValid(d, c) && blockAt(d, c) < 0; }
+function extendStroke(d, target) {
+  const stroke = drag.stroke;
+  // Chuột đi nhanh có thể nhảy cóc, nên đi từng ô (ngang trước, dọc sau) từ ô cuối tới ô mới
+  let last = stroke[stroke.length - 1];
+  while (last.x !== target.x || last.y !== target.y) {
+    const next = last.x !== target.x ? { x: last.x + Math.sign(target.x - last.x), y: last.y } : { x: last.x, y: last.y + Math.sign(target.y - last.y) };
+    const prev = stroke[stroke.length - 2];
+    if (prev && prev.x === next.x && prev.y === next.y) stroke.pop(); // Kéo lùi lại thì bỏ ô vừa vẽ
+    else if (stroke.some(s => s.x === next.x && s.y === next.y)) { /* đã có, đi tiếp */ }
+    else if (canPaint(d, next) || drag.own?.has(key(next))) stroke.push(next); // khi kéo dài khối: đi qua được ô của chính khối đó
+    else break; // Gặp ô chặn hoặc khối khác thì dừng
+    last = next;
+  }
+}
+function commitStroke() {
+  const cells = drag.stroke, own = drag.own, bi = drag.ext; drag = null;
+  if (own) {
+    // Kéo dài khối có sẵn: thêm các ô mới vào khối, giữ màu và cơ chế
+    const added = cells.filter(c => !own.has(key(c)));
+    if (!added.length) { refresh(); return; }
+    change(d => {
+      const b = d.blocks[bi], all = blockCells(b).concat(added);
+      b.pos = { x: Math.min(...all.map(c => c.x)), y: Math.min(...all.map(c => c.y)) }; b.cells = normalize(all);
+    });
+    return;
+  }
+  const d = level(), min = { x: Math.min(...cells.map(c => c.x)), y: Math.min(...cells.map(c => c.y)) };
+  state.sel = { kind: "block", index: d.blocks.length };
+  change(d => d.blocks.push(blankBlock(state.color, cells, min)));
+}
+
+canvas.addEventListener("contextmenu", e => e.preventDefault());
+canvas.addEventListener("mousedown", e => {
+  const d = level(), c = mouseCell(e); if (!d || !c) return;
+  if (state.step === "play") { if (e.button === 0) playDown(c); return; }
+  // Chuột phải: gỡ đúng ô đang trỏ (ô khối / ô chặn / cửa), giữ chuột phải kéo để gỡ nhiều
+  if (e.button === 2) { const mark = state.undo.length; erase(c); drag = { erase: true, mark }; return; }
+  if (state.step === "blocked") {
+    if (!isInside(d, c)) return;
+    // Chuột trái chỉ thêm ô chặn (giữ kéo để thêm nhiều), bỏ chặn dùng chuột phải
+    const mark = state.undo.length;
+    if (!blockedSet(d).has(key(c))) change(d => toggleBlocked(d, c, true));
+    drag = { paint: true, mark, last: c }; return;
+  }
+  // Bước Khối: bấm vào khối có sẵn rồi kéo = kéo dài khối đó (Shift + kéo = dời khối)
+  const bi = blockAt(d, c), di = doorAt(d, c);
+  if (bi >= 0 && state.step === "blocks" && !e.shiftKey) {
+    state.sel = { kind: "block", index: bi };
+    drag = { stroke: [c], ext: bi, own: new Set(blockCells(d.blocks[bi]).map(key)) }; refresh(); return;
+  }
+  // Bấm vào khối/cửa có sẵn thì chọn và kéo được, bấm chỗ trống thì đặt mới
+  if (bi >= 0 && state.step !== "doors") { state.sel = { kind: "block", index: bi }; drag = { grab: { x: c.x - d.blocks[bi].pos.x, y: c.y - d.blocks[bi].pos.y }, started: false }; refresh(); return; }
+  if (di >= 0) { state.sel = { kind: "door", index: di }; refresh(); return; }
+  if (state.step === "blocks" && state.paint) {
+    if (canPaint(d, c)) { state.sel = null; drag = { stroke: [c] }; refresh(); }
+  } else if (state.step === "blocks" && state.place) {
+    state.sel = { kind: "block", index: d.blocks.length };
+    change(d => d.blocks.push(blankBlock(state.color, state.shape, { ...c })));
+  } else if (state.step === "doors" && state.place) {
+    const side = doorSide(d, c);
+    if (!side) { tip("Cửa đặt ở các ô viền nét đứt quanh bàn (hoặc ô chặn sát mép bàn)"); return; }
+    addDoor(c, side);
+  } else { state.sel = null; refresh(); }
+});
+canvas.addEventListener("mousemove", e => {
+  const d = level(), c = mouseCell(e);
+  if (state.step === "play") { if (drag?.play !== undefined && c && (e.buttons & 1)) playMove(c); return; }
+  if (d && drag?.erase && c && (e.buttons & 2)) erase(c);
+  if (d && drag && c && (e.buttons & 1)) {
+    if (drag.stroke) { const before = drag.stroke.length; extendStroke(d, c); if (drag.stroke.length !== before) draw(); }
+    else if (drag.grab && state.sel?.kind === "block") {
+      const i = state.sel.index, b = d.blocks[i], target = { x: c.x - drag.grab.x, y: c.y - drag.grab.y };
+      if (target.x !== b.pos.x || target.y !== b.pos.y) {
+        // Dời khối giống trong game: không ra khỏi khung bàn, không đè ô chặn/khối khác.
+        // Riêng khối đang nằm sai chỗ sẵn thì cho dời tự do để sửa.
+        const free = !canStand(d, d.blocks, i, b.pos), before = { ...b.pos };
+        const snap = JSON.stringify(d);
+        if (free) b.pos = target; else slide(d, d.blocks, i, target, () => false);
+        if (b.pos.x !== before.x || b.pos.y !== before.y) {
+          if (!drag.started) { state.undo.push({ cur: state.cur, json: snap }); state.redo = []; drag.started = true; } // 1 lần kéo = 1 bước Undo
+          state.levels[state.cur].dirty = true; refresh();
+        }
+      }
+    } else if (drag.paint && (c.x !== drag.last.x || c.y !== drag.last.y)) {
+      // Đi từng ô từ ô trước tới ô mới để chuột kéo nhanh không bị sót ô
+      let p = drag.last, changed = false;
+      while (p.x !== c.x || p.y !== c.y) {
+        p = p.x !== c.x ? { x: p.x + Math.sign(c.x - p.x), y: p.y } : { x: p.x, y: p.y + Math.sign(c.y - p.y) };
+        if (isInside(d, p) && !blockedSet(d).has(key(p))) {
+          if (state.undo.length === drag.mark) change(() => {}); // cả lần kéo = 1 bước Undo
+          toggleBlocked(d, p, true); changed = true;
+        }
+      }
+      drag.last = c;
+      if (changed) { state.levels[state.cur].dirty = true; refresh(); }
+    }
+  }
+  if (c?.x !== hover?.x || c?.y !== hover?.y) { hover = c; draw(); }
+});
+window.addEventListener("mouseup", () => {
+  if (drag?.play !== undefined) { playUp(); return; }
+  if (drag?.stroke) { commitStroke(); return; }
+  // Xóa nhiều khối trong 1 lần kéo chuột phải = 1 bước Undo
+  if (drag?.erase && state.undo.length > drag.mark + 1) { state.undo.splice(drag.mark + 1); refresh(); }
+  drag = null;
+});
+canvas.addEventListener("mouseleave", () => { hover = null; draw(); });
+
+function selectedBlock() { const d = level(); return state.sel?.kind === "block" ? d?.blocks[state.sel.index] : null; }
+function selectedDoor() { const d = level(); return state.sel?.kind === "door" ? d?.doors[state.sel.index] : null; }
+function reshape(fn) { const b = selectedBlock(); if (b) change(() => { b.cells = fn(b.cells); }); }
+function setStep(s) { if (s === "play") startPlay(); else state.play = null; state.step = s; state.place = true; state.tip = ""; if (s !== "blocks" && s !== "doors") state.sel = null; refresh(); }
+
+document.addEventListener("keydown", e => {
+  if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+  const k = e.key.toLowerCase(), mod = e.ctrlKey || e.metaKey;
+  if (state.step === "play") {
+    if (mod && k === "z") { e.preventDefault(); playUndo(); }
+    else if (!mod && /^[1-6]$/.test(k)) setStep(STEPS[Number(k) - 1][0]);
+    else if (!mod && k === "r") startPlay(true);
+    return;
+  }
+  if (mod && k === "z") { e.preventDefault(); undoRedo(state.undo, state.redo); return; }
+  if (mod && k === "y") { e.preventDefault(); undoRedo(state.redo, state.undo); return; }
+  if (mod && k === "s") { e.preventDefault(); save(); return; }
+  if (mod) return;
+  const b = selectedBlock();
+  const moves = { arrowleft:{x:-1,y:0}, arrowright:{x:1,y:0}, arrowup:{x:0,y:1}, arrowdown:{x:0,y:-1} };
+  if (k === "r") reshape(rotate);
+  else if (k === "f") reshape(flip);
+  else if (moves[k] && b) { e.preventDefault(); change(() => { b.pos = add(b.pos, moves[k]); }); }
+  else if ((k === "delete" || k === "backspace") && state.sel) {
+    const s = state.sel; state.sel = null; change(d => (s.kind === "block" ? d.blocks : d.doors).splice(s.index, 1));
+  } else if (k === "escape") { state.sel = null; refresh(); }
+  else if (/^[1-6]$/.test(k) && level()) setStep(STEPS[Number(k) - 1][0]);
+});
+
+
+// ================= Chơi thử (không sửa level) =================
+// Luật cơ bản như game: kéo khối trượt từng ô, không qua khung bàn/ô chặn/khối khác.
+// Khối chạm cửa cùng màu và nằm gọn trong bề ngang cửa thì đi ra và biến mất.
+const outward = dir => { const v = inward(dir); return { x: -v.x, y: -v.y }; };
+function canStand(d, blocks, i, pos) {
+  const blocked = blockedSet(d), taken = new Set();
+  blocks.forEach((b, j) => { if (j !== i) blockCells(b).forEach(c => taken.add(key(c))); });
+  return blocks[i].cells.every(c => { const p = add(pos, c); return isValid(d, p, blocked) && !taken.has(key(p)); });
+}
+// Trượt khối i về phía target, mỗi lần 1 ô; ưu tiên trục còn xa hơn, bị chặn thì thử trục kia.
+// onStep() trả true để dừng (vd. khối đã ra cửa).
+function slide(d, blocks, i, target, onStep) {
+  const b = blocks[i];
+  for (let guard = 0; guard < 200; guard++) {
+    const dx = target.x - b.pos.x, dy = target.y - b.pos.y;
+    if (!dx && !dy) return;
+    const tryX = dx ? { x: b.pos.x + Math.sign(dx), y: b.pos.y } : null, tryY = dy ? { x: b.pos.x, y: b.pos.y + Math.sign(dy) } : null;
+    const order = Math.abs(dx) >= Math.abs(dy) ? [tryX, tryY] : [tryY, tryX];
+    const next = order.find(p => p && canStand(d, blocks, i, p));
+    if (!next) return;
+    b.pos = next;
+    if (onStep()) return;
+  }
+}
+// Cửa mà khối b đang chạm và đi ra được (cùng màu, nằm gọn trong bề ngang cửa, không bị băng/khóa)
+function exitDoor(b, doors) {
+  if (b.lockCount > 0) return null;
+  const cells = blockCells(b);
+  for (const door of doors) {
+    if (door.color !== b.color || door.iceCount > 0 || (b.isMagic && !door.isMagic)) continue;
+    const dc = new Set(doorCells(door).map(key)), out = outward(door.direction);
+    if (!cells.some(c => dc.has(key(add(c, out))))) continue;
+    const vertical = door.direction === "Up" || door.direction === "Down";
+    const vals = cells.map(c => vertical ? c.x : c.y), start = vertical ? door.pos.x : door.pos.y;
+    if (Math.min(...vals) >= start && Math.max(...vals) <= start + door.length - 1) return door;
+  }
+  return null;
+}
+function startPlay(reset) {
+  const d = level(); if (!d) return;
+  const copy = JSON.parse(JSON.stringify({ blocks: d.blocks, doors: d.doors }));
+  copy.blocks.forEach(b => { b.ice0 = b.iceCount; b.lock0 = b.lockCount; });
+  copy.doors.forEach(x => { x.ice0 = x.iceCount; });
+  state.play = { level: d, blocks: copy.blocks, doors: copy.doors, exits: 0, keys: 0, moves: 0, start: performance.now(),
+    history: [], anims: [], parts: [], won: false, lost: false };
+  drag = null;
+  if (reset) refresh();
+}
+function playSnapshot(p) { return JSON.stringify({ blocks: p.blocks, doors: p.doors, exits: p.exits, keys: p.keys, moves: p.moves }); }
+function playUndo() {
+  const p = state.play; if (!p || !p.history.length || p.anims.length || p.lost) return;
+  Object.assign(p, JSON.parse(p.history.pop()), { won: false }); refresh();
+}
+function updateCounters(p) {
+  p.blocks.forEach(b => { b.iceCount = Math.max(0, b.ice0 - p.exits); b.lockCount = Math.max(0, b.lock0 - p.keys); });
+  p.doors.forEach(x => { x.iceCount = Math.max(0, x.ice0 - p.exits); });
+}
+const playLevel = p => ({ ...level(), blocks: p.blocks, doors: p.doors });
+function playDown(c) {
+  const p = state.play; if (!p || p.won || p.lost) return;
+  const d = playLevel(p), i = blockAt(d, c); if (i < 0) return;
+  const b = p.blocks[i];
+  if (b.iceCount > 0) { burst(blockCells(b), "#bfe9ff", 4, 0.6); tip(`Khối đang đóng băng: cần thêm ${b.iceCount} lần thoát nữa`); kickFx(); return; }
+  drag = { play: i, grab: { x: c.x - b.pos.x, y: c.y - b.pos.y }, from: { ...b.pos }, snap: playSnapshot(p) };
+}
+function playMove(c) {
+  const p = state.play, i = drag.play, b = p.blocks[i]; if (!b) return;
+  const d = playLevel(p);
+  const target = { x: c.x - drag.grab.x, y: c.y - drag.grab.y };
+  if (b.arrowAxis === "Horizontal") target.y = b.pos.y; else if (b.arrowAxis === "Vertical") target.x = b.pos.x;
+  const before = { ...b.pos };
+  slide(d, p.blocks, i, target, () => { const door = exitDoor(b, p.doors); if (door) { doExit(p, i, door); return true; } return false; });
+  if (!drag) return;
+  // Khối nằm sát cửa sẵn: kéo về phía cửa thì đi ra luôn
+  const door = exitDoor(b, p.doors);
+  if (door) { const o = outward(door.direction); if ((target.x - b.pos.x) * o.x + (target.y - b.pos.y) * o.y > 0) { doExit(p, i, door); return; } }
+  if (b.pos.x !== before.x || b.pos.y !== before.y) draw();
+}
+function playUp() {
+  const p = state.play, b = p?.blocks[drag.play];
+  if (b && (b.pos.x !== drag.from.x || b.pos.y !== drag.from.y)) { p.history.push(drag.snap); p.moves++; renderRight(); }
+  drag = null; draw();
+}
+function doExit(p, i, door) {
+  const b = p.blocks[i], cells = blockCells(b), out = outward(door.direction);
+  p.history.push(drag.snap); p.moves++; drag = null; tip("");
+  burst(doorCells(door), rgb(b.color), 10, 1.2, out);
+  if (b.hasLayer) {
+    // Lớp ngoài đi qua cửa: khối ở lại, đổi sang màu lớp trong
+    p.anims.push({ cells, color: b.color, out, t0: performance.now(), dist: 0.6, peel: true });
+    b.color = b.innerColor; b.hasLayer = false;
+  } else {
+    const vertical = door.direction === "Up" || door.direction === "Down", span = new Set(cells.map(c => vertical ? c.y : c.x)).size;
+    p.anims.push({ cells, color: b.color, out, t0: performance.now(), dist: span + 1 });
+    if (b.isKey) p.keys++;
+    p.blocks.splice(i, 1);
+  }
+  p.exits++; updateCounters(p); renderRight(); kickFx();
+}
+// ---- Hiệu ứng: khối trượt ra cửa + hạt sáng ----
+const EXIT_MS = 420;
+function burst(cells, color, perCell, speed, dir) {
+  const p = state.play; if (!p) return;
+  for (const c of cells) for (let k = 0; k < perCell; k++) {
+    const a = Math.random() * Math.PI * 2, v = (0.6 + Math.random()) * speed * 2.2;
+    p.parts.push({ x: c.x + 0.5, y: c.y + 0.5, vx: Math.cos(a) * v + (dir ? dir.x * speed * 2 : 0), vy: Math.sin(a) * v + (dir ? dir.y * speed * 2 : 0),
+      life: 0.5 + Math.random() * 0.45, age: 0, size: 0.07 + Math.random() * 0.09, color: Math.random() < 0.25 ? "#ffffff" : color });
+  }
+}
+let fxLast = 0, fxRunning = false;
+function kickFx() { if (!fxRunning) { fxRunning = true; fxLast = performance.now(); requestAnimationFrame(fxTick); } }
+function fxTick(now) {
+  const p = state.play;
+  if (!p) { fxRunning = false; return; }
+  const dt = Math.min(0.05, Math.max(0, now - fxLast) / 1000); fxLast = now;
+  p.parts.forEach(q => { q.age += dt; q.x += q.vx * dt; q.y += q.vy * dt; q.vx *= 0.94; q.vy *= 0.94; });
+  p.parts = p.parts.filter(q => q.age < q.life);
+  const t = performance.now();
+  p.anims.filter(a => t - a.t0 >= EXIT_MS && !a.peel).forEach(a => burst(a.cells.map(c => add(c, { x: a.out.x * a.dist, y: a.out.y * a.dist })).slice(0, 4), rgb(a.color), 6, 0.8));
+  p.anims = p.anims.filter(a => t - a.t0 < EXIT_MS);
+  if (!p.blocks.length && !p.anims.length && !p.won) { p.won = true; renderRight(); }
+  draw();
+  if (p.anims.length || p.parts.length) requestAnimationFrame(fxTick); else fxRunning = false;
+}
+function drawFx(d) {
+  const p = state.play, now = performance.now(), cs = view.cs;
+  // Khối đang ra cửa: trượt ra ngoài, mờ dần, bị khung bàn che như chui qua cửa
+  for (const a of p.anims) {
+    const t = Math.min(1, (now - a.t0) / EXIT_MS), ease = t * t * (3 - 2 * t);
+    ctx.save();
+    if (!a.peel) { ctx.beginPath(); ctx.rect(cellX(0) - cs * 0.55, cellY(d, d.board.height - 1) - cs * 0.55, d.board.width * cs + cs * 1.1, d.board.height * cs + cs * 1.1); ctx.clip(); }
+    ctx.translate(a.out.x * ease * a.dist * cs, -a.out.y * ease * a.dist * cs);
+    drawBlock(d, { cells: a.cells, pos: { x: 0, y: 0 } }, a.color, a.peel ? 1 - t : 1 - t * 0.6);
+    ctx.restore();
+  }
+  for (const q of p.parts) {
+    const k = 1 - q.age / q.life;
+    ctx.globalAlpha = Math.max(0, k); ctx.fillStyle = q.color;
+    ctx.beginPath(); ctx.arc(cellX(0) + q.x * cs, cellY(d, 0) + cs - q.y * cs, Math.max(1.5, q.size * cs * (0.5 + k * 0.5)), 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  if (p.won || p.lost) {
+    const w = d.board.width * cs, x = cellX(0), y = cellY(d, d.board.height - 1) + d.board.height * cs / 2 - 34;
+    ctx.fillStyle = "rgba(255,255,255,0.94)"; rr(x + w * 0.08, y, w * 0.84, 68, 16); ctx.fill();
+    ctx.fillStyle = p.won ? "#2f9e5b" : "#e0444f"; ctx.font = `800 ${Math.round(Math.min(26, w / 10))}px "Segoe UI"`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(p.won ? `Qua màn! ${p.moves} lượt` : "Hết giờ!", x + w / 2, y + 34);
+  }
+}
+function fmtTime(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+function playPanel(p, d) {
+  const g = state.play; if (!g) return;
+  const left = d.timeLimit - (performance.now() - g.start) / 1000;
+  const row = (text, value, id) => el("div", { class: "row" }, el("span", { style: "flex:1", textContent: text }), el("b", { textContent: value, ...(id ? { id } : {}) }));
+  p.append(el("h3", { textContent: "6. Chơi thử" }),
+    el("div", { class: "guide", textContent: "Kéo khối như trong game: khối trượt từng ô, không qua khung bàn, ô chặn hay khối khác. Chạm cửa cùng màu mà nằm gọn trong bề ngang cửa thì khối đi ra và biến mất. Chơi thử không làm thay đổi level." }),
+    el("div", { class: "sub" },
+      row("Thời gian còn", fmtTime(left), "playTime"),
+      row("Số lượt kéo", g.moves),
+      row("Khối còn lại", `${g.blocks.length} / ${d.blocks.length}`),
+      row("Lần thoát", g.exits),
+      d.blocks.some(b => b.isKey) ? row("Chìa đã lấy", g.keys) : null),
+    g.won ? el("div", { class: "guide", style: "color:var(--ok);font-weight:700", textContent: `Qua màn với ${g.moves} lượt kéo.` }) : null,
+    g.lost ? el("div", { class: "guide", style: "color:var(--err);font-weight:700", textContent: "Hết giờ. Bấm Chơi lại để thử lại." }) : null,
+    el("div", { class: "row" }, button("↺ Chơi lại", () => startPlay(true), "primary", "Phím R"), button("↶ Lùi 1 lượt", playUndo, "", "Ctrl+Z")),
+    el("div", { class: "muted", textContent: "Nhấn – kéo – thả 1 lần = 1 lượt. Khối băng, cửa băng, ổ khóa tính theo số lần thoát và số chìa như luật game." }));
+}
+setInterval(() => {
+  const g = state.play, d = level(); if (!g || !d || g.won || g.lost) return;
+  const left = d.timeLimit - (performance.now() - g.start) / 1000, t = document.getElementById("playTime");
+  if (t) t.textContent = fmtTime(left);
+  if (left <= 0) { g.lost = true; drag = null; renderRight(); draw(); }
+}, 250);
+
+// ================= Giao diện =================
+const $ = id => document.getElementById(id);
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (k === "class") n.className = v;
+    else n[k] = v;
+  }
+  for (const k of kids) if (k !== null && k !== undefined && k !== false) n.append(k);
+  return n;
+}
+const button = (text, onclick, cls = "", title = "") => el("button", { class: cls, textContent: text, onclick, title });
+function num(value, onchange, min = 0) { return el("input", { type: "number", value, min, onchange: e => onchange(Number(e.target.value)) }); }
+function pick(options, value, onchange) {
+  const s = el("select", { onchange: e => onchange(e.target.value) });
+  options.forEach(o => s.append(el("option", { value: o, textContent: o, selected: o === value })));
+  return s;
+}
+function check(value, onchange) { return el("input", { type: "checkbox", checked: value, onchange: e => onchange(e.target.checked) }); }
+function field(text, control, note) { return el("label", { class: "f" }, el("span", {}, text, note ? el("small", { textContent: note }) : null), control); }
+function seg(options, value, onchange) {
+  const s = el("div", { class: "seg" });
+  options.forEach(([v, text]) => s.append(button(text, () => onchange(v), v === value ? "on" : "")));
+  return s;
+}
+function swatches(value, onchange) {
+  const s = el("div", { class: "swatches" });
+  COLOR_NAMES.forEach(name => s.append(el("div", { class: "swatch" + (value === name ? " on" : ""), title: name, style: `background:${rgb(name)}`, onclick: () => onchange(name) })));
+  return s;
+}
+function shapeCanvas(cells, color) {
+  const c = el("canvas", { width: 44, height: 40 }), g = c.getContext("2d");
+  const w = Math.max(...cells.map(p => p.x)) + 1, h = Math.max(...cells.map(p => p.y)) + 1, s = Math.min(40 / Math.max(w, 3), 36 / Math.max(h, 3));
+  const ox = (44 - w * s) / 2, oy = (40 - h * s) / 2;
+  g.fillStyle = color; cells.forEach(p => { g.beginPath(); g.roundRect(ox + p.x * s + 1, oy + (h - 1 - p.y) * s + 1, s - 2, s - 2, 3); g.fill(); });
+  return c;
+}
+
+function renderWelcome() {
+  const box = $("welcome"), d = level();
+  box.style.display = d ? "none" : "flex";
+  if (d || box.childElementCount) return;
+  const w = el("input", { type: "number", value: 8, min: 2, max: 20 }), h = el("input", { type: "number", value: 10, min: 2, max: 20 });
+  box.append(el("div", { class: "card" },
+    el("h2", { textContent: "Tạo level mới" }),
+    el("div", { class: "muted", textContent: "Nhập kích thước bàn (số ô ngang × số ô dọc) rồi bấm Tạo bàn. Sau đó làm lần lượt 5 bước ở thanh trên cùng." }),
+    el("div", { class: "row" }, w, el("span", { textContent: "×" }), h, button("Tạo bàn", () => { box.innerHTML = ""; createLevel(w.value, h.value); }, "primary big")),
+    el("div", { class: "muted", textContent: "Hoặc bấm Mở thư mục ở trên để mở các level đã có." })));
+}
+
+function renderSteps() {
+  const box = $("steps"), d = level(); box.innerHTML = "";
+  box.style.visibility = d ? "visible" : "hidden";
+  STEPS.forEach(([id, text], i) => box.append(el("button", { class: "step" + (state.step === id ? " on" : ""), onclick: () => setStep(id), title: `Phím ${i + 1}` },
+    el("b", { textContent: i + 1 }), text)));
+}
+
+function renderLevels() {
+  const list = $("levelList"); list.innerHTML = "";
+  if (!state.levels.length) list.append(el("div", { class: "muted", textContent: "Chưa có level" }));
+  state.levels.forEach((entry, i) => {
+    const issues = validate(entry.data), err = issues.some(x => x.sev === "err");
+    list.append(el("div", { class: "lv" + (i === state.cur ? " cur" : ""), onclick: () => { state.cur = i; state.sel = null; refresh(); } },
+      el("span", { class: "n", textContent: entry.data.levelNumber }), el("span", { textContent: entry.data.name }),
+      el("span", { class: "row", style: "gap:4px" }, entry.dirty ? el("span", { class: "dot dirty", title: "Chưa lưu" }) : null,
+        el("span", { class: "dot " + (err ? "err" : issues.length ? "warn" : "ok"), title: err ? "Có lỗi" : issues.length ? "Có cảnh báo" : "Hợp lệ" }))));
+  });
+}
+
+function nextButton(label) {
+  const i = STEPS.findIndex(s => s[0] === state.step);
+  return i < STEPS.length - 1 ? el("div", { class: "row" }, button(label || `Tiếp: ${STEPS[i + 1][1]} →`, () => setStep(STEPS[i + 1][0]), "primary")) : null;
+}
+
+function renderRight() {
+  const box = $("right"), d = level(); box.innerHTML = "";
+  if (!d) { box.append(el("div", { class: "panel" }, el("h3", { textContent: "Bắt đầu" }), el("div", { class: "guide", textContent: "Tạo bàn ở giữa màn hình, hoặc mở thư mục level có sẵn." }))); return; }
+  const panel = el("div", { class: "panel" });
+  // Bỏ qua phần tử rỗng (thẻ chỉ hiện khi đang chọn khối/cửa) để không in ra chữ "null"
+  const append = panel.append.bind(panel);
+  panel.append = (...kids) => append(...kids.filter(k => k !== null && k !== undefined && k !== false));
+  ({ board: boardPanel, blocked: blockedPanel, blocks: blocksPanel, doors: doorsPanel, info: infoPanel, play: playPanel })[state.step](panel, d);
+  box.append(panel);
+}
+
+function boardPanel(p, d) {
+  const w = el("input", { type: "number", value: d.board.width, min: 2, max: 20 }), h = el("input", { type: "number", value: d.board.height, min: 2, max: 20 });
+  const sides = el("div", { class: "sides" });
+  ["Top", "Bottom", "Left", "Right"].forEach(side => sides.append(
+    el("span", { textContent: { Top: "Trên", Bottom: "Dưới", Left: "Trái", Right: "Phải" }[side] }),
+    button("+ thêm", () => growSide(side, 1), "small"), button("− bớt", () => growSide(side, -1), "small")));
+  const nw = el("input", { type: "number", value: 8, min: 2, max: 20 }), nh = el("input", { type: "number", value: 10, min: 2, max: 20 });
+  p.append(el("h3", { textContent: "1. Bàn chơi" }),
+    el("div", { class: "guide", textContent: "Đặt kích thước bàn. Khối và cửa đã đặt sẽ giữ nguyên chỗ; thêm/bớt hàng ở cạnh nào thì chỉ cạnh đó thay đổi." }),
+    el("div", { class: "row" }, w, el("span", { textContent: "×" }), h, button("Đổi kích thước", () => change(d => { d.board.width = clampSize(w.value); d.board.height = clampSize(h.value); d.board.blocked = d.board.blocked.filter(c => isInside(d, c)); }))),
+    el("div", { class: "muted", textContent: "Thêm/bớt 1 hàng hoặc cột ở từng cạnh:" }), sides,
+    nextButton(),
+    el("div", { class: "sub" }, el("b", { textContent: "Tạo level khác" }),
+      el("div", { class: "row" }, nw, el("span", { textContent: "×" }), nh, button("Tạo bàn mới", () => createLevel(nw.value, nh.value)))));
+}
+
+function blockedPanel(p, d) {
+  p.append(el("h3", { textContent: "2. Ô chặn" }),
+    el("div", { class: "guide", textContent: "Chuột trái (giữ kéo được, bắt đầu từ ô chặn có sẵn để nối dài) để chặn ô, chuột phải (giữ kéo được) để bỏ chặn. Ô chặn hiện thành lỗ trống có sọc: trong game ô đó không có bàn, khối không đi qua được. Dùng để làm chướng ngại hoặc tạo hình bàn (khuyết góc, chữ L...)." }),
+    el("div", { class: "muted", textContent: `Đang có ${d.board.blocked.length} ô chặn.` }),
+    el("div", { class: "row" }, button("Bỏ hết ô chặn", () => change(d => { d.board.blocked = []; }), "danger")),
+    nextButton());
+}
+
+function blocksPanel(p, d) {
+  const shapes = new Map();
+  PRESETS.forEach(s => shapes.set(shapeKey(s), normalize(s)));
+  state.levels.forEach(e => e.data.blocks.forEach(x => shapes.set(shapeKey(x.cells), normalize(x.cells))));
+  const current = shapeKey(state.shape), grid = el("div", { class: "shapes" });
+  [...shapes.values()].sort((a, c) => a.length - c.length).forEach(s => grid.append(el("button", {
+    class: "shape" + (shapeKey(s) === current ? " on" : ""), onclick: () => { state.shape = s; state.place = true; refresh(); }
+  }, shapeCanvas(s, rgb(state.color, shapeKey(s) === current ? 1 : 0.45)))));
+  p.append(el("h3", { textContent: "3. Khối" }),
+    seg([[true, "Vẽ tay"], [false, "Hình mẫu"]], state.paint, v => { state.paint = v; refresh(); }),
+    el("div", { class: "guide", textContent: state.paint
+      ? "Giữ chuột trái và kéo qua các ô: các ô đi qua thành 1 khối, thả chuột là xong. Kéo lùi lại để bỏ ô vừa vẽ. Bấm vào khối có sẵn rồi kéo ra ô trống để kéo dài khối (Shift + kéo để dời khối). Chuột phải lên 1 ô của khối để gỡ riêng ô đó (giữ chuột phải kéo để gỡ nhiều ô; khối bị đứt sẽ tự tách thành 2 khối)."
+      : "Chọn hình rồi bấm vào bàn để đặt (ô bấm là góc dưới-trái của hình). Chuột phải lên 1 ô của khối để gỡ ô đó." }),
+    el("b", { textContent: "Màu" }), swatches(state.color, v => { state.color = v; refresh(); }),
+    state.paint ? null : el("b", { textContent: "Hình" }), state.paint ? null : grid,
+    el("div", { class: "muted", textContent: "Bấm vào khối có sẵn để chọn và sửa. Kéo từ khối ra ô trống để kéo dài khối, giữ Shift + kéo để dời khối." }),
+    selectedBlockCard(d), nextButton());
+}
+
+function selectedBlockCard(d) {
+  const b = selectedBlock(); if (!b) return null;
+  const n = d.levelNumber, note = name => n < UNLOCK[name] ? `mở từ L${UNLOCK[name]}` : "";
+  return el("div", { class: "sub" },
+    el("div", { class: "row" }, el("b", { style: "flex:1", textContent: `Khối ${state.sel.index + 1} đang chọn` }),
+      button("Xoay", () => reshape(rotate), "small", "R"), button("Lật", () => reshape(flip), "small", "F"),
+      button("Xóa", () => { const i = state.sel.index; state.sel = null; change(d => d.blocks.splice(i, 1)); }, "small danger")),
+    field("Màu", pick(COLOR_NAMES, b.color, v => change(() => { b.color = v; }))),
+    field("Arrow", pick(AXES, b.arrowAxis, v => change(() => { b.arrowAxis = v; })), note("Arrow")),
+    field("Layer", check(b.hasLayer, v => change(() => { b.hasLayer = v; })), note("Layer")),
+    b.hasLayer ? field("Màu lớp trong", pick(COLOR_NAMES, b.innerColor, v => change(() => { b.innerColor = v; }))) : null,
+    field("Ice (N)", num(b.iceCount, v => change(() => { b.iceCount = Math.max(0, v); })), note("Ice")),
+    field("Magic", check(b.isMagic, v => change(() => { b.isMagic = v; })), note("Magic")),
+    field("Chìa", check(b.isKey, v => change(() => { b.isKey = v; })), note("KeyLock")),
+    field("Khóa (số chìa)", num(b.lockCount, v => change(() => { b.lockCount = Math.max(0, v); })), note("KeyLock")));
+}
+
+function doorsPanel(p, d) {
+  const sideMax = state.doorSide === "Top" || state.doorSide === "Bottom" ? d.board.width : d.board.height;
+  const start = el("input", { type: "number", value: Math.min(state.doorStart, sideMax - 1), min: 0, max: sideMax - 1, onchange: e => { state.doorStart = Number(e.target.value) || 0; } });
+  const list = el("div", { style: "display:flex;flex-direction:column;gap:6px" });
+  d.doors.forEach((door, i) => list.append(el("div", { class: "item" + (state.sel?.kind === "door" && state.sel.index === i ? " on" : ""), onclick: () => { state.sel = { kind: "door", index: i }; refresh(); } },
+    el("span", { class: "sw", style: `background:${rgb(door.color)}` }), el("span", { style: "flex:1", textContent: `Cửa ${i + 1} · ${sideName(door.direction)} · dài ${door.length}` }),
+    button("✕", () => { state.sel = null; change(d => d.doors.splice(i, 1)); }, "small danger"))));
+  p.append(el("h3", { textContent: "4. Cửa" }),
+    el("div", { class: "guide", textContent: "Cách nhanh: chọn màu và độ dài, rồi bấm vào một ô viền nét đứt quanh bàn. Cửa kéo dài sang phải (cạnh trên/dưới) hoặc lên trên (cạnh trái/phải) từ ô bấm." }),
+    el("b", { textContent: "Màu" }), swatches(state.color, v => { state.color = v; refresh(); }),
+    field("Độ dài (ô)", num(state.doorLen, v => { state.doorLen = Math.max(1, v); draw(); }, 1)),
+    el("div", { class: "sub" }, el("b", { textContent: "Hoặc thêm bằng số" }),
+      seg([["Top", "Trên"], ["Bottom", "Dưới"], ["Left", "Trái"], ["Right", "Phải"]], state.doorSide, v => { state.doorSide = v; refresh(); }),
+      field(state.doorSide === "Top" || state.doorSide === "Bottom" ? "Bắt đầu ở cột" : "Bắt đầu ở hàng", start),
+      button("+ Thêm cửa", () => {
+        const s = Math.max(0, Math.min(sideMax - 1, Number(start.value) || 0)), w = d.board.width, h = d.board.height;
+        const pos = { Top: { x: s, y: h }, Bottom: { x: s, y: -1 }, Left: { x: -1, y: s }, Right: { x: w, y: s } }[state.doorSide];
+        addDoor(pos, SIDES[state.doorSide]);
+      }, "primary")),
+    el("b", { textContent: `Cửa đã đặt (${d.doors.length})` }), list, selectedDoorCard(d), nextButton());
+}
+const sideName = dir => ({ Up: "cạnh trên", Down: "cạnh dưới", Left: "cạnh trái", Right: "cạnh phải" })[dir] || dir;
+
+function selectedDoorCard(d) {
+  const door = selectedDoor(); if (!door) return null;
+  const n = d.levelNumber, note = name => n < UNLOCK[name] ? `mở từ L${UNLOCK[name]}` : "";
+  return el("div", { class: "sub" }, el("b", { textContent: `Cửa ${state.sel.index + 1} đang chọn · ${sideName(door.direction)}` }),
+    field("Màu", pick(COLOR_NAMES, door.color, v => change(() => { door.color = v; }))),
+    field("Độ dài", num(door.length, v => change(() => { door.length = Math.max(1, v); }), 1)),
+    field("Cửa phép", check(door.isMagic, v => change(() => { door.isMagic = v; })), note("Magic")),
+    field("Ice (N)", num(door.iceCount, v => change(() => { door.iceCount = Math.max(0, v); })), note("Ice")));
+}
+
+function infoPanel(p, d) {
+  const issues = validate(d), errs = issues.filter(i => i.sev === "err").length;
+  p.append(el("h3", { textContent: "5. Thông tin & kiểm tra" }),
+    field("Tên", el("input", { value: d.name, onchange: e => change(d => { d.name = e.target.value.trim() || d.name; }) })),
+    field("Số thứ tự", num(d.levelNumber, v => change(d => { d.levelNumber = v; sortLevels(); }))),
+    field("Hẹn giờ (giây)", num(d.timeLimit, v => change(d => { d.timeLimit = v; }), 1)),
+    field("Mức độ", seg([["Easy", "Easy"], ["Hard", "Hard"], ["SuperHard", "Super Hard"]], d.difficulty, v => change(d => { d.difficulty = v; }))),
+    field("Người làm", el("input", { value: d.maker, onchange: e => change(d => { d.maker = e.target.value; }) })),
+    field("Ngày", el("div", { class: "row", style: "flex-wrap:nowrap" }, el("input", { value: d.date, onchange: e => change(d => { d.date = e.target.value; }) }), button("Hôm nay", () => change(d => { d.date = today(); }), "small"))),
+    field("Phiên bản", el("input", { value: d.revision, onchange: e => change(d => { d.revision = e.target.value; }) })),
+    field("Ghi chú", el("textarea", { rows: 2, value: d.note, onchange: e => change(d => { d.note = e.target.value; }) })),
+    el("div", { class: "row" }, el("b", { style: "flex:1", textContent: "Kiểm tra" }),
+      el("b", { style: `color:var(--${errs ? "err" : issues.length ? "warn" : "ok"})`, textContent: errs ? `${errs} lỗi` : issues.length ? `${issues.length} cảnh báo` : "Hợp lệ" })),
+    ...(issues.length ? issues.map(issue => el("div", {
+      class: "issue", onmouseenter: () => { state.focusIssue = issue; draw(); }, onmouseleave: () => { state.focusIssue = null; draw(); }
+    }, el("span", { class: "dot " + issue.sev }), el("span", { textContent: issue.msg }))) : [el("div", { class: "muted", textContent: "Không có lỗi dữ liệu. Bước sau: bấm Lưu (Ctrl+S)." })]),
+    el("div", { class: "muted", textContent: "Rê chuột vào một lỗi để thấy ô liên quan trên bàn. Chưa kiểm tra \"giải được không\" (sẽ có ở bộ giải)." }));
+}
+
+function connected(cells) {
+  const all = new Set(cells.map(key)), seen = new Set([key(cells[0])]), queue = [cells[0]];
+  while (queue.length) { const c = queue.shift(); for (const s of [{x:1,y:0},{x:-1,y:0},{x:0,y:1},{x:0,y:-1}]) { const n = add(c, s); if (all.has(key(n)) && !seen.has(key(n))) { seen.add(key(n)); queue.push(n); } } }
+  return seen.size === all.size;
+}
+function useCustom() {
+  const cells = [...state.custom].map(k => { const [x, y] = k.split(",").map(Number); return { x, y }; });
+  if (!cells.length || !connected(cells)) { tip("Hình phải có ít nhất 1 ô và các ô phải liền nhau"); return; }
+  state.shape = normalize(cells); state.place = true; refresh();
+}
+function duplicate() {
+  const d = level(); if (!d) return;
+  const copy = JSON.parse(JSON.stringify(d)); copy.name = nextName(); copy.levelNumber = Math.max(...state.levels.map(e => e.data.levelNumber)) + 1;
+  state.levels.push({ fileName: null, data: copy, dirty: true }); state.cur = state.levels.length - 1; state.sel = null; refresh();
+}
+async function deleteLevel() {
+  const entry = state.levels[state.cur]; if (!entry || !confirm(`Xóa ${entry.data.name}?` + (state.dir && entry.fileName ? "\nFile JSON trong thư mục cũng bị xóa." : ""))) return;
+  if (state.dir && entry.fileName) { try { await state.dir.removeEntry(entry.fileName); } catch {} }
+  state.levels.splice(state.cur, 1); state.cur = Math.min(state.cur, state.levels.length - 1); state.undo = []; state.redo = []; state.sel = null; refresh();
+}
+function swapOrder(delta) {
+  const j = state.cur + delta, a = state.levels[state.cur], b = state.levels[j]; if (!a || !b) return;
+  [a.data.levelNumber, b.data.levelNumber] = [b.data.levelNumber, a.data.levelNumber];
+  if (a.data.levelNumber === b.data.levelNumber) a.data.levelNumber += delta;
+  a.dirty = b.dirty = true; sortLevels(); refresh();
+}
+
+function refresh() {
+  if (state.step === "play" && level() && state.play?.level !== level()) startPlay();
+  if (state.sel) { const d = level(), list = state.sel.kind === "block" ? d?.blocks : d?.doors; if (!list || state.sel.index >= list.length) state.sel = null; }
+  renderSteps(); renderLevels(); renderRight(); draw();
+  const d = level(), dirty = state.levels.filter(e => e.dirty).length;
+  $("folder").textContent = (state.dir ? "📁 " + state.dir.name : "Chưa chọn thư mục lưu") + (dirty ? ` · ${dirty} level chưa lưu` : "");
+  $("btnUndo").disabled = !state.undo.length; $("btnRedo").disabled = !state.redo.length;
+  $("btnSave").disabled = !dirty;
+  ["btnExport", "btnDup", "btnDelete", "btnUp", "btnDown"].forEach(id => $(id).disabled = !d);
+  tip(state.tip);
+}
+
+// ================= Nút =================
+$("btnOpenDir").onclick = openDir;
+$("btnSave").onclick = save;
+$("btnImport").onclick = () => $("fileInput").click();
+$("fileInput").onchange = e => { importFiles([...e.target.files]); e.target.value = ""; };
+$("btnExport").onclick = exportCurrent;
+$("btnUndo").onclick = () => undoRedo(state.undo, state.redo);
+$("btnRedo").onclick = () => undoRedo(state.redo, state.undo);
+$("btnNewSide").onclick = () => { state.cur = -1; state.sel = null; $("welcome").innerHTML = ""; refresh(); };
+$("btnDup").onclick = duplicate;
+$("btnDelete").onclick = deleteLevel;
+$("btnUp").onclick = () => swapOrder(-1);
+$("btnDown").onclick = () => swapOrder(1);
+new ResizeObserver(() => draw()).observe($("stage"));
+window.addEventListener("beforeunload", e => { if (state.levels.some(x => x.dirty)) { e.preventDefault(); e.returnValue = ""; } });
+refresh();
+</script>
+</body>
+</html>

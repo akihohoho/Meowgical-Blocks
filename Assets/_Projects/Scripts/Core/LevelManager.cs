@@ -9,7 +9,20 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private List<LevelData> levels; 
     private int startIndex = 0;
     private int currentIndex = 0;
+    private const string SavedLevelKey = "SavedLevelIndex"; 
+    public int CurrentLevelNumber => currentIndex + 1;
+    // Số level sẽ chơi khi bấm Play (hiện trên nút ở Main menu)
+    public int SavedLevelNumber
+    {
+        get
+        {
+            int saved = PlayerPrefs.GetInt(SavedLevelKey, 0);
+            if (levels == null || saved < 0 || saved >= levels.Count) saved = 0;
+            return saved + 1;
+        }
+    }
     [SerializeField] private DoorManager doorManager;
+    [SerializeField] private bool startFromFirstLevel = true; 
     
     //Tạo Gameobject trống để gom vào và xóa
     [Header("Object Container")]
@@ -22,6 +35,12 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private BlockSpawn blockSpawn;
     [SerializeField] private DoorSpawn doorSpawn;
     
+    // Awake chỉ chạy 1 lần khi mở game, nếu startFromLV1 là true thì xóa playerplrefs cũ đi
+    private void Awake()
+    {
+        if (startFromFirstLevel) PlayerPrefs.DeleteKey(SavedLevelKey);
+    }
+
     public void LoadLevelByIndex(int index)
     {
         if (index < 0 || index >= levels.Count)
@@ -30,7 +49,18 @@ public class LevelManager : MonoBehaviour
             return;
         }
         currentIndex = index;
+        // Lưu lại level đang chơi, tắt game mở lại vẫn còn
+        PlayerPrefs.SetInt(SavedLevelKey, index);
+        PlayerPrefs.Save();
         LoadLevel(levels[index]);
+    }
+
+    // Nút Play gọi hàm này để chơi tiếp đúng level đã lưu. Chưa lưu lần nào thì là level đầu
+    public void LoadSavedLevel()
+    {
+        int savedIndex = PlayerPrefs.GetInt(SavedLevelKey, 0);
+        if (savedIndex < 0 || savedIndex >= levels.Count) savedIndex = 0; // Phòng khi danh sách level bị bớt đi
+        LoadLevelByIndex(savedIndex);
     }
     public void LoadLevel(LevelData levelData)
     {

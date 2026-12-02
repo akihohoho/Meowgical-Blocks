@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="864" height="1536" viewBox="0 0 864 1536"><ellipse id="Vạc phép - phần 1" cx="700" cy="1146" rx="112" ry="20" fill="#C9A4D6" opacity=".6"/>
+<path id="Vạc phép - phần 2" d="M628 1120L612 1150M772 1120L788 1150" stroke="#4B2F96" stroke-width="14" stroke-linecap="round"/>
+<defs><linearGradient id="sg46" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9C7FE6"/><stop offset=".55" stop-color="#7B57D1"/></linearGradient></defs><path id="Vạc phép - phần 3" d="M588 1010C584 1100 620 1140 700 1140C780 1140 816 1100 812 1010Z" fill="url(#sg46)" stroke="#4B2F96" stroke-width="5" stroke-linejoin="round"/>
+<defs><linearGradient id="sg47" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BEBC0"/><stop offset=".55" stop-color="#5AD394"/></linearGradient></defs><path id="Vạc phép - phần 4" d="M578 1010C578 994 640 986 700 986C760 986 822 994 822 1010C822 1026 760 1034 700 1034C640 1034 578 1026 578 1010Z" fill="url(#sg47)" stroke="#2E9A62" stroke-width="5" stroke-linejoin="round"/>
+<circle id="Vạc phép - phần 5" cx="660" cy="998" r="12" fill="#9BEBC0" stroke="#2E9A62" stroke-width="4"/>
+<circle id="Vạc phép - phần 6" cx="730" cy="992" r="14" fill="#9BEBC0" stroke="#2E9A62" stroke-width="4"/>
+<circle id="Vạc phép - phần 7" cx="702" cy="952" r="9" fill="#9BEBC0" stroke="#2E9A62" stroke-width="4"/>
+<circle id="Vạc phép - phần 8" cx="744" cy="918" r="6" fill="#9BEBC0" stroke="#2E9A62" stroke-width="4"/></svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="864" height="1536" viewBox="0 0 864 1536"><defs><linearGradient id="sg27" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDBD98"/><stop offset=".55" stop-color="#D99A70"/></linearGradient></defs><path id="Cửa sổ trăng - phần 1" d="M470 580V370.0A150.0 150.0 0 0 1 770 370.0V580Z" fill="url(#sg27)" stroke="#9A5E3C" stroke-width="5" stroke-linejoin="round"/>
+<defs><linearGradient id="sg28" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E70D0"/><stop offset=".55" stop-color="#3E4FB0"/></linearGradient></defs><path id="Cửa sổ trăng - phần 2" d="M500 550V370.0A120.0 120.0 0 0 1 740 370.0V550Z" fill="#2E3A8C" stroke="#9A5E3C" stroke-width="5"/>
+<path id="Cửa sổ trăng - phần 3" d="M502 548V460.0C560 420.0 600 460.0 640 440.0C680 420.0 720 450.0 738 440.0V548Z" fill="#3E4CA8"/>
+<circle id="Cửa sổ trăng - phần 4" cx="650" cy="342" r="36" fill="#FFE68A"/><circle id="Cửa sổ trăng - phần 5" cx="666" cy="330" r="32" fill="#2E3A8C"/>
+<circle id="Cửa sổ trăng - phần 6" cx="556" cy="330" r="4" fill="#fff"/>
+<circle id="Cửa sổ trăng - phần 7" cx="590" cy="390" r="4" fill="#fff"/>
+<circle id="Cửa sổ trăng - phần 8" cx="700" cy="420" r="4" fill="#fff"/>
+<circle id="Cửa sổ trăng - phần 9" cx="544" cy="430" r="4" fill="#fff"/></svg>

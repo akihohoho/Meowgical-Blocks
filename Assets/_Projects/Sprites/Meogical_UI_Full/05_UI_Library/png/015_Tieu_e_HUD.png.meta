@@ -1,0 +1,585 @@
+fileFormatVersion: 2
+guid: e9bea817541ea6742a23df8d0c7cc2ec
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5514334366789645521
+    second: 015_Tieu_e_HUD_0
+  - first:
+      213: -3125869556257030562
+    second: 015_Tieu_e_HUD_1
+  - first:
+      213: 7722789087234700045
+    second: 015_Tieu_e_HUD_2
+  - first:
+      213: -8978153334283111778
+    second: 015_Tieu_e_HUD_3
+  - first:
+      213: -5949538396898747597
+    second: 015_Tieu_e_HUD_4
+  - first:
+      213: 5487054903230464449
+    second: 015_Tieu_e_HUD_5
+  - first:
+      213: -3098231211636977319
+    second: 015_Tieu_e_HUD_6
+  - first:
+      213: -6724527750418946282
+    second: 015_Tieu_e_HUD_7
+  - first:
+      213: 2765761336714517682
+    second: 015_Tieu_e_HUD_8
+  - first:
+      213: -6940317013475372182
+    second: 015_Tieu_e_HUD_9
+  - first:
+      213: 7388057401000191300
+    second: 015_Tieu_e_HUD_10
+  - first:
+      213: -2403423200853800882
+    second: 015_Tieu_e_HUD_11
+  - first:
+      213: 2464480332522156926
+    second: 015_Tieu_e_HUD_12
+  - first:
+      213: -4456229063222834891
+    second: 015_Tieu_e_HUD_13
+  - first:
+      213: -7864642774882714049
+    second: 015_Tieu_e_HUD_14
+  - first:
+      213: 3083907597943691894
+    second: 015_Tieu_e_HUD_15
+  - first:
+      213: -8031624150163762342
+    second: 015_Tieu_e_HUD_16
+  - first:
+      213: 740190953934825287
+    second: 015_Tieu_e_HUD_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 015_Tieu_e_HUD_0
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 24
+        width: 25
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2b46ce0c162973b0800000000000000
+      internalID: -5514334366789645521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 015_Tieu_e_HUD_1
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 23
+        width: 26
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5e771d333eae94d0800000000000000
+      internalID: -3125869556257030562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 015_Tieu_e_HUD_2
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 23
+        width: 26
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0333ebf1cbdc2b60800000000000000
+      internalID: 7722789087234700045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 015_Tieu_e_HUD_3
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 19
+        width: 16
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e92f01b5c11376380800000000000000
+      internalID: -8978153334283111778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 015_Tieu_e_HUD_4
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 23
+        width: 25
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33b9d4b995efe6da0800000000000000
+      internalID: -5949538396898747597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 015_Tieu_e_HUD_5
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 23
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c10e12ec5fe52c40800000000000000
+      internalID: 5487054903230464449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 015_Tieu_e_HUD_6
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 23
+        width: 26
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 951995ec02fd005d0800000000000000
+      internalID: -3098231211636977319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 015_Tieu_e_HUD_7
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 24
+        width: 25
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 617a50a93adada2a0800000000000000
+      internalID: -6724527750418946282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 015_Tieu_e_HUD_8
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 24
+        width: 25
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bcd0683845f16620800000000000000
+      internalID: 2765761336714517682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 015_Tieu_e_HUD_9
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 24
+        width: 21
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a635337927a0faf90800000000000000
+      internalID: -6940317013475372182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 015_Tieu_e_HUD_10
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 24
+        width: 24
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 445efc60017a78660800000000000000
+      internalID: 7388057401000191300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 015_Tieu_e_HUD_11
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 23
+        width: 23
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e484d2c255355aed0800000000000000
+      internalID: -2403423200853800882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 015_Tieu_e_HUD_12
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 19
+        width: 16
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e737be71ec7933220800000000000000
+      internalID: 2464480332522156926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 015_Tieu_e_HUD_13
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 23
+        width: 24
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 539c4d0f64b4822c0800000000000000
+      internalID: -4456229063222834891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 015_Tieu_e_HUD_14
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 24
+        width: 27
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3ef5cd901d2bd290800000000000000
+      internalID: -7864642774882714049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 015_Tieu_e_HUD_15
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 24
+        width: 24
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67adf8ffe9d3cca20800000000000000
+      internalID: 3083907597943691894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 015_Tieu_e_HUD_16
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 23
+        width: 23
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a535a088360f98090800000000000000
+      internalID: -8031624150163762342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 015_Tieu_e_HUD_17
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1
+        width: 475
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7472e3b30cfa54a00800000000000000
+      internalID: 740190953934825287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      015_Tieu_e_HUD_0: -5514334366789645521
+      015_Tieu_e_HUD_1: -3125869556257030562
+      015_Tieu_e_HUD_10: 7388057401000191300
+      015_Tieu_e_HUD_11: -2403423200853800882
+      015_Tieu_e_HUD_12: 2464480332522156926
+      015_Tieu_e_HUD_13: -4456229063222834891
+      015_Tieu_e_HUD_14: -7864642774882714049
+      015_Tieu_e_HUD_15: 3083907597943691894
+      015_Tieu_e_HUD_16: -8031624150163762342
+      015_Tieu_e_HUD_17: 740190953934825287
+      015_Tieu_e_HUD_2: 7722789087234700045
+      015_Tieu_e_HUD_3: -8978153334283111778
+      015_Tieu_e_HUD_4: -5949538396898747597
+      015_Tieu_e_HUD_5: 5487054903230464449
+      015_Tieu_e_HUD_6: -3098231211636977319
+      015_Tieu_e_HUD_7: -6724527750418946282
+      015_Tieu_e_HUD_8: 2765761336714517682
+      015_Tieu_e_HUD_9: -6940317013475372182
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
