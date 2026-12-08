@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{daad2eef-263e-4089-bf76-087ca5e93517}">
+		<property name="assetPath">
+			<value>cat_meow_05.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>1.3466213151927438</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{b6d67c80-a69f-47ba-948e-2836127fb387}</destination>
+		</relationship>
+	</object>
+</objects>

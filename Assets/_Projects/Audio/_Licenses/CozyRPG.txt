@@ -1,0 +1,20 @@
+THE COZY RPG JAM PACK — free game music
+========================================
+
+3 seamless loops (48kHz WAV, crossfade baked in):
+  01_calm_village.wav   ~103 BPM — peaceful village
+  02_mystic_tavern.wav  ~70 BPM  — warm folk tavern
+  03_night_ambience.wav ~123 BPM — quiet night
+
+LICENSE
+Use in any game, app, or video — commercial or not, forever.
+No attribution required. Cannot be resold as a standalone
+music pack or sample library.
+
+WANT MORE? 10 loops per mood:
+  Tavern:  paduaalisson.itch.io/tavern-hearth-10-medieval-rpg-tavern-music-loops
+  Village: paduaalisson.itch.io/quiet-hamlet-10-peaceful-rpg-village-music-loops
+
+MADE A GAME WITH THESE?
+Send me the link — I'd love to play it.
+Follow my page for new packs: paduaalisson.itch.io

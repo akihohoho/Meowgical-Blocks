@@ -1,0 +1,355 @@
+{
+  "version": 1,
+  "name": "Level_008",
+  "levelNumber": 8,
+  "timeLimit": 300,
+  "difficulty": "Easy",
+  "maker": "NganChau",
+  "date": "071226",
+  "revision": "0",
+  "note": "new",
+  "board": {
+    "width": 5,
+    "height": 6,
+    "blocked": []
+  },
+  "blocks": [
+    {
+      "color": "Yellow",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        }
+      ],
+      "pos": {
+        "x": 2,
+        "y": 2
+      },
+      "arrowAxis": "Vertical",
+      "hasLayer": false,
+      "innerColor": "Yellow",
+      "iceCount": 0,
+      "isMagic": false,
+      "isKey": false,
+      "lockCount": 0,
+      "keyId": 0,
+      "lockId": 0
+    },
+    {
+      "color": "DarkGreen",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "pos": {
+        "x": 0,
+        "y": 2
+      },
+      "arrowAxis": "Free",
+      "hasLayer": false,
+      "innerColor": "DarkGreen",
+      "iceCount": 0,
+      "isMagic": false,
+      "isKey": false,
+      "lockCount": 0,
+      "keyId": 0,
+      "lockId": 0
+    },
+    {
+      "color": "Red",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "pos": {
+        "x": 3,
+        "y": 2
+      },
+      "arrowAxis": "Free",
+      "hasLayer": false,
+      "innerColor": "Red",
+      "iceCount": 0,
+      "isMagic": false,
+      "isKey": false,
+      "lockCount": 0,
+      "keyId": 0,
+      "lockId": 0
+    },
+    {
+      "color": "Purple",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "pos": {
+        "x": 0,
+        "y": 4
+      },
+      "arrowAxis": "Horizontal",
+      "hasLayer": false,
+      "innerColor": "Purple",
+      "iceCount": 0,
+      "isMagic": false,
+      "isKey": false,
+      "lockCount": 0,
+      "keyId": 0,
+      "lockId": 0
+    },
+    {
+      "color": "LightGreen",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "pos": {
+        "x": 2,
+        "y": 1
+      },
+      "arrowAxis": "Horizontal",
+      "hasLayer": false,
+      "innerColor": "LightGreen",
+      "iceCount": 0,
+      "isMagic": false,
+      "isKey": false,
+      "lockCount": 0,
+      "keyId": 0,
+      "lockId": 0
+    },
+    {
+      "color": "Orange",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "pos": {
+        "x": 3,
+        "y": 4
+      },
+      "arrowAxis": "Vertical",
+      "hasLayer": false,
+      "innerColor": "Orange",
+      "iceCount": 0,
+      "isMagic": false,
+      "isKey": false,
+      "lockCount": 0,
+      "keyId": 0,
+      "lockId": 0
+    },
+    {
+      "color": "Yellow",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "pos": {
+        "x": 0,
+        "y": 1
+      },
+      "arrowAxis": "Free",
+      "hasLayer": false,
+      "innerColor": "Yellow",
+      "iceCount": 0,
+      "isMagic": false,
+      "isKey": false,
+      "lockCount": 0,
+      "keyId": 0,
+      "lockId": 0
+    },
+    {
+      "color": "LightGreen",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "pos": {
+        "x": 3,
+        "y": 5
+      },
+      "arrowAxis": "Free",
+      "hasLayer": false,
+      "innerColor": "LightGreen",
+      "iceCount": 0,
+      "isMagic": false,
+      "isKey": false,
+      "lockCount": 0,
+      "keyId": 0,
+      "lockId": 0
+    },
+    {
+      "color": "Pink",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "pos": {
+        "x": 0,
+        "y": 5
+      },
+      "arrowAxis": "Vertical",
+      "hasLayer": false,
+      "innerColor": "Pink",
+      "iceCount": 0,
+      "isMagic": false,
+      "isKey": false,
+      "lockCount": 0,
+      "keyId": 0,
+      "lockId": 0
+    }
+  ],
+  "doors": [
+    {
+      "color": "LightGreen",
+      "direction": "Left",
+      "pos": {
+        "x": -1,
+        "y": 0
+      },
+      "length": 2,
+      "isMagic": false,
+      "iceCount": 0
+    },
+    {
+      "color": "Purple",
+      "direction": "Right",
+      "pos": {
+        "x": 5,
+        "y": 4
+      },
+      "length": 2,
+      "isMagic": false,
+      "iceCount": 0
+    },
+    {
+      "color": "Yellow",
+      "direction": "Up",
+      "pos": {
+        "x": 1,
+        "y": 6
+      },
+      "length": 3,
+      "isMagic": false,
+      "iceCount": 0
+    },
+    {
+      "color": "Orange",
+      "direction": "Down",
+      "pos": {
+        "x": 3,
+        "y": -1
+      },
+      "length": 2,
+      "isMagic": false,
+      "iceCount": 0
+    },
+    {
+      "color": "Pink",
+      "direction": "Down",
+      "pos": {
+        "x": 0,
+        "y": -1
+      },
+      "length": 2,
+      "isMagic": false,
+      "iceCount": 0
+    },
+    {
+      "color": "Red",
+      "direction": "Left",
+      "pos": {
+        "x": -1,
+        "y": 4
+      },
+      "length": 2,
+      "isMagic": false,
+      "iceCount": 0
+    },
+    {
+      "color": "DarkGreen",
+      "direction": "Right",
+      "pos": {
+        "x": 5,
+        "y": 0
+      },
+      "length": 2,
+      "isMagic": false,
+      "iceCount": 0
+    }
+  ]
+}

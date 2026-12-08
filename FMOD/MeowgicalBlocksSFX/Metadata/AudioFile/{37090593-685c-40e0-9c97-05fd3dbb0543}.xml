@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{37090593-685c-40e0-9c97-05fd3dbb0543}">
+		<property name="assetPath">
+			<value>music_game_01_startroom.wav</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>55.704671201814058</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{b6d67c80-a69f-47ba-948e-2836127fb387}</destination>
+		</relationship>
+	</object>
+</objects>

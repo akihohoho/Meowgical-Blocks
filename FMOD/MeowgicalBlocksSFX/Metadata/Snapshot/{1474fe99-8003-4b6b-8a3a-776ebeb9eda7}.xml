@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="Snapshot" id="{1474fe99-8003-4b6b-8a3a-776ebeb9eda7}">
+		<property name="name">
+			<value>Duck</value>
+		</property>
+		<relationship name="mixer">
+			<destination>{fd7a7bb1-b42c-4ffe-8067-3c35a8f78d9e}</destination>
+		</relationship>
+		<relationship name="automatableProperties">
+			<destination>{0242e36f-d355-423a-acea-855d1ea6b32c}</destination>
+		</relationship>
+		<relationship name="markerTracks">
+			<destination>{032c6310-6038-4e92-8416-99c04100c125}</destination>
+		</relationship>
+		<relationship name="timeline">
+			<destination>{fbf096fc-cedb-4442-bd85-639fbeb8131c}</destination>
+		</relationship>
+		<relationship name="snapshotMasterTrack">
+			<destination>{494ff990-d92f-4d35-b80d-f553522d51ab}</destination>
+		</relationship>
+		<relationship name="snapshotProperties">
+			<destination>{0e843972-9a56-4386-8029-e04928f4e792}</destination>
+		</relationship>
+		<relationship name="snapshotTracks">
+			<destination>{fa3cf011-d0e3-47ba-b018-d3fd9b15e1a9}</destination>
+		</relationship>
+	</object>
+	<object class="EventAutomatableProperties" id="{0242e36f-d355-423a-acea-855d1ea6b32c}" />
+	<object class="MarkerTrack" id="{032c6310-6038-4e92-8416-99c04100c125}" />
+	<object class="Timeline" id="{fbf096fc-cedb-4442-bd85-639fbeb8131c}" />
+	<object class="SnapshotMasterTrack" id="{494ff990-d92f-4d35-b80d-f553522d51ab}" />
+	<object class="SnapshotProperty" id="{0e843972-9a56-4386-8029-e04928f4e792}">
+		<property name="propertyName">
+			<value>volume</value>
+		</property>
+		<property name="value">
+			<value>-16</value>
+		</property>
+		<relationship name="automatableObject">
+			<destination>{bf9a746a-fbbc-4190-84be-3ca4e86fa256}</destination>
+		</relationship>
+	</object>
+	<object class="SnapshotTrack" id="{fa3cf011-d0e3-47ba-b018-d3fd9b15e1a9}">
+		<relationship name="mixerStrip">
+			<destination>{bf9a746a-fbbc-4190-84be-3ca4e86fa256}</destination>
+		</relationship>
+	</object>
+</objects>

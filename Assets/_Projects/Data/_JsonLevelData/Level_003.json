@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "name": "Level_003",
+  "levelNumber": 3,
+  "timeLimit": 300,
+  "difficulty": "Easy",
+  "maker": "NganChau",
+  "date": "071226",
+  "revision": "0",
+  "note": "new",
+  "board": {
+    "width": 5,
+    "height": 6,
+    "blocked": []
+  },
+  "blocks": [
+    {
+      "color": "LightBlue",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "pos": {
+        "x": 1,
+        "y": 2
+      },
+      "arrowAxis": "Free",
+      "hasLayer": false,
+      "innerColor": "Red",
+      "iceCount": 0,
+      "isMagic": false,
+      "isKey": false,
+      "lockCount": 0
+    },
+    {
+      "color": "Red",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        }
+      ],
+      "pos": {
+        "x": 2,
+        "y": 2
+      },
+      "arrowAxis": "Free",
+      "hasLayer": false,
+      "innerColor": "Red",
+      "iceCount": 0,
+      "isMagic": false,
+      "isKey": false,
+      "lockCount": 0
+    },
+    {
+      "color": "Yellow",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "pos": {
+        "x": 2,
+        "y": 1
+      },
+      "arrowAxis": "Free",
+      "hasLayer": false,
+      "innerColor": "Red",
+      "iceCount": 0,
+      "isMagic": false,
+      "isKey": false,
+      "lockCount": 0
+    }
+  ],
+  "doors": [
+    {
+      "color": "LightBlue",
+      "direction": "Up",
+      "pos": {
+        "x": 0,
+        "y": 6
+      },
+      "length": 2,
+      "isMagic": false,
+      "iceCount": 0
+    },
+    {
+      "color": "Red",
+      "direction": "Left",
+      "pos": {
+        "x": -1,
+        "y": 2
+      },
+      "length": 2,
+      "isMagic": false,
+      "iceCount": 0
+    },
+    {
+      "color": "Red",
+      "direction": "Right",
+      "pos": {
+        "x": 5,
+        "y": 2
+      },
+      "length": 2,
+      "isMagic": false,
+      "iceCount": 0
+    },
+    {
+      "color": "Yellow",
+      "direction": "Down",
+      "pos": {
+        "x": 3,
+        "y": -1
+      },
+      "length": 2,
+      "isMagic": false,
+      "iceCount": 0
+    }
+  ]
+}

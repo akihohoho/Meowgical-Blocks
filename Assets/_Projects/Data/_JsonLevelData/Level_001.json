@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "name": "Level_001",
+  "levelNumber": 1,
+  "timeLimit": 300,
+  "difficulty": "Easy",
+  "maker": "NganChau",
+  "date": "071226",
+  "revision": "0",
+  "note": "new",
+  "board": {
+    "width": 5,
+    "height": 5,
+    "blocked": []
+  },
+  "blocks": [
+    {
+      "color": "LightBlue",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        }
+      ],
+      "pos": {
+        "x": 0,
+        "y": 1
+      },
+      "arrowAxis": "Free",
+      "hasLayer": false,
+      "innerColor": "LightBlue",
+      "iceCount": 0,
+      "isMagic": false,
+      "isKey": false,
+      "lockCount": 0
+    },
+    {
+      "color": "LightGreen",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "pos": {
+        "x": 2,
+        "y": 2
+      },
+      "arrowAxis": "Free",
+      "hasLayer": false,
+      "innerColor": "LightGreen",
+      "iceCount": 0,
+      "isMagic": false,
+      "isKey": false,
+      "lockCount": 0
+    }
+  ],
+  "doors": [
+    {
+      "color": "LightBlue",
+      "direction": "Up",
+      "pos": {
+        "x": 0,
+        "y": 5
+      },
+      "length": 2,
+      "isMagic": false,
+      "iceCount": 0
+    },
+    {
+      "color": "LightGreen",
+      "direction": "Down",
+      "pos": {
+        "x": 2,
+        "y": -1
+      },
+      "length": 3,
+      "isMagic": false,
+      "iceCount": 0
+    }
+  ]
+}

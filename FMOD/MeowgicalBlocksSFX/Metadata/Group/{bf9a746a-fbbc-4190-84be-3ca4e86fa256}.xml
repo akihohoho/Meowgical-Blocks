@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="MixerGroup" id="{bf9a746a-fbbc-4190-84be-3ca4e86fa256}">
+		<property name="name">
+			<value>Music</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{33cf3991-a805-4262-9fa0-6beb0e3deabf}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{389706e4-32c2-4ff3-9f55-d6a12728dd5c}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{343d8e07-c873-41e9-914d-79202719370d}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{33cf3991-a805-4262-9fa0-6beb0e3deabf}">
+		<relationship name="effects">
+			<destination>{9c61ac49-b879-4123-a277-c7eda1f93521}</destination>
+			<destination>{650f8476-9bdf-4d68-9cff-5b108ff3a3ed}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{389706e4-32c2-4ff3-9f55-d6a12728dd5c}" />
+	<object class="MixerBusFader" id="{9c61ac49-b879-4123-a277-c7eda1f93521}" />
+	<object class="MultibandEqEffect" id="{650f8476-9bdf-4d68-9cff-5b108ff3a3ed}">
+		<property name="filterTypeA">
+			<value>2</value>
+		</property>
+		<property name="frequencyA">
+			<value>22000</value>
+		</property>
+	</object>
+</objects>

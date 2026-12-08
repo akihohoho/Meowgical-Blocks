@@ -552,13 +552,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77cd1c4b89553d743b41b5190f29342c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
-  levelTest: {fileID: 11400000, guid: 55e626033db71a1418bae8a9d4a8e0d8, type: 2}
+  _gameManager: {fileID: 0}
+  levels: []
+  useJsonLevels: 1
+  levelFiles: []
+  resourcesFolder: Levels
+  doorManager: {fileID: 0}
+  startFromFirstLevel: 1
   boardContainer: {fileID: 1452999836}
   blockContainer: {fileID: 1621107151}
   doorContainer: {fileID: 1442895213}
   boardSpawn: {fileID: 1661720710}
   blockSpawn: {fileID: 1661720709}
   doorSpawn: {fileID: 1661720708}
+  cameraFitter: {fileID: 0}
 --- !u!4 &1661720706
 Transform:
   m_ObjectHideFlags: 0
@@ -599,6 +606,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoorSpawn
   doorPrefab: {fileID: 4545882971668239418, guid: 0ad91cafb56d93d4ba5bcea6e0458f4b, type: 3}
+  doorManager: {fileID: 0}
 --- !u!114 &1661720709
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -625,6 +633,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoardSpawn
   boardPrefab: {fileID: 4545882971668239418, guid: 13c05990e7b7544499dc4cc705c5dbe4, type: 3}
+  tileA: {fileID: 0}
+  tileB: {fileID: 0}
+  useFrame: 1
+  darkCellColor: {r: 0.94509804, g: 0.8509804, b: 0.65882355, a: 1}
+  frameSortingOrder: -12
 --- !u!1 &1788976271
 GameObject:
   m_ObjectHideFlags: 0
