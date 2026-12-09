@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 
 // Quản lý cơ chế của cả level:
@@ -13,7 +14,7 @@ public class MechanicManager : MonoBehaviour
     [SerializeField] private GameManager gameManager;
 
     private int exitCount;                                     // Số lần khối thoát trong level này
-    private readonly List<int> keysCollected = new List<int>(); // Mã các chìa đã thoát ra
+    private readonly Dictionary<int, int> keysCollected = new Dictionary<int, int>(); // Mã chìa -> số khối chìa mã đó đã thoát
 
     private void Awake()
     {
@@ -27,31 +28,49 @@ public class MechanicManager : MonoBehaviour
     // Level mới: xoá số đếm cũ
     private void ResetLevel()
     {
+        // Chờ màn mở đầu (khối rơi xuống) xong rồi giới thiệu mechanic mới (trước popup booster mới 1 chút)
+        DOTween.Kill(this);
+        DOVirtual.DelayedCall(0.9f, () => { if (gameManager.IsPlaying) MechanicIntro.Check(); }).SetTarget(this);
         exitCount = 0;
         keysCollected.Clear();
     }
 
     // 1 khối vừa đi vào cửa (do người chơi kéo, hoặc do booster Magnet)
-    public void ExitBlock(BlockInstance block)
+    public void ExitBlock(BlockInstance block, DoorInstance door = null)
     {
         BlockMechanic mechanic = block.GetComponent<BlockMechanic>();
 
         if (mechanic != null && mechanic.HasLayer)
         {
             // Layer: lớp ngoài đi qua cửa, khối ở lại bàn với màu lớp trong (không tính là ăn khối)
-            mechanic.PeelLayer();
+            mechanic.PeelLayer(door != null ? door : BlockEaterEffects.FindDoor(block));
         }
         else
         {
             // Khối thường / khối chìa: thu nhỏ rồi biến mất, xong sẽ báo OnBlockEaten cho GameManager
-            if (mechanic != null && mechanic.KeyId > 0) keysCollected.Add(mechanic.KeyId);
+            if (mechanic != null && mechanic.KeyId > 0)
+            {
+                keysCollected.TryGetValue(mechanic.KeyId, out int got);
+                keysCollected[mechanic.KeyId] = got + 1;
+                FlyKeyToLocks(block, mechanic.KeyId);   // [HIỆU ỨNG] chìa bay vào ổ khoá
+            }
             block.CancelLift();
-            block.HideOutline();
-            block.GetComponent<BlockEaterEffects>().Play();
+            block.GetComponent<BlockEaterEffects>().Play(door);
         }
 
         exitCount++;
         RefreshAll();
+    }
+
+    // Chìa bay theo đường cong từ khối chìa tới mọi ổ khoá cùng mã
+    private void FlyKeyToLocks(BlockInstance keyBlock, int keyId)
+    {
+        float cell = keyBlock.CellSize * keyBlock.CellDistance.x;
+        foreach (BlockMechanic m in FindObjectsByType<BlockMechanic>(FindObjectsSortMode.None))
+        {
+            if (m.LockId != keyId) continue;
+            MechanicFeel.KeyFly(BlockSkin.Get("Mech_Key"), keyBlock.transform.position, m.LockWorldPosition, cell, 50);
+        }
     }
 
     // Cập nhật băng/khoá của mọi khối và cửa đang có trên bàn

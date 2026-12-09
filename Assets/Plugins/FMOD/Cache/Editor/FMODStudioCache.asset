@@ -15,10 +15,10 @@ MonoBehaviour:
   Path: FMOD/MeowgicalBlocksSFX/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639323650898305710
+  lastModified: 639324133610512375
   FileSizes:
   - Name: Desktop
-    Value: 1223616
+    Value: 1224320
   Exists: 1
 --- !u!114 &-2044340406287192215
 MonoBehaviour:
@@ -74,7 +74,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: 3356848566170006456}
   cacheVersion: 131860
-  cacheTime: 639323650898320913
+  cacheTime: 639324133610552348
   SerializableEventsDict:
   - key: event:/Music/Game
     index: 0
@@ -111,6 +111,7 @@ MonoBehaviour:
   IsOneShot: 1
   Parameters:
   - {fileID: 1659241586849024720}
+  - {fileID: 5508631509812543049}
   MinDistance: 1
   MaxDistance: 20
   Length: 55704
@@ -180,10 +181,34 @@ MonoBehaviour:
   Path: FMOD/MeowgicalBlocksSFX/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639323650898320913
+  lastModified: 639324133610552348
   FileSizes:
   - Name: Desktop
-    Value: 1036
+    Value: 1086
+  Exists: 1
+--- !u!114 &5508631509812543049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Game/Progress
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: Progress
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 3516497868
+    data2: 2793407231
+  Type: 0
+  IsGlobal: 0
+  Labels: []
   Exists: 1
 --- !u!114 &6696405552154022866
 MonoBehaviour:

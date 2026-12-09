@@ -36,7 +36,7 @@
 			<value>frequencyA</value>
 		</property>
 		<property name="value">
-			<value>800</value>
+			<value>4200</value>
 		</property>
 		<relationship name="automatableObject">
 			<destination>{650f8476-9bdf-4d68-9cff-5b108ff3a3ed}</destination>
@@ -47,7 +47,7 @@
 			<value>volume</value>
 		</property>
 		<property name="value">
-			<value>-6</value>
+			<value>-3</value>
 		</property>
 		<relationship name="automatableObject">
 			<destination>{bf9a746a-fbbc-4190-84be-3ca4e86fa256}</destination>

@@ -11,8 +11,6 @@ public class BlockInstance : MonoBehaviour
     [SerializeField] private GameObject cellPrefab;
     [SerializeField] private bool isActive;
     [SerializeField] private bool mergeCells = true; // Bật: các ô hiển thị thành 1 khối liền. Tắt: từng ô riêng như cũ
-    [SerializeField] private float edgeInset = 0.035f; // Thu mép ngoài block vào (theo cỡ ô) để 2 block cạnh nhau có khe hở như Figma (Figma: 1.65px / ô 47.4px)
-    private Mesh mergedMesh;
     
     public static event Action OnLifted;
     public static event Action<Vector2> OnMoved;
@@ -20,12 +18,8 @@ public class BlockInstance : MonoBehaviour
     [Header("Hiệu ứng nhấc block")]
     [SerializeField] private float liftScale = 1.08f;  // Block phình to bao nhiêu khi đang được kéo
     [SerializeField] private float liftTime = 0.1f;
-    [SerializeField] private float outlineWidth = 0.05f;       // Độ dày viền khi được chọn, tính theo cỡ ô
-    [SerializeField] private Color outlineColor = Color.white;
     [SerializeField] private int liftSortingBoost = 50;        // Block đang kéo được vẽ trên các block khác
     private Coroutine liftRoutine;
-    private GameObject outline;
-    private Mesh outlineMesh;
     private Renderer[] renderers;
     private int[] baseOrders;
 
@@ -34,6 +28,8 @@ public class BlockInstance : MonoBehaviour
     private float cellSize;
     private Vector2 cellDistance;
     private SpriteRenderer cellTemplate;   // Ô mẫu (ẩn) để lấy material/thứ tự vẽ khi dựng lại hình
+    private BlockFeel feel;                // Hiệu ứng cảm giác (có thể null nếu không có hình)
+    public BlockFeel Feel => feel;
 
     public int ID => id;
     public Vector2Int Pos => pos;
@@ -73,6 +69,14 @@ public class BlockInstance : MonoBehaviour
 
         cellTemplate = cellRenderer;
         if (cellRenderer != null) CreateMergedVisual(cellRenderer, cellSize, cellDistance);
+
+        // Hiệu ứng nhấc/kéo/thả/va chạm/vào cửa (Effects/BlockFeel)
+        SpriteRenderer art = transform.Find("MergedVisual")?.GetComponent<SpriteRenderer>();
+        if (art != null)
+        {
+            feel = gameObject.AddComponent<BlockFeel>();
+            feel.Init(cellSize * cellDistance.x, art.sprite, art);
+        }
     }
 
     // [MỚI] Đổi màu khối đang có trên bàn (dùng cho Layer): xoá hình cũ rồi dựng lại bằng màu mới
@@ -81,13 +85,11 @@ public class BlockInstance : MonoBehaviour
         currentColor = newColor;
         if (cellTemplate == null) return;
 
-        foreach (string part in new[] { "MergedVisual", "Outline", "Paw" })
+        foreach (string part in new[] { "MergedVisual", "Paw" })
         {
             Transform old = transform.Find(part);
             if (old != null) Destroy(old.gameObject);
         }
-        if (mergedMesh != null) Destroy(mergedMesh);
-        if (outlineMesh != null) Destroy(outlineMesh);
 
         renderers = null;   // Danh sách renderer cũ không còn đúng, lần sau tự lấy lại
         CreateMergedVisual(cellTemplate, cellSize, cellDistance);
@@ -95,77 +97,37 @@ public class BlockInstance : MonoBehaviour
 
     private void CreateMergedVisual(SpriteRenderer cellRenderer, float cellSize, Vector2 cellDistance)
     {
-        // Ô nhỏ lại nhưng giữ nguyên khoảng cách tâm các ô: mép ngoài lùi vào, chỗ 2 ô cùng block vẫn liền
+        // Hình block vẽ bằng BlockArt theo Figma: 1 ảnh cho cả block, khe/bo góc tính theo 1 ô lưới
         float pitchX = cellSize * cellDistance.x, pitchY = cellSize * cellDistance.y;
-        cellSize *= 1f - edgeInset * 2f;
-        cellDistance = new Vector2(pitchX / cellSize, pitchY / cellSize);
-
-        Sprite skin = BlockSkin.Block(currentColor);
-        Sprite tile = skin != null ? skin : cellRenderer.sprite;
-        if (skin != null)
-        {
-            mergedMesh = BlockMergedMesh.Build(tile, dataType.Child, cellSize, cellDistance, Color.white, new Vector2(0.5f, 0.5f));
-        }
-        else
-        {
-            mergedMesh = BlockMergedMesh.Build(tile, dataType.Child, cellSize, cellDistance, ColorPalette.GetColor(currentColor));
-        }
+        Sprite art = BlockArt.Get(dataType.Child, currentColor, pitchX);
 
         GameObject visual = new GameObject("MergedVisual");
         visual.layer = gameObject.layer;
         visual.transform.SetParent(transform, false);
-        visual.AddComponent<MeshFilter>().sharedMesh = mergedMesh;
+        visual.transform.localScale = new Vector3(1f, pitchY / pitchX, 1f); // ô không vuông thì kéo theo chiều dọc
 
-        MeshRenderer meshRenderer = visual.AddComponent<MeshRenderer>();
-        meshRenderer.sharedMaterial = cellRenderer.sharedMaterial;
-        meshRenderer.sortingLayerID = cellRenderer.sortingLayerID;
-        meshRenderer.sortingOrder = cellRenderer.sortingOrder;
+        SpriteRenderer sr = visual.AddComponent<SpriteRenderer>();
+        sr.sprite = art;
+        sr.sharedMaterial = cellRenderer.sharedMaterial;
+        sr.sortingLayerID = cellRenderer.sortingLayerID;
+        sr.sortingOrder = cellRenderer.sortingOrder;
 
-        // Material sprite lấy texture và màu từ SpriteRenderer, mesh phải tự truyền vào
-        MaterialPropertyBlock block = new MaterialPropertyBlock();
-        block.SetTexture("_MainTex", tile.texture);
-        block.SetColor("_RendererColor", Color.white);
-        block.SetVector("_Flip", Vector4.one);
-        meshRenderer.SetPropertyBlock(block);
+        // Dấu chân mèo: object con của block, cỡ 0.32 ô, đặt theo BlockArt.IconCenter, luôn dựng đứng
+        Vector2 icon = BlockArt.IconCenter(dataType.Child);
+        float pawSize = 0.32f * pitchX;
+        BlockSkin.AddChild(transform, "Paw", BlockArt.Paw(currentColor), new Vector3(icon.x * pitchX, icon.y * pitchY, 0f),
+            new Vector2(pawSize, pawSize), 0f, sr, 1);
 
-        if (skin != null) AddPaw(cellRenderer, cellSize, cellDistance);
-        CreateOutline(meshRenderer, cellSize, cellDistance);
     }
 
-    // Viền sáng phía sau block, chỉ hiện khi block đang được kéo.
-    // Dựng lại đúng hình block bằng BlockMergedMesh (bo góc như block) nhưng to hơn một chút và tô trắng,
-    // đặt sau lưng block nên chỉ lộ ra một đường viền mảnh ôm sát hình block
-    private void CreateOutline(MeshRenderer sortingFrom, float cellSize, Vector2 cellDistance)
+    // Booster đang chờ chọn khối: khối chọn được nổi lên trên lớp nền tối (boost thật lớn) và thở nhịp nhàng
+    public void SetHighlight(bool on, int boost)
     {
-        // Ô to hơn (thêm outlineWidth mỗi bên) nhưng tâm các ô giữ nguyên chỗ cũ:
-        // giữ tích cellSize * cellDistance không đổi
-        float bigSize = cellSize * (1f + outlineWidth * 2f);
-        Vector2 bigDistance = cellDistance * (cellSize / bigSize);
-
-        Sprite shape = ProceduralSprites.RoundedRect;
-        outlineMesh = BlockMergedMesh.Build(shape, dataType.Child, bigSize, bigDistance, outlineColor, new Vector2(0.5f, 0.5f));
-        outlineMesh.name = "BlockOutline";
-
-        outline = new GameObject("Outline");
-        outline.layer = gameObject.layer;
-        outline.transform.SetParent(transform, false);
-        outline.AddComponent<MeshFilter>().sharedMesh = outlineMesh;
-
-        var renderer = outline.AddComponent<MeshRenderer>();
-        renderer.sharedMaterial = sortingFrom.sharedMaterial;
-        renderer.sortingLayerID = sortingFrom.sortingLayerID;
-        renderer.sortingOrder = sortingFrom.sortingOrder - 1;   // Vẽ sau lưng block
-
-        var block = new MaterialPropertyBlock();
-        block.SetTexture("_MainTex", shape.texture);   // Hình bo góc màu trắng, màu viền lấy từ vertex color
-        block.SetColor("_RendererColor", Color.white);
-        block.SetVector("_Flip", Vector4.one);
-        renderer.SetPropertyBlock(block);
-
-        outline.SetActive(false);
+        SetSortingBoost(on ? boost : 0);
+        if (feel != null) feel.SetHighlight(on);
     }
 
-    // Đổi thứ tự vẽ của mọi phần hình block (mesh, dấu chân, viền).
+    // Đổi thứ tự vẽ của mọi phần hình block (hình khối và dấu chân).
     // Block đang kéo được đẩy lên trên để phình to ra không bị block khác đè lên
     private void SetSortingBoost(int boost)
     {
@@ -175,34 +137,10 @@ public class BlockInstance : MonoBehaviour
             baseOrders = new int[renderers.Length];
             for (int i = 0; i < renderers.Length; i++) baseOrders[i] = renderers[i].sortingOrder;
         }
-        for (int i = 0; i < renderers.Length; i++) renderers[i].sortingOrder = baseOrders[i] + boost;
-    }
-
-    // 1 dấu chân mèo / block, đặt ở ô gần tâm block nhất (khối chữ L vẫn nằm trên block)
-    private void AddPaw(SpriteRenderer sortingFrom, float cellSize, Vector2 cellDistance)
-    {
-        Sprite paw = BlockSkin.Paw(currentColor);
-        if (paw == null || dataType.Child.Count == 0) return;
-
-        Vector2 center = Vector2.zero;
-        foreach (Vector2Int c in dataType.Child) center += (Vector2)c;
-        center /= dataType.Child.Count;
-
-        Vector2Int best = dataType.Child[0];
-        foreach (Vector2Int c in dataType.Child)
+        for (int i = 0; i < renderers.Length; i++)
         {
-            if (((Vector2)c - center).sqrMagnitude < ((Vector2)best - center).sqrMagnitude) best = c;
+            if (renderers[i] != null) renderers[i].sortingOrder = baseOrders[i] + boost;   // Hạt lấp lánh tự huỷ => có thể null
         }
-
-        Vector3 pos = new Vector3(best.x * cellSize * cellDistance.x, best.y * cellSize * cellDistance.y, 0);
-        float size = cellSize * 0.42f;
-        BlockSkin.AddChild(transform, "Paw", paw, pos, new Vector2(size, size), 0f, sortingFrom, 1);
-    }
-
-    private void OnDestroy()
-    {
-        if (mergedMesh != null) Destroy(mergedMesh);
-        if (outlineMesh != null) Destroy(outlineMesh);
     }
 
     public List<Vector2Int> GetOccupiedCells() => GetOccupiedCells(pos);
@@ -231,6 +169,7 @@ public class BlockInstance : MonoBehaviour
 
     public void MoveBlock(Vector2 worldPos)
     {
+        if (feel != null) { feel.SetTarget(worldPos); return; }   // Trượt mượt tới ô mới
         transform.position = worldPos;
     }
 
@@ -238,9 +177,9 @@ public class BlockInstance : MonoBehaviour
     public void SetLifted(bool lifted)
     {
         CancelLift();
-        if (outline != null) outline.SetActive(lifted);
         SetSortingBoost(lifted ? liftSortingBoost : 0);
-        liftRoutine = StartCoroutine(ScaleTo(lifted ? liftScale : 1f));
+        if (feel != null) feel.Lift(lifted);   // Nhấc: to + cao + bóng đổ. Thả: bẹp-giãn + bụi
+        else liftRoutine = StartCoroutine(ScaleTo(lifted ? liftScale : 1f));
         if (lifted) OnLifted?.Invoke();
     }
 
@@ -249,12 +188,6 @@ public class BlockInstance : MonoBehaviour
     {
         if (liftRoutine != null) StopCoroutine(liftRoutine);
         liftRoutine = null;
-    }
-
-    // Block vào cửa: tắt viền chọn
-    public void HideOutline()
-    {
-        if (outline != null) outline.SetActive(false);
     }
 
     private IEnumerator ScaleTo(float target)

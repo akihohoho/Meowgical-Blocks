@@ -37,11 +37,13 @@ public class InputHandler : MonoBehaviour
 
     private void OnEnable()
     {
+        if (gameInputActions == null) return;
         gameInputActions.Enable();
     }
 
     private void OnDisable()
     {
+        if (gameInputActions == null) return;   // Unity nạp lại script giữa lúc Play thì biến này mất => bỏ qua
         gameInputActions.Disable();
         // Bị tắt khi ngón tay còn đang nhấn (hết giờ, thắng, pause, về Home) thì sẽ không nhận được sự kiện thả tay.
         // Tự thả luôn để lần bật lại không bị kẹt trạng thái "đang nhấn"
@@ -61,6 +63,7 @@ public class InputHandler : MonoBehaviour
     private void OnStartPress(InputAction.CallbackContext txt)
     {
         //Debug.Log("Start Press thành công!");
+        if (MiniPopup.IsOpen) return;   // Đang có popup che: không nhận chạm xuống bàn chơi
         pressState = true;
         startPos = PointerToWorld();
         lastPos = startPos; // Đề phòng trường hợp press nhanh không cập nhật lastpos

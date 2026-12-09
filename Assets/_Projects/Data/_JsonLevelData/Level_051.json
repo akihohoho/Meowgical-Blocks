@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "name": "Level_051",
+  "levelNumber": 51,
+  "timeLimit": 5,
+  "difficulty": "Easy",
+  "maker": "NganChau",
+  "date": "091226",
+  "revision": "0",
+  "note": "Level Test Lose",
+  "board": {
+    "width": 3,
+    "height": 3,
+    "blocked": []
+  },
+  "blocks": [
+    {
+      "color": "LightBlue",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "pos": {
+        "x": 1,
+        "y": 1
+      },
+      "arrowAxis": "Free",
+      "hasLayer": false,
+      "innerColor": "LightBlue",
+      "iceCount": 0,
+      "isMagic": false,
+      "isKey": false,
+      "lockCount": 0,
+      "keyId": 0,
+      "lockId": 0
+    }
+  ],
+  "doors": [
+    {
+      "color": "LightBlue",
+      "direction": "Down",
+      "pos": {
+        "x": 1,
+        "y": -1
+      },
+      "length": 2,
+      "isMagic": false,
+      "iceCount": 0
+    }
+  ]
+}

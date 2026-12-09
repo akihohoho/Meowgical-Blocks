@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 // Gắn vào nút bấm: nhấn xuống thì lún nhỏ lại, thả tay thì nảy lên rồi về kích thước cũ
 // Dùng thời gian thực (unscaled) để vẫn chạy khi game đang Pause (timeScale = 0)
@@ -24,12 +25,14 @@ public class ButtonBounce : MonoBehaviour, IPointerDownHandler, IPointerUpHandle
 
     public void OnPointerDown(PointerEventData eventData)
     {
-        Play(pressedScale, pressTime, false);
+        if (TryGetComponent(out Selectable button) && !button.IsInteractable()) return;
+        Play(Mathf.Min(pressedScale, 0.91f), pressTime, false);
     }
 
     public void OnPointerUp(PointerEventData eventData)
     {
-        Play(1f, releaseTime, true);
+        if (routine != null || !Mathf.Approximately(factor, 1f))
+            Play(1f, releaseTime + 0.06f, true);
     }
 
     private void Play(float target, float duration, bool bounce)
@@ -44,7 +47,7 @@ public class ButtonBounce : MonoBehaviour, IPointerDownHandler, IPointerUpHandle
         for (float t = 0f; t < duration; t += Time.unscaledDeltaTime)
         {
             float k = t / duration;
-            k = bounce ? Ease.OutBack(k, overshoot) : Ease.OutQuad(k);
+            k = bounce ? Ease.OutBack(k, overshoot + 2f) : Ease.OutQuad(k);
             SetFactor(Mathf.LerpUnclamped(start, target, k));
             yield return null;
         }

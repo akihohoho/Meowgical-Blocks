@@ -36,6 +36,45 @@ public static class MechanicVisual
         }
     }
 
+    private static Sprite square;
+
+    // Hình vuông trắng 1x1 đơn vị (dùng làm dải ruy băng, vệt sáng)
+    public static Sprite Square
+    {
+        get
+        {
+            if (square != null) return square;
+            var tex = new Texture2D(4, 4, TextureFormat.RGBA32, false);
+            var pixels = new Color32[16];
+            for (int i = 0; i < 16; i++) pixels[i] = new Color32(255, 255, 255, 255);
+            tex.SetPixels32(pixels);
+            tex.Apply();
+            square = Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f);
+            return square;
+        }
+    }
+
+    // Khối băng (Figma "Ice"): giữ đúng hình khối, viền xanh và vệt sáng chéo.
+    public static GameObject AddIceOverlay(BlockInstance block, string name, int sortingOrder)
+    {
+        Renderer blockMesh = FindBlockMesh(block);
+        if (blockMesh == null) return null;
+        float pitchX = block.CellSize * block.CellDistance.x, pitchY = block.CellSize * block.CellDistance.y;
+
+        var go = new GameObject(name);
+        go.layer = block.gameObject.layer;
+        go.transform.SetParent(block.transform, false);
+        go.transform.localScale = new Vector3(1f, pitchY / pitchX, 1f);
+        var sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = BlockArt.GetCustom(block.Shape, "Ice",
+            new Color32(0xF2, 0xFB, 0xFF, 0xFF), new Color32(0xC9, 0xE9, 0xFF, 0xFF), new Color32(0x4F, 0xA6, 0xE8, 0xFF),
+            pitchX, 0f, gloss: true);
+        sr.sharedMaterial = blockMesh.sharedMaterial;
+        sr.sortingLayerID = blockMesh.sortingLayerID;
+        sr.sortingOrder = sortingOrder;
+        return go;
+    }
+
     // Tạo 1 hình con (huy hiệu) đặt ở vị trí localPos, rộng size đơn vị world
     public static SpriteRenderer AddSprite(Transform parent, string name, Sprite sprite, Vector3 localPos,
         float size, int sortingOrder, float angle = 0f)
@@ -77,7 +116,7 @@ public static class MechanicVisual
     public static GameObject AddShapeOverlay(BlockInstance block, string name, Sprite sprite, Color color,
         float inset, int sortingOrder)
     {
-        MeshRenderer blockMesh = FindBlockMesh(block);
+        Renderer blockMesh = FindBlockMesh(block);
         if (blockMesh == null || sprite == null) return null;
 
         // Giống cách BlockInstance dựng hình: ô nhỏ lại nhưng khoảng cách tâm các ô giữ nguyên
@@ -105,26 +144,37 @@ public static class MechanicVisual
     }
 
     // Hình chính của khối (mesh "MergedVisual" do BlockInstance tạo)
-    public static MeshRenderer FindBlockMesh(BlockInstance block)
+    // Lớp trong của khối Layer: vẽ đúng kiểu block Figma (BlockArt) bằng màu khác, mép lùi vào inset ô
+    public static GameObject AddArtOverlay(BlockInstance block, string name, ColorType color, float inset, int sortingOrder)
     {
-        Transform visual = block.transform.Find("MergedVisual");
-        return visual != null ? visual.GetComponent<MeshRenderer>() : null;
+        Renderer blockMesh = FindBlockMesh(block);
+        if (blockMesh == null) return null;
+        float pitchX = block.CellSize * block.CellDistance.x, pitchY = block.CellSize * block.CellDistance.y;
+
+        var go = new GameObject(name);
+        go.layer = block.gameObject.layer;
+        go.transform.SetParent(block.transform, false);
+        go.transform.localScale = new Vector3(1f, pitchY / pitchX, 1f);
+        var sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = BlockArt.Get(block.Shape, color, pitchX, inset);
+        sr.sharedMaterial = blockMesh.sharedMaterial;
+        sr.sortingLayerID = blockMesh.sortingLayerID;
+        sr.sortingOrder = sortingOrder;
+        return go;
     }
 
-    // Ô của khối gần tâm khối nhất: chỗ đặt huy hiệu (giống chỗ đặt dấu chân mèo)
+    // Hình chính của block (sprite do BlockArt vẽ), dùng để lấy material / thứ tự vẽ
+    public static Renderer FindBlockMesh(BlockInstance block)
+    {
+        Transform visual = block.transform.Find("MergedVisual");
+        return visual != null ? visual.GetComponent<Renderer>() : null;
+    }
+
+    // Chỗ đặt huy hiệu: cùng quy tắc với dấu chân mèo (BlockArt.IconCenter)
     public static Vector3 CenterCellPosition(BlockInstance block)
     {
-        List<Vector2Int> cells = block.Shape;
-        Vector2 center = Vector2.zero;
-        foreach (Vector2Int c in cells) center += (Vector2)c;
-        center /= cells.Count;
-
-        Vector2Int best = cells[0];
-        foreach (Vector2Int c in cells)
-        {
-            if (((Vector2)c - center).sqrMagnitude < ((Vector2)best - center).sqrMagnitude) best = c;
-        }
+        Vector2 icon = BlockArt.IconCenter(block.Shape);
         float pitchX = block.CellSize * block.CellDistance.x, pitchY = block.CellSize * block.CellDistance.y;
-        return new Vector3(best.x * pitchX, best.y * pitchY, 0f);
+        return new Vector3(icon.x * pitchX, icon.y * pitchY, 0f);
     }
 }

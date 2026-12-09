@@ -132,11 +132,17 @@
 		</relationship>
 	</object>
 	<object class="SingleSound" id="{cf266f06-7c16-492b-bc65-4c2f3816e950}">
+		<property name="volume">
+			<value>8</value>
+		</property>
 		<relationship name="audioFile">
 			<destination>{79d48873-1da5-4fbc-b24d-7f790742c46d}</destination>
 		</relationship>
 	</object>
 	<object class="SingleSound" id="{d960eb81-1dd5-4ef2-8f60-a0452f60258c}">
+		<property name="volume">
+			<value>-7.5</value>
+		</property>
 		<relationship name="audioFile">
 			<destination>{6296e05a-e138-4fdb-8530-adb9f5443916}</destination>
 		</relationship>

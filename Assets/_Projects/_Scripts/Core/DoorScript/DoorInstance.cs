@@ -10,11 +10,11 @@ public class DoorInstance : MonoBehaviour
     [SerializeField] private GameObject doorPref;
     [SerializeField] private GameObject catPref;
     private List<Vector2Int> cell = new List<Vector2Int>();
+    private Vector3 mouthLocal;
+    private float openingLength;
 
-    [Header("Hình cửa (số đo theo Figma, tính theo cỡ ô)")]
-    [SerializeField] private float barThickness = 0.55f; // Độ dày thanh cửa (gồm cả viền kem)
-    [SerializeField] private float gapToGrid = 0.015f;   // Khe hở từ mép lưới tới mép trong thanh cửa
-    [SerializeField] private float earSpread = 0.214f;   // Tai cách tâm cửa bao nhiêu phần chiều dài cửa
+    [Header("Hình cửa (vẽ bằng DoorArt theo Figma)")]
+    [SerializeField] private float gapToFloor = 0.03f;   // Khe giữa mép sàn và viền kem của cửa (theo ô)
 
     public int ID => id;
     public Vector2Int Pos => pos;
@@ -23,6 +23,9 @@ public class DoorInstance : MonoBehaviour
     public DoorDataSO DoorData => doorData;
     public ColorType ColorType => doorData.Color;
     public Direction Direction => direction;
+    public Vector3 ExitNormal => Outward(direction);
+    public Vector3 MouthPosition => transform.TransformPoint(mouthLocal);
+    public float OpeningLength => openingLength;
     
     public void Initialize(int id, DoorDataSO doorDataSo, Vector2Int pos, Direction direction, float cellSize, Vector2 cellDistance)
     {
@@ -47,38 +50,54 @@ public class DoorInstance : MonoBehaviour
             }
         }
     }
-    // Tạo đúng 1 hình, đặt giữa các ô của cửa và phóng to cho vừa kích thước cửa
-    
-    // Tạo hình cửa theo Figma: thanh bo góc có viền kem (9-slice theo chiều dài), 2 tai mèo phía ngoài, 2 mắt ở giữa.
-    // Ảnh thanh cửa vẽ nằm ngang, mặt trên hướng ra ngoài; cửa trái/phải/dưới thì xoay ảnh cho mặt trên quay ra ngoài bàn
+    // Hình cửa theo Figma (DoorArt): thanh viên thuốc + 2 tai mèo, nằm sát ngay ngoài mép sàn, trên khung tím.
+    // Ảnh vẽ nằm ngang, tai hướng lên; cửa trái/phải/dưới thì xoay cho tai quay ra ngoài bàn.
     private void BuildVisual(float cellSize, Vector2 cellDistance)
     {
-        GameObject door = Instantiate(doorPref, transform);
-
         bool horizontal = direction == Direction.Up || direction == Direction.Down;
         Vector2 pitch = new Vector2(cellSize * cellDistance.x, cellSize * cellDistance.y);
-        float length = horizontal ? doorData.Size.x * pitch.x : doorData.Size.y * pitch.y;
-        float thick = barThickness * cellSize;
+        float pitchAlong = horizontal ? pitch.x : pitch.y;      // 1 ô theo chiều dài cửa
+        float pitchAcross = horizontal ? pitch.y : pitch.x;     // 1 ô theo chiều ngang cửa
+        int cells = horizontal ? doorData.Size.x : doorData.Size.y;
 
-        // Tâm cửa: giữa các ô cửa theo chiều dài; theo chiều ngang dịch vào để mép trong cách lưới gapToGrid ô
-        Vector3 center = new Vector3(
-            (doorData.Size.x - 1) * 0.5f * pitch.x,
-            (doorData.Size.y - 1) * 0.5f * pitch.y, 0);
+        // Tâm các ô cửa (các ô cửa nằm ngay ngoài bàn). Mép lưới giữa bàn và cửa cách tâm đó nửa ô về phía trong
         Vector3 outward = Outward(direction);
-        center -= outward * cellSize * (0.5f - gapToGrid - barThickness * 0.5f);
-        door.transform.localPosition = center;
+        Vector3 center = new Vector3((doorData.Size.x - 1) * 0.5f * pitch.x, (doorData.Size.y - 1) * 0.5f * pitch.y, 0);
+        float fromGrid = BlockArt.Gap * 0.5f + gapToFloor + DoorArt.Thickness * 0.5f;   // tâm thanh cách mép lưới (theo ô)
+        center -= outward * (0.5f - fromGrid) * pitchAcross;
+        mouthLocal = center - outward * (DoorArt.Thickness * pitchAlong * 0.5f);
+        openingLength = DoorArt.Length(cells) * pitchAlong;
 
-        Sprite skin = BlockSkin.Door(doorData.Color);
+        // "Cat" = điểm xoay ở tâm cửa, chứa thanh cửa + 2 mắt => lắc đầu / nảy cả con mèo (DoorFeel)
+        var cat = new GameObject("Cat").transform;
+        cat.gameObject.layer = gameObject.layer;
+        cat.SetParent(transform, false);
+        cat.localPosition = center;
+
+        GameObject door = Instantiate(doorPref, cat);
+        door.transform.localPosition = Vector3.zero;
+        door.transform.localRotation = Quaternion.Euler(0, 0, Angle(direction));
+        door.transform.localScale = Vector3.one;
         SpriteRenderer sr = door.GetComponent<SpriteRenderer>();
-        if (skin != null && sr != null)
-        {
-            ApplySkin(door, sr, skin, center, length, thick);
-            return;
-        }
+        sr.drawMode = SpriteDrawMode.Simple;
+        sr.color = Color.white;
+        sr.sprite = DoorArt.Get(doorData.Color, cells, pitchAlong);
 
-        // Không có ảnh skin: hình chữ nhật tô màu như cũ
-        GridVisual.FitToSize(door, horizontal ? new Vector2(length, thick) : new Vector2(thick, length));
-        ColorPalette.ApplyColor(door, doorData.Color);
+        // 2 mắt chấm ở giữa thanh (object riêng để chớp mắt, cửa phép thì ẩn đi thay bằng ngôi sao)
+        Vector3 along = horizontal ? Vector3.right : Vector3.up;
+        float eye = DoorArt.EyeRadius * 2f * pitchAlong;
+        float gap = DoorArt.EyeGap * pitchAlong;
+        AddEye(cat, "EyeA", along * gap, eye, sr);
+        AddEye(cat, "EyeB", -along * gap, eye, sr);
+
+        gameObject.AddComponent<DoorFeel>().Init(cat, pitchAlong, sr);
+    }
+
+    private void AddEye(Transform parent, string name, Vector3 localPos, float size, SpriteRenderer bar)
+    {
+        Sprite dot = MechanicVisual.Circle;
+        SpriteRenderer eye = BlockSkin.AddChild(parent, name, dot, localPos, new Vector2(size, size), 0f, bar, 1);
+        eye.color = DoorArt.EyeColor;
     }
 
     private static Vector3 Outward(Direction dir)
@@ -100,42 +119,6 @@ public class DoorInstance : MonoBehaviour
             case Direction.Left: return 90f;
             case Direction.Right: return -90f;
             default: return 0f;
-        }
-    }
-
-    private void ApplySkin(GameObject door, SpriteRenderer sr, Sprite skin, Vector3 center, float length, float thick)
-    {
-        // Phóng đều để chiều cao ảnh = độ dày cửa, rồi kéo dài phần giữa (9-slice) cho đủ chiều dài
-        float k = thick / skin.bounds.size.y;
-        float angle = Angle(direction);
-        sr.sprite = skin;
-        sr.color = Color.white;
-        sr.drawMode = SpriteDrawMode.Sliced;
-        door.transform.localRotation = Quaternion.Euler(0, 0, angle);
-        door.transform.localScale = new Vector3(k, k, 1f);
-        sr.size = new Vector2(length / k, skin.bounds.size.y);
-
-        Vector3 outward = Outward(direction);
-        Vector3 along = (direction == Direction.Up || direction == Direction.Down) ? Vector3.right : Vector3.up;
-
-        // Tai: số đo lấy từ Figma (tai rộng 0.6, cao 0.48 độ dày cửa, nhô ra khỏi mép ngoài, nằm sau thanh cửa)
-        Sprite ear = BlockSkin.Ear(doorData.Color);
-        if (ear != null)
-        {
-            Vector2 earSize = new Vector2(thick * 0.6f, thick * 0.48f);
-            Vector3 earBase = center + outward * (thick * 0.5f + thick * 0.046f);
-            float offset = length * earSpread;
-            BlockSkin.AddChild(transform, "EarA", ear, earBase + along * offset, earSize, angle, sr, -1);
-            BlockSkin.AddChild(transform, "EarB", ear, earBase - along * offset, earSize, angle, sr, -1);
-        }
-
-        // 2 mắt nhỏ ở giữa thanh
-        Sprite dot = BlockSkin.Dot;
-        if (dot != null)
-        {
-            float d = thick * 0.14f, gap = thick * 0.147f;
-            BlockSkin.AddChild(transform, "EyeA", dot, center + along * gap, new Vector2(d, d), 0f, sr, 1);
-            BlockSkin.AddChild(transform, "EyeB", dot, center - along * gap, new Vector2(d, d), 0f, sr, 1);
         }
     }
 }

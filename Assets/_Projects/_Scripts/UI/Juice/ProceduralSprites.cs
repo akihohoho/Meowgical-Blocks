@@ -4,7 +4,10 @@ using UnityEngine;
 public static class ProceduralSprites
 {
     private const int Size = 64;
-    private static Sprite sparkle, bubble;
+    private static Sprite sparkle, bubble, glow;
+
+    public static Sprite Glow => glow != null ? glow : (glow = Make((x, y) =>
+        Mathf.Pow(Mathf.Clamp01(1f - Mathf.Sqrt(x * x + y * y)), 1.8f)));
 
     // Ngôi sao 4 cánh lấp lánh, có quầng sáng mờ
     public static Sprite Sparkle => sparkle != null ? sparkle : (sparkle = Make((x, y) =>

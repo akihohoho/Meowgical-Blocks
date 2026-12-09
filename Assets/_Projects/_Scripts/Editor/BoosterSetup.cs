@@ -28,8 +28,8 @@ public static class BoosterSetup
 
         // Gắn 2 manager lên object gốc chứa LevelManager (object "Manager")
         GameObject host = level.transform.root.gameObject;
-        var mechanics = host.GetComponent<MechanicManager>() ?? Undo.AddComponent<MechanicManager>(host);
-        var boosters = host.GetComponent<BoosterManager>() ?? Undo.AddComponent<BoosterManager>(host);
+        var mechanics = GetOrAdd<MechanicManager>(host);
+        var boosters = GetOrAdd<BoosterManager>(host);
 
         Transform row = pause.transform.Find("HUD/Boosters");
         Transform magnetBadge = row.Find("booster_Magnet_count");
@@ -47,7 +47,7 @@ public static class BoosterSetup
         slots.arraySize = 4;
         SetupSlot(slots.GetArrayElementAtIndex(0), row, BoosterType.Hourglass, "Hourglass", "038_booster_Hourglass.png", 2, 0, magnetBadge, magnetText, lockTag, lockText);
         SetupSlot(slots.GetArrayElementAtIndex(1), row, BoosterType.Magnet, "Magnet", "041_booster_Magnet.png", 4, 1, magnetBadge, magnetText, lockTag, lockText);
-        SetupSlot(slots.GetArrayElementAtIndex(2), row, BoosterType.Shuffle, "Shuffle", "046_booster_Shuffle_open.png", 6, 2, magnetBadge, magnetText, lockTag, lockText);
+        SetupSlot(slots.GetArrayElementAtIndex(2), row, BoosterType.Shuffle, "Shuffle", "046_booster_Shuffle_open.png", BoosterManager.ShuffleUnlockLevel, 2, magnetBadge, magnetText, lockTag, lockText);
         SetupSlot(slots.GetArrayElementAtIndex(3), row, BoosterType.Wand, "Wand", "035_booster_Wand.png", 8, 3, magnetBadge, magnetText, lockTag, lockText);
         so.ApplyModifiedProperties();
 
@@ -149,5 +149,11 @@ public static class BoosterSetup
     }
 
     private static Sprite Load(string path) => AssetDatabase.LoadAssetAtPath<Sprite>(path);
+    // Lấy component có sẵn, chưa có thì thêm (không dùng "??" vì Unity trả về null giả trong Editor)
+    private static T GetOrAdd<T>(GameObject go) where T : Component
+    {
+        T c = go.GetComponent<T>();
+        return c != null ? c : Undo.AddComponent<T>(go);
+    }
 }
 #endif

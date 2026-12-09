@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "name": "Level_025",
+  "levelNumber": 25,
+  "timeLimit": 300,
+  "difficulty": "Easy",
+  "maker": "NganChau",
+  "date": "091226",
+  "revision": "0",
+  "note": "new\nLevel unlock Ice",
+  "board": {
+    "width": 5,
+    "height": 5,
+    "blocked": []
+  },
+  "blocks": [
+    {
+      "color": "Red",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "pos": {
+        "x": 1,
+        "y": 4
+      },
+      "arrowAxis": "Free",
+      "hasLayer": false,
+      "innerColor": "Red",
+      "iceCount": 3,
+      "isMagic": false,
+      "isKey": false,
+      "lockCount": 0,
+      "keyId": 0,
+      "lockId": 0
+    },
+    {
+      "color": "Orange",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        }
+      ],
+      "pos": {
+        "x": 2,
+        "y": 1
+      },
+      "arrowAxis": "Free",
+      "hasLayer": false,
+      "innerColor": "Orange",
+      "iceCount": 0,
+      "isMagic": false,
+      "isKey": false,
+      "lockCount": 0,
+      "keyId": 0,
+      "lockId": 0
+    },
+    {
+      "color": "LightBlue",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        }
+      ],
+      "pos": {
+        "x": 3,
+        "y": 1
+      },
+      "arrowAxis": "Free",
+      "hasLayer": false,
+      "innerColor": "LightBlue",
+      "iceCount": 0,
+      "isMagic": false,
+      "isKey": false,
+      "lockCount": 0,
+      "keyId": 0,
+      "lockId": 0
+    },
+    {
+      "color": "Pink",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        }
+      ],
+      "pos": {
+        "x": 1,
+        "y": 1
+      },
+      "arrowAxis": "Free",
+      "hasLayer": false,
+      "innerColor": "Pink",
+      "iceCount": 0,
+      "isMagic": false,
+      "isKey": false,
+      "lockCount": 0,
+      "keyId": 0,
+      "lockId": 0
+    },
+    {
+      "color": "Red",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "pos": {
+        "x": 2,
+        "y": 3
+      },
+      "arrowAxis": "Free",
+      "hasLayer": false,
+      "innerColor": "Red",
+      "iceCount": 0,
+      "isMagic": false,
+      "isKey": false,
+      "lockCount": 0,
+      "keyId": 0,
+      "lockId": 0
+    }
+  ],
+  "doors": [
+    {
+      "color": "Pink",
+      "direction": "Left",
+      "pos": {
+        "x": -1,
+        "y": 1
+      },
+      "length": 2,
+      "isMagic": false,
+      "iceCount": 0
+    },
+    {
+      "color": "LightBlue",
+      "direction": "Right",
+      "pos": {
+        "x": 5,
+        "y": 1
+      },
+      "length": 2,
+      "isMagic": false,
+      "iceCount": 0
+    },
+    {
+      "color": "Orange",
+      "direction": "Up",
+      "pos": {
+        "x": 1,
+        "y": 5
+      },
+      "length": 3,
+      "isMagic": false,
+      "iceCount": 0
+    },
+    {
+      "color": "Red",
+      "direction": "Down",
+      "pos": {
+        "x": 1,
+        "y": -1
+      },
+      "length": 3,
+      "isMagic": false,
+      "iceCount": 0
+    }
+  ]
+}

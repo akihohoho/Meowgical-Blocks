@@ -19,7 +19,7 @@ public static class AudioClipsAssign
         Set(so, "click", A + "SFX/UI/ui_click_01.ogg");
         Set(so, "tap", A + "SFX/UI/ui_click_02.ogg");
         Set(so, "pick", A + "SFX/Block/block_pick_01.ogg");
-        so.FindProperty("blocked").objectReferenceValue = null; // tạm tắt tiếng đụng tường, file để sẵn: SFX/Block/block_blocked_01
+        Set(so, "blocked", A + "SFX/Block/block_blocked_01.ogg");   // Khối đụng tường / đụng khối khác
         Set(so, "eat", A + "SFX/Block/block_eat_01.ogg");
         Set(so, "tick", A + "SFX/Timer/timer_tick_01.ogg");
         Set(so, "win", A + "SFX/Result/result_win_01.wav");
@@ -33,6 +33,41 @@ public static class AudioClipsAssign
         arr.arraySize = moves.Length;
         for (int i = 0; i < moves.Length; i++)
             arr.GetArrayElementAtIndex(i).objectReferenceValue = Load(moves[i]);
+
+        // Bảng tiếng sự kiện: (loại, file, âm lượng)
+        var events = new (SfxType type, string path, float volume)[]
+        {
+            (SfxType.IceCrack, "SFX/Mechanic/mechanic_icebreak_01.ogg", 0.35f),
+            (SfxType.IceBreak, "SFX/Mechanic/mechanic_icebreak_01.ogg", 0.9f),
+            (SfxType.LockTick, "SFX/Economy/reward_star_01.ogg", 0.6f),
+            (SfxType.Unlock, "SFX/Mechanic/mechanic_unlock_01.ogg", 0.9f),
+            (SfxType.KeyCollect, "SFX/Economy/reward_unlock_01.ogg", 0.7f),
+            (SfxType.LayerPeel, "SFX/Block/block_eat_01.ogg", 0.7f),
+            (SfxType.BoosterHourglass, "SFX/Booster/booster_hourglass_01.ogg", 0.9f),
+            (SfxType.BoosterMagnet, "SFX/Booster/booster_magnet_01.ogg", 0.9f),
+            (SfxType.BoosterWand, "SFX/Booster/booster_wand_01.ogg", 0.9f),
+            (SfxType.BoosterShuffle, "SFX/UI/ui_whoosh_01.ogg", 0.9f),
+            (SfxType.BoosterSelect, "SFX/Booster/magic_spellready_01.ogg", 0.7f),
+            (SfxType.BoosterDeny, "SFX/Booster/magic_fizzle_01.ogg", 0.6f),
+            (SfxType.Buy, "SFX/Economy/shop_buy_01.wav", 0.8f),
+            (SfxType.NewBooster, "SFX/Economy/reward_unlock_02.ogg", 0.9f),
+            (SfxType.Popup, "SFX/UI/ui_popup_01.ogg", 0.5f),
+            (SfxType.LockedTap, "SFX/UI/ui_cancel_01.ogg", 0.6f),
+            (SfxType.Click, "SFX/UI/ui_click_01.ogg", 1f),
+            (SfxType.Toggle, "SFX/UI/ui_toggle_01.ogg", 0.9f),
+            (SfxType.CoinArrive, "SFX/Economy/coin_get_01.ogg", 0.5f),
+            (SfxType.LifeLost, "SFX/UI/ui_cancel_02.ogg", 0.7f),
+            (SfxType.WrongDoor, "SFX/UI/ui_back_01.ogg", 0.6f),
+        };
+        SerializedProperty list = so.FindProperty("eventClips");
+        list.arraySize = events.Length;
+        for (int i = 0; i < events.Length; i++)
+        {
+            SerializedProperty e = list.GetArrayElementAtIndex(i);
+            e.FindPropertyRelative("type").enumValueIndex = (int)events[i].type;
+            e.FindPropertyRelative("clip").objectReferenceValue = Load(A + events[i].path);
+            e.FindPropertyRelative("volume").floatValue = events[i].volume;
+        }
 
         so.ApplyModifiedProperties();
         EditorSceneManager.MarkSceneDirty(am.gameObject.scene);

@@ -31,39 +31,151 @@ Muốn chỉnh độ mạnh, tốc độ: sửa trực tiếp các ô trong Insp
 - **Nhấc block** (`BlockInstance.SetLifted`, gọi từ `DragController`): nhấn vào block thì phình lên 1.08, thả ra thì về 1. Khi block vào cửa thì gọi `CancelLift()` để dừng tween, cho `BlockEaterEffects` thu nhỏ tiếp từ kích thước hiện tại (tránh hai hiệu ứng cùng đổi scale).
 - **Đồng hồ sắp hết giờ** (`GameUI.ShowTime`): còn ít hơn `warningTime` (10 giây) thì chữ đổi sang `warningColor` (đỏ) và đập mỗi giây. Độ phình = `warningPulse * k * k`, với `k = time % 1` là phần lẻ của giây: lớn nhất ngay khi vừa sang giây mới, rồi nhỏ dần.
 
-## 2. Âm thanh (`AudioManager.cs`, `GameManager.cs`)
+## 2. Âm thanh (cập nhật 09/12/2026)
 
-### Nhạc đổi theo trạng thái
-- `GameManager` phát thêm 2 event: `OnLevelStart` (trong `StartLevel`) và `OnLevelStop` (trong `StopLevel`, khi về Home giữa chừng).
-- `AudioManager` có 2 ô nhạc: `menuMusic` (School) và `gameMusic` (Start Room). Vào màn thì `PlayMusic(gameMusic)`, về menu thì `PlayMusic(menuMusic)`.
-- `PlayMusic` bỏ qua nếu bài đó đang phát, nên restart hay sang level mới không làm nhạc phát lại từ đầu.
-- `[FormerlySerializedAs("bgm")]`: đổi tên biến mà không mất file đã gán trong Inspector.
+### 2.1 Kiến trúc: Unity lo tiếng ngắn, FMOD lo nhạc
+```
+ Gameplay (không biết gì về âm thanh)          Âm thanh
+ ─────────────────────────────────────         ──────────────────────────────────────────
+ BlockInstance.OnLifted / OnMoved(pos)   ─┐
+ DragController.OnBlocked(pos)           ─┤
+ BlockEaterEffects.OnEnterDoor(pos)      ─┼──►  AudioManager ──► pool 8 AudioSource (Unity)
+ BlockEaterEffects.OnBlockEaten          ─┤          │         └─► FMOD event:/…/SFX/Meow
+ GameManager.OnTimeChanged / OnGameEnd   ─┤          │
+ Nút UI (On Click → PlayClick)           ─┤          │
+ Sfx.Play(SfxType, pos)  (mechanic,      ─┘          │
+   booster, mua bán: MechanicFeel,                    │
+   BoosterFeel, BoosterManager, DoorMechanic)         │
+                                                      │
+ GameManager.OnLevelStart / OnLevelStop  ─┐           │
+ GameManager.OnTimeChanged (giây còn lại)─┼──►  MusicFMOD ──► FMOD: event Menu / Game,
+ PauseController.OnPaused / OnResumed    ─┤                         parameter Tension,
+ GameManager.OnGameEnd                   ─┘                         snapshot Pause / Duck
+ GameSettings.OnChanged (Sound / Music)  ───►  cả hai
+```
+- **Vì sao tách đôi:** tiếng ngắn cần **logic theo thao tác** (vị trí block, chuỗi bước kéo, chạm vào đâu) nên viết bằng code Unity để tự điều khiển pan, pitch, giới hạn số tiếng. Nhạc cần **chuyển trạng thái mượt** (đổi bài, nhanh dần, đục khi Pause) nên dùng FMOD: parameter và snapshot làm việc này gọn hơn nhiều so với tự viết bằng coroutine.
+- **Event (Observer):** script gameplay chỉ phát event, âm thanh tự nghe. Thêm hay bỏ tiếng không phải sửa gameplay; thêm tiếng mới chỉ cần 1 event + 1 hàm trong AudioManager.
+- Unity và FMOD chạy song song: camera có cả **Audio Listener** (Unity) và **Studio Listener** (FMOD). Setup Wizard của FMOD **không** tắt Unity Audio.
 
-### Ducking (nhạc nhỏ lại khi thắng/thua)
-- Khi thắng hoặc thua: phát tiếng kết quả, đồng thời giảm âm lượng nhạc nền còn `duckVolume` (15%) trong `duckFade` giây, bằng coroutine `FadeMusic` dùng `Mathf.Lerp`.
-- Nhạc giữ nhỏ suốt lúc bảng Win/Lose hiện. Vào màn mới hoặc về menu thì `RestoreMusic()` trả âm lượng về ngay.
-- Mục đích: tiếng kết quả không bị nhạc át (kỹ thuật "ducking" trong âm thanh game).
+### 2.2 `AudioManager.cs`: tiếng hiệu ứng
+| Kỹ thuật | Cách làm | Ý nghĩa |
+|---|---|---|
+| **Pool AudioSource** | `Awake` tạo sẵn 8 AudioSource con, `Play()` lấy cái kế tiếp theo vòng | Mỗi tiếng có pan/pitch riêng, không tạo/huỷ object khi chơi; quá 8 tiếng thì cắt tiếng cũ nhất (có kiểm soát) |
+| **Pan theo vị trí** | `PanOf(pos)`: `Camera.WorldToViewportPoint(pos).x` (0..1) → `x*2−1` (−1..1), nhân `panAmount` 0.8 | Game 2D không có không gian 3D, nên dùng **stereo pan**: block bên trái nghe ở tai trái |
+| **Pitch theo chuỗi bước** | Mỗi ô đi được trong 1 lần kéo tăng 1 bậc trong `Scale {0,1,2,3,4}` nửa cung, `pitch = 2^(n/12)`; nhấc block mới thì về 0. Thêm lệch ngẫu nhiên ±2% | Kéo càng xa tiếng càng cao, người chơi "nghe" được độ dài nước đi; tối đa +4 nửa cung để không chói |
+| **Chống phát dồn** | `moveMinGap` 0.09 s giữa 2 tiếng đi; `blockedCooldown` 0.25 s | Kéo nhanh qua nhiều ô trong 1 frame không thành tiếng rè |
+| **3 tiếng chạm khác nhau** | Nút: `PlayClick` ở On Click. Block: `OnLifted` → pick. Nền: `LateUpdate` thấy có nhấn trong frame, **không** nhấc block và ô trên cùng dưới ngón tay **không** phải `Selectable` (raycast `EventSystem`) → tap | Mỗi lần chạm đúng 1 tiếng, không bao giờ 2 tiếng chồng nhau. Dùng `LateUpdate` vì lúc đó mọi `Update` (kể cả nhấc block) đã chạy xong |
+| **Ăn đúng lúc chạm cửa** | `BlockEaterEffects.Play()` phát `OnEnterDoor(pos)` ngay lúc block vào cửa → tiếng `eat` có pan. `OnBlockEaten` (cuối hiệu ứng 2 s) → mèo kêu | Trước đây tiếng ăn trễ 2 giây vì nghe event cuối hiệu ứng |
+| **Tích tắc 10 giây cuối** | `OnTimeChanged`: `sec = CeilToInt(time)`, chỉ phát khi `sec ≤ 10` và khác giây trước; vào màn mới đặt lại | Đúng 10 tiếng. Pause đặt `timeScale = 0` nên giờ đứng yên, tự hết tick |
+| **Thắng** | `Invoke(PlayWin, 0.35f)` | Chờ mèo kêu xong 1 nhịp rồi mới phát nhạc thắng, hai tiếng không lấp nhau |
+| **Tắt tiếng** | `Play()` và tiếng mèo kiểm tra `GameSettings.SoundOn` | Công tắc Sound trong Settings, lưu PlayerPrefs |
+| **Tạm tắt** | Ô `Blocked` để trống (code vẫn còn) | Tiếng đụng tường tạm bỏ vì nghe khó chịu |
 
-### Cân bằng âm lượng
-Đo độ to thực tế (RMS) của từng tiếng, rồi chỉnh hệ số khi phát để các hiệu ứng nằm trong khoảng 4 dB, nhạc thấp hơn hiệu ứng khoảng 8 dB:
-- `move` phát ở 0.6 (lặp nhiều nên nhỏ nhất), `pick` ở 0.8, `eat` ở 0.7.
-- Tiếng lặp lại nhiều thì nhỏ, tiếng kết quả (win, lose) thì to nhất.
+Âm lượng khi phát (đã cân theo RMS đo được): tap 0.5, move 0.35 (lặp nhiều nhất nên nhỏ nhất), eat 0.7, tick 0.7, pick 0.8, win/lose 1.0 (to nhất).
 
-### Tiếng thua (`lose_meow_poof.wav`)
-Ghép 3 tiếng thành một file:
+### 2.2b `Sfx.cs`: một cổng chung cho tiếng sự kiện (mechanic, booster, mua bán)
+- `enum SfxType` liệt kê mọi tiếng sự kiện; chỗ nào cần tiếng chỉ gọi `Sfx.Play(SfxType.IceBreak, viTri)`. `Sfx` phát event `OnPlay(type, pos)`, `AudioManager.HandleSfx` nghe rồi tra bảng `eventClips` (loại → file + âm lượng) và phát có pan theo vị trí.
+- `Sfx.PlayDelayed(type, pos, delay)` (DOTween `DelayedCall`): phát trễ để khớp hình, ví dụ chìa bay tới ổ khoá mới kêu.
+- Lợi ích: code hiệu ứng/gameplay không cần biết AudioManager; thêm tiếng mới = thêm 1 dòng enum + 1 dòng bảng clip. Đây là điểm "dễ mở rộng" của hệ thống.
+
+| SfxType | Gọi từ | File (âm lượng) |
+|---|---|---|
+| IceCrack / IceBreak | `MechanicFeel`, `DoorMechanic` | `SFX/Mechanic/mechanic_icebreak_01` (0.35 khi nứt, 0.9 khi vỡ hẳn) |
+| LockTick / Unlock | `MechanicFeel` (trễ theo lúc chìa bay tới) | `reward_star_01` (0.6) / `mechanic_unlock_01` (0.9) |
+| KeyCollect | `MechanicFeel` | `reward_unlock_01` (0.7) |
+| LayerPeel | `MechanicFeel` | `block_drop_01` (0.8) |
+| BoosterHourglass / Magnet / Wand | `BoosterFeel` | `booster_hourglass_01` / `booster_magnet_01` / `booster_wand_01` (0.9) |
+| BoosterShuffle | `BoosterManager` | `ui_whoosh_01` (0.9) |
+| BoosterSelect / BoosterDeny | `BoosterManager` / `BoosterFeel` | `magic_spellready_01` (0.7) / `magic_fizzle_01` (0.6) |
+| Buy / NewBooster | `BoosterManager` | `shop_buy_01` (0.8) / `reward_unlock_02` (0.9) |
+| Popup | `MiniPopup.Show` (popup giới thiệu mechanic, booster mới…) | `ui_popup_01` (0.5) |
+| LockedTap | `BlockMechanic.DenyTap` khi chạm khối đang khoá / đóng băng (khối nảy + rung, ổ khoá lắc) | `ui_cancel_01` (0.6) |
+
+| WrongDoor | `DragController.Update`: đẩy khối vào cửa sai màu giữ đủ 0.3 s, cùng lúc mèo lắc đầu (`DoorFeel.Wrong`) | `ui_back_01` (0.6), pan theo vị trí cửa |
+
+Ổ khoá chỉ kêu "tách" (LockTick) khi **số chìa của chính nó tăng**; khối khác thoát qua cửa thì ổ khoá đứng yên.
+
+Bảng file gán bằng `Tools > Meowgical > Assign Audio Clips` (ghi vào ô `eventClips` của AudioManager rồi lưu scene).
+
+### 2.3 `MusicFMOD.cs` + project FMOD `FMOD/MeowgicalBlocksSFX`
+| Thành phần FMOD | Thiết lập trong Studio | Code điều khiển |
+|---|---|---|
+| `event:/Music/Menu` | Nhạc School (Magic Box), loop region | `PlayMusic(menuMusic)` khi mở game và `OnLevelStop` |
+| `event:/Music/Game` | Nhạc Start Room, Async + Loop; parameter **Tension** (0..1, Local) tự động hoá **Pitch** của nhạc 0 → +2 nửa cung và hạ nhẹ âm lượng | `OnLevelStart` phát bài; `OnTimeChanged`: `Tension = 1 − Clamp01(timeLeft / 30)` → 30 giây cuối nhạc nhanh và cao dần |
+| `snapshot:/Pause` | Bus Music: Multiband EQ lowpass 22 kHz → **800 Hz**, −6 dB | `OnPaused` bật, `OnResumed` tắt (Resume/Restart/Home đều đi qua `ClosePopup`) |
+| `snapshot:/Duck` | Bus Music −16 dB | `OnGameEnd` bật, vào màn / về Home tắt |
+| `event:/Music/SFX/Meow` | **Multi Instrument** (Shuffle) các file mèo, **Random Pitch** ~1 nửa cung, **Cooldown** 0.5 s, **Max Instances** 2; đã cân volume từng tiếng theo RMS đo được (các file chênh nhau tới 22 dB) | `RuntimeManager.PlayOneShot(meow)` khi ăn xong |
+
+Chi tiết code:
+- `PlayMusic` bỏ qua nếu đang phát đúng bài (so `Guid`) → Restart không phát lại từ đầu.
+- `StopMusic`: `stop(ALLOWFADEOUT)` + `release()` + `clearHandle()` → không rò EventInstance khi đổi bài nhiều lần.
+- Snapshot cũng là EventInstance: `start()` để bật, `stop()` + `release()` để tắt. `HandleLevelStart/Stop` gỡ cả 2 snapshot cho chắc.
+- `Update`: event dừng hẳn (bài không có loop region) thì `start()` lại.
+- Công tắc Music: `music.setVolume(MusicOn ? 1 : 0)`, đổi ngay khi `GameSettings.OnChanged`.
+- FMOD không theo `Time.timeScale`, nên Pause không tự dừng nhạc → snapshot Pause là cách đúng.
+- Sửa trong FMOD Studio → **File → Build** → Unity **FMOD → Refresh Banks**. Bank nằm trong `Assets/StreamingAssets`.
+
+### 2.3b Cài đặt âm lượng (Settings ở Main menu)
+| Điều khiển | Lưu ở `GameSettings` | Áp vào đâu |
+|---|---|---|
+| Công tắc **Sound** + thanh trượt cùng hàng | `SoundOn`, `SfxVolume` (0..1) | `AudioManager.Play`: `volume × SfxVolume`; tiếng mèo FMOD: tạo instance rồi `setVolume(SfxVolume)` |
+| Công tắc **Music** + thanh trượt cùng hàng | `MusicOn`, `MusicVolume` | `MusicFMOD`: `music.setVolume(MusicGain)` với `MusicGain = MusicOn ? MusicVolume : 0` |
+| Thanh trượt **Volume** (tổng) | `MasterVolume` | `AudioListener.volume` (mọi tiếng Unity) + `RuntimeManager.GetBus("bus:/").setVolume` (master bus FMOD: nhạc, mèo) |
+
+- Thả tay khỏi thanh **SFX** thì phát 1 tiếng click mẫu ở mức vừa chọn (`EventTrigger` PointerUp), vì tiếng hiệu ứng không phát liên tục như nhạc nên phải có tiếng mẫu mới nghe được mức to nhỏ.
+- Kéo thanh trượt bắn `GameSettings.OnChanged` → áp **ngay** lên bài đang phát. Lúc kéo chỉ `PlayerPrefs.SetFloat` (bộ nhớ); đóng popup mới `PlayerPrefs.Save()` (ghi đĩa 1 lần, không ghi liên tục mỗi khung hình).
+- **Phân nhóm âm thanh:** nhạc đi qua bus `Music` của FMOD, tiếng hiệu ứng có hệ số `SfxVolume` riêng, âm lượng tổng nhân lên cả hai hệ (Unity listener + FMOD master bus).
+- Ảnh nền `Resources/Settings/SettingsVolume.png` = ảnh Figma chèn thêm 1 hàng kem 44px dưới Vibrate cho hàng Volume; thanh trượt dựng bằng UI `Slider` (rãnh kem viền nâu, phần đã kéo màu cam, núm tròn trắng) theo màu công tắc Figma.
+
+### 2.4 So sánh 2 cách làm biến thể tiếng (hay bị hỏi)
+| | Tiếng đi của block (Unity) | Tiếng mèo (FMOD) |
+|---|---|---|
+| Chọn ngẫu nhiên | `Random.Range` trên mảng clip (hiện dùng 1 clip) | Multi Instrument, Shuffle |
+| Lệch cao độ | Code: chuỗi bước + ±2% | Modulator Random Pitch |
+| Giới hạn | `moveMinGap` trong code | Cooldown, Max Instances |
+| Ưu điểm | Gắn với logic chơi (chuỗi bước, vị trí) | Người làm âm thanh tự chỉnh, không sửa code |
+
+### 2.5 Kịch bản demo (5 phút, đeo tai nghe)
+1. Mở game: nhạc menu. Chạm nền nghe **tap**, bấm nút nghe **click** (khác nhau, không chồng).
+2. Vào màn: nhạc đổi sang gameplay. Nhấc block nghe **pick**; kéo một mạch qua nhiều ô nghe **cao dần**.
+3. Kéo block ở mép trái rồi mép phải: tiếng lệch **tai trái / tai phải** (pan).
+4. Đưa block vào cửa: tiếng **ăn ngay lúc chạm**, ăn xong **mèo kêu** (mỗi lần một tiếng khác).
+5. Bấm **Pause**: nhạc đục và nhỏ (snapshot lowpass). Resume: trở lại.
+6. Chơi level `LevelTestLose` (5 giây) hoặc đợi tới 30 giây cuối: nhạc **nhanh dần**; 10 giây cuối có **tích tắc**; thua → nhạc lùi xuống (Duck), tiếng thua nổi lên.
+7. **Live Update:** để game chạy, FMOD Studio chọn **File → Connect to Game**, mở event Game: thanh **Tension** chạy theo đồng hồ của game; bấm Pause thấy snapshot Pause bật.
+8. Mở Settings ở Main menu: kéo thanh **Music** thấy nhạc nhỏ dần ngay; kéo **Volume** (tổng) cả nhạc lẫn tiếng đều nhỏ; tắt Sound / Music có tác dụng ngay; tắt mở lại game vẫn giữ.
+9. Level có băng / khoá / chìa / Layer: nghe băng nứt rồi vỡ, chìa bay tới ổ khoá thì "tách", đủ chìa thì khoá bật; dùng Hourglass / Magnet / Wand / Shuffle mỗi cái một tiếng, bấm booster không dùng được nghe tiếng "xì".
+
+### 2.6 Câu hỏi có thể gặp
+- *Sao không dùng 1 AudioSource + PlayOneShot?* PlayOneShot dùng chung pan/pitch của source; muốn mỗi tiếng có pan theo vị trí và pitch riêng thì cần nhiều source → pool.
+- *Sao pool mà không tạo AudioSource mới mỗi lần?* Tạo/huỷ liên tục sinh rác bộ nhớ (GC) và object trong Hierarchy; pool tạo 1 lần.
+- *Pan tính thế nào?* Vị trí thế giới → toạ độ viewport (0..1 theo bề ngang màn hình) → −1..1.
+- *Pitch theo chuỗi bước là gì?* Mỗi ô đi liên tiếp tăng 1 nửa cung, `pitch = 2^(nửa cung/12)` (công thức tần số âm nhạc: tăng 12 nửa cung = gấp đôi tần số).
+- *Parameter Tension đi từ đâu?* `GameManager.OnTimeChanged` → `MusicFMOD.HandleTime` → `setParameterByName("Tension", …)`; trong FMOD, Tension tự động hoá Pitch của nhạc.
+- *Snapshot khác chỉnh âm lượng bằng code thế nào?* Snapshot chỉnh nhiều thuộc tính cùng lúc (âm lượng + bộ lọc) trên cả bus, có fade, và người làm âm thanh chỉnh trong Studio không cần sửa code.
+- *Sao tiếng tích tắc tự dừng khi Pause?* Tick dựa vào số giây còn lại; Pause đặt `timeScale = 0` nên thời gian không giảm.
+- *Chống chồng tiếng thế nào?* `moveMinGap`, `blockedCooldown`, pool 8 source, Cooldown + Max Instances của FMOD, mỗi lần chạm chỉ 1 tiếng.
+
+### 2.7 Còn thiếu (09/12/2026)
+- Chạy `Tools > Meowgical > Assign Audio Clips` để bảng `eventClips` được gán và lưu vào scene (lúc 08:17 scene đã lưu chưa có bảng này, nên tiếng mechanic/booster chưa phát).
+- `SfxType.Popup` đã có file nhưng chưa chỗ nào gọi: thêm `Sfx.Play(SfxType.Popup)` trong `PopupPop.OnEnable` (hoặc chỉ cho PausePanel).
+
+### Tiếng thua (`lose_meow_poof.wav`, tự ghép)
 1. Tiếng phép "xì" (`fizzle`) ở đầu, cho cảm giác "phép thất bại".
 2. Tiếng "thua" kiểu hoạt hình (Mixkit, đi xuống Sol → Fa → Đô).
-3. Tiếng mèo được hạ khoảng 2.7 nửa cung để rơi đúng nốt Đô, cao hơn tiếng nền một quãng tám, nên hai tiếng hoà vào nhau.
+3. Tiếng mèo hạ khoảng 2.7 nửa cung để rơi đúng nốt Đô, cao hơn tiếng nền một quãng tám, nên hai tiếng hoà vào nhau.
 
 ## 3. Nguồn âm thanh và giấy phép
-| Nguồn | Dùng cho | Giấy phép |
-|---|---|---|
-| Magic Box (ognomo) | Nhạc menu, gameplay | Miễn phí, không cần ghi công |
-| Mixkit | move, win, lose | Mixkit Free License, không cần ghi công |
-| Softpop (khurdbeen) | click, pick, eat | CC0 |
-| Free Magic Spells SFX (Willosuna) | tiếng "xì" trong lose | Miễn phí, không cần ghi công |
+Thư mục `Audio` chia theo chức năng (`Music/Menu`, `Music/Gameplay`, `SFX/UI`, `SFX/Block`, `SFX/Result`, `SFX/Cat`, `SFX/Timer`, …). Bảng đầy đủ tên mới → tên gốc → nguồn → giấy phép: `Audio/CREDITS.md`; bản giấy phép gốc: `Audio/_Licenses/`.
 
-Mỗi thư mục âm thanh có file `License.txt` ghi link gốc.
+| File đang dùng | Nguồn | Giấy phép |
+|---|---|---|
+| `music_menu_01_school`, `music_game_01_startroom` | Magic Box (ognomo) | Miễn phí, không cần ghi công |
+| `ui_click_01`, `ui_click_02`, `block_pick_01`, `block_eat_01` | Softpop (Khurdbeen) | CC0 |
+| `block_move_01`, `result_win_01`, `cat_meow_04`, `cat_meow_05` | Mixkit | Mixkit Free License, không cần ghi công |
+| `timer_tick_01` | Interface Sounds (Kenney) | CC0 |
+| `cat_meow_01..03` | Pixabay | Pixabay Content License, không cần ghi công |
+| `result_lose_01_meowpoof` | Tự ghép (Willosuna Magic Spells + Mixkit + tiếng mèo) | Theo các nguồn gốc |
 
 ## Chỉnh theo Figma: mèo menu, board, block, cửa (02/12/2026)
 - **Mèo Mochi**: thay `04_MainMenu/png/008_Mochi_goi_sao.png` bằng ảnh xuất thẳng từ Figma (744x596, đúng tỉ lệ mèo/gối). Từ 08/12 đã bỏ SitBounce, chỉ còn 2 tai cử động (`EarTwitch`).
@@ -155,3 +267,15 @@ Luồng khi 1 khối vào cửa: `DragController` thấy khối vào cửa → `
 
 ### Thử nhanh (đang Play)
 `Tools > Meowgical > Debug Flow > 7 Level 7 + 5 boosters`, `8 Press Hourglass`, `9 Press Shuffle`, `10 Magnet first block`.
+
+---
+
+## Xu, Tim, xu bay, âm thanh Setting — 09/12/2026
+
+- **Tim** (`Core/Lives.cs`): tối đa 5. Thua / Restart giữa chừng / về Home giữa chừng => -1 tim. 20 phút hồi 1 tim (tính cả lúc tắt game). Hết tim: bấm Play hiện popup mua đầy tim 200 xu (`UI/LivesPopup.cs`).
+- **Ô xu / ô tim** (`UI/CounterDisplay.cs`): ảnh Figma có vẽ sẵn số => dùng bản `_blank.png` (đã xoá số), số thật là chữ TMP "Number". Nút "+": ô tim mở popup mua tim, ô xu báo "Shop coming soon".
+- **Xu bay** (`UI/CoinFly.cs`): thắng level thì xu chưa cộng ngay. Bấm Next / X2 / Home ở popup Win => xu bung ra từ nút rồi bay vào ô xu, mỗi đồng tới nơi cộng phần của nó (số tăng dần + ô nảy + tiếng xu). X2 = nhận gấp đôi.
+- **Âm thanh**: thêm `SfxType.Click / Toggle / CoinArrive / LifeLost`. Nút dựng bằng code (Settings, popup nhỏ, Profile) gọi `Sfx.Play(SfxType.Click)`; công tắc Settings gọi `SfxType.Toggle` (kêu trước khi đổi để tắt Sound vẫn nghe tiếng gạt).
+- Sửa lỗi: nút Home ở popup Thắng/Thua (gọi `HomeFromPause`) trước đây không làm gì vì popup Pause không mở.
+- Nối lại scene: `Tools > Meowgical > Setup Coins and Lives`, `Tools > Meowgical > Assign Audio Clips`.
+- Thử nhanh khi Play: `Debug Flow > 11 Force Win`, `12 Force Lose`, `13 Press Next`, `14 Coins and Lives`.

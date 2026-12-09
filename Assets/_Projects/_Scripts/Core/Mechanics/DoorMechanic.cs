@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -13,8 +12,9 @@ public class DoorMechanic : MonoBehaviour
 
     private GameObject iceBadge;
     private TextMeshPro iceText;
-    private readonly List<SpriteRenderer> doorParts = new List<SpriteRenderer>();   // Các hình của cửa (để tô màu băng)
-    private readonly List<Color> originalColors = new List<Color>();
+    private SpriteRenderer bar;
+    private Sprite regularSprite, frozenSprite;
+    private float cellPitch;
 
     public bool IsMagic => isMagic;
     public bool IsFrozen => iceLeft > 0;
@@ -28,7 +28,8 @@ public class DoorMechanic : MonoBehaviour
 
         // Tâm cửa = vị trí hình thanh cửa (con đầu tiên do DoorInstance tạo)
         Vector3 center = transform.childCount > 0 ? transform.GetChild(0).localPosition : Vector3.zero;
-        SpriteRenderer bar = GetComponentInChildren<SpriteRenderer>();
+        bar = GetComponentInChildren<SpriteRenderer>();
+        cellPitch = cellSize;
         int order = bar != null ? bar.sortingOrder : 0;
         float badgeSize = cellSize * 0.45f;
 
@@ -38,15 +39,20 @@ public class DoorMechanic : MonoBehaviour
             HideChild("EyeA");
             HideChild("EyeB");
             MechanicVisual.AddSprite(transform, "Mech_Magic", BlockSkin.Get("Mech_Magic"), center, badgeSize, order + 3);
+            // Kim tuyến lấp lánh dọc thanh cửa
+            DoorInstance door = GetComponent<DoorInstance>();
+            bool horizontal = door.Direction == Direction.Up || door.Direction == Direction.Down;
+            gameObject.AddComponent<MagicGlitter>().InitDoor(center, cellSize, door.Cell.Count, horizontal, order + 1);
         }
 
         // Ice: nhớ màu gốc các phần của cửa để tô màu băng / trả lại màu khi tan
         if (startIce > 0)
         {
-            foreach (SpriteRenderer sr in GetComponentsInChildren<SpriteRenderer>())
+            if (bar != null && bar.sprite != null)
             {
-                doorParts.Add(sr);
-                originalColors.Add(sr.color);
+                regularSprite = bar.sprite;
+                DoorInstance door = GetComponent<DoorInstance>();
+                frozenSprite = DoorArt.GetFrozen(door.ColorType, Mathf.Max(1, door.Cell.Count), regularSprite);
             }
             iceBadge = MechanicVisual.AddSprite(transform, "Mech_IceBadge", MechanicVisual.Circle, center, badgeSize, order + 4).gameObject;
             iceText = MechanicVisual.AddNumber(transform, "Mech_IceText", center, badgeSize * 0.6f, MechanicVisual.IceTextColor, order + 5);
@@ -57,7 +63,15 @@ public class DoorMechanic : MonoBehaviour
     // MechanicManager gọi mỗi khi có khối thoát
     public void Refresh(int exitCount)
     {
+        int oldIce = iceLeft;
         iceLeft = Mathf.Max(0, startIce - exitCount);
+        // [HIỆU ỨNG] Băng cửa giảm: mảnh băng văng ra, số nảy lên
+        if (iceLeft < oldIce && iceText != null)
+        {
+            if (iceLeft == 0) BreakIce();
+            else MechanicFeel.IceTick(iceText.transform, iceText.transform.position, cellPitch,
+                bar != null ? bar.sortingOrder : 0, bar != null ? bar.sortingLayerID : 0);
+        }
         UpdateVisuals();
     }
 
@@ -65,20 +79,23 @@ public class DoorMechanic : MonoBehaviour
     public bool RemoveIce()
     {
         bool changed = IsFrozen;
+        if (changed) BreakIce();
         startIce = 0;
         iceLeft = 0;
         UpdateVisuals();
         return changed;
     }
 
+    private void BreakIce()
+    {
+        MechanicFeel.IceBreak(iceText != null ? iceText.transform.position : transform.position, cellPitch,
+            bar != null ? bar.sortingOrder : 0, bar != null ? bar.sortingLayerID : 0);
+    }
+
     private void UpdateVisuals()
     {
         bool frozen = IsFrozen;
-        for (int i = 0; i < doorParts.Count; i++)
-        {
-            // Đóng băng: pha màu cửa với màu băng cho nhạt và xanh đi
-            doorParts[i].color = frozen ? Color.Lerp(originalColors[i], MechanicVisual.IceColor, 0.7f) : originalColors[i];
-        }
+        if (bar != null && frozenSprite != null) bar.sprite = frozen ? frozenSprite : regularSprite;
         if (iceBadge != null) iceBadge.SetActive(frozen);
         if (iceText != null)
         {
@@ -90,6 +107,7 @@ public class DoorMechanic : MonoBehaviour
     private void HideChild(string name)
     {
         Transform child = transform.Find(name);
+        if (child == null) child = transform.Find("Cat/" + name);   // Mắt nằm trong object "Cat" của cửa
         if (child != null) child.gameObject.SetActive(false);
     }
 }

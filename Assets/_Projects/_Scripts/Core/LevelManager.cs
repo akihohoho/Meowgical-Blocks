@@ -17,6 +17,9 @@ public class LevelManager : MonoBehaviour
     private int currentIndex = 0;
     private const string SavedLevelKey = "SavedLevelIndex"; 
     public int CurrentLevelNumber => currentIndex + 1;
+    public LevelDifficulty CurrentDifficulty => currentIndex < Levels.Count
+        ? Levels[currentIndex].Difficulty
+        : LevelDifficulty.Easy;
     // Số level sẽ chơi khi bấm Play (hiện trên nút ở Main menu)
     public int SavedLevelNumber
     {
@@ -110,24 +113,7 @@ public class LevelManager : MonoBehaviour
 
         levels = loaded;
 
-        // Tính sẵn khung board của mọi level trên luồng phụ, lúc người chơi còn ở menu => bấm vào level không bị khựng
-        var shapes = new List<HashSet<Vector2Int>>();
-        foreach (LevelData lv in loaded) shapes.Add(ValidCells(lv.BoardData));
-        BoardFrameBuilder.Prewarm(shapes);
         Debug.Log($"[LevelManager] Đã nạp {loaded.Count} level từ JSON: " + string.Join(", ", loaded.ConvertAll(l => l.name + " (#" + l.LevelNumber + ")")));
-    }
-
-    // Các ô chơi được của 1 bàn (giống GridManager.Initialize)
-    private static HashSet<Vector2Int> ValidCells(BoardDataSO board)
-    {
-        var cells = new HashSet<Vector2Int>();
-        for (int x = 0; x < board.BoardSize.x; x++)
-            for (int y = 0; y < board.BoardSize.y; y++)
-            {
-                var c = new Vector2Int(x, y);
-                if (board.UnValidCells == null || !board.UnValidCells.Contains(c)) cells.Add(c);
-            }
-        return cells;
     }
 
     public void LoadLevel(LevelData levelData)
@@ -138,11 +124,22 @@ public class LevelManager : MonoBehaviour
         boardSpawn.SpawnBoard(levelData, boardContainer);
         blockSpawn.SpawnBlock(levelData, blockContainer);
         doorSpawn.SpawnDoor(levelData, doorContainer);
-        if (cameraFitter != null) cameraFitter.Fit();
+        if (cameraFitter != null)
+            cameraFitter.Fit(Level1Tutorial.NeedsIntro(CurrentLevelNumber) ? BoardTutorialHint.Clearance : 0f);
+        LevelIntro.Play(boardContainer, blockContainer, doorContainer);   // [HIỆU ỨNG] bàn hiện, block rơi, cửa bật
 
         _gameManager.StartLevel(levelData);
     }
     
+    // Thắng level: lưu luôn level kế tiếp. Nhờ vậy bấm X về Main menu rồi Play sẽ vào level mới,
+    // không chơi lại level vừa thắng. (Hết level thì giữ nguyên level cuối)
+    public void MarkLevelCompleted()
+    {
+        int next = Mathf.Min(currentIndex + 1, Levels.Count - 1);
+        PlayerPrefs.SetInt(SavedLevelKey, next);
+        PlayerPrefs.Save();
+    }
+
     public void NextLevel()
     {
         LoadLevelByIndex(currentIndex + 1);

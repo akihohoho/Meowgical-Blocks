@@ -25,6 +25,8 @@ public class BoardCameraFitter : MonoBehaviour
     private Camera cam;
     private float baseSize;
     private Vector3 basePos;
+    private Bounds fittedBounds;
+    private bool hasFittedBounds;
 
     private void Awake()
     {
@@ -33,22 +35,25 @@ public class BoardCameraFitter : MonoBehaviour
         basePos = transform.position;
     }
 
-    public void Fit()
+    public void Fit(float tutorialClearance = 0f)
     {
-        FitNow();
+        // Capture the board before LevelIntro scales the tiles and doors.
+        hasFittedBounds = TryGetBounds(out fittedBounds);
+        FitNow(tutorialClearance);
         // UI vừa bật có thể chưa dàn trang xong, canh lại thêm 1 lần ở frame sau cho chắc
-        if (isActiveAndEnabled) StartCoroutine(FitNextFrame());
+        if (isActiveAndEnabled) StartCoroutine(FitNextFrame(tutorialClearance));
     }
 
-    private IEnumerator FitNextFrame()
+    private IEnumerator FitNextFrame(float tutorialClearance)
     {
         yield return null;
-        FitNow();
+        FitNow(tutorialClearance);
     }
 
-    private void FitNow()
+    private void FitNow(float tutorialClearance)
     {
-        if (!TryGetBounds(out Bounds bounds)) return;
+        if (!hasFittedBounds) return;
+        Bounds bounds = fittedBounds;
 
         float w = Screen.width, h = Screen.height;
         float top = topLimit != null ? ScreenEdge(topLimit, false) : h;
@@ -63,13 +68,38 @@ public class BoardCameraFitter : MonoBehaviour
         float needH = bounds.size.y * h / (2f * (top - bottom));
         float need = Mathf.Max(needW, needH);
         float size = zoomInSmallBoards ? need : Mathf.Max(baseSize, need);
+        float centerY = (top + bottom) * 0.5f;
+        if (tutorialClearance > 0f && topLimit != null && topLimit.GetComponentInParent<Canvas>() is Canvas ui)
+        {
+            float clearance = Mathf.Min(tutorialClearance * ui.rootCanvas.scaleFactor, (top - bottom) * 0.25f);
+            float spare = top - bottom - bounds.size.y * h / (2f * size);
+            if (spare < clearance)
+            {
+                float reservedBottom = bottom + clearance;
+                float tutorialSize = bounds.size.y * h / (2f * (top - reservedBottom));
+                size = Mathf.Max(size, tutorialSize);
+                centerY = (top + reservedBottom) * 0.5f;
+            }
+            else
+            {
+                centerY += Mathf.Max(0, clearance - spare * 0.5f);
+            }
+        }
         cam.orthographicSize = size;
 
         // Dời camera để tâm board rơi đúng tâm vùng trống
         float unitPerPixel = 2f * size / h;
-        Vector2 areaCenter = new Vector2((left + right) * 0.5f, (top + bottom) * 0.5f);
+        Vector2 areaCenter = new Vector2((left + right) * 0.5f, centerY);
         Vector2 offset = (areaCenter - new Vector2(w, h) * 0.5f) * unitPerPixel;
         transform.position = new Vector3(bounds.center.x - offset.x, bounds.center.y - offset.y, basePos.z);
+    }
+
+    public bool TryGetBoardBottom(out Vector2 screenPoint)
+    {
+        screenPoint = default;
+        if (!hasFittedBounds) return false;
+        screenPoint = cam.WorldToScreenPoint(new Vector3(fittedBounds.center.x, fittedBounds.min.y, fittedBounds.center.z));
+        return true;
     }
 
     // Gộp khung bao của mọi hình đang hiện trong các container

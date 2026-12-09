@@ -18,6 +18,12 @@ public class SitBounce : MonoBehaviour
     private RectTransform target;     // Phần được nhún
     private Vector3 baseScale;
     private Vector2 basePos;
+    private float hopStarted = float.NegativeInfinity;
+
+    public void Hop()
+    {
+        if (Time.unscaledTime - hopStarted >= 0.4f) hopStarted = Time.unscaledTime;
+    }
 
     private void Awake()
     {
@@ -33,6 +39,7 @@ public class SitBounce : MonoBehaviour
 
     private void OnDisable()
     {
+        hopStarted = float.NegativeInfinity;
         target.localScale = baseScale;
         target.anchoredPosition = basePos;
     }
@@ -43,9 +50,10 @@ public class SitBounce : MonoBehaviour
         float cycle = 1f / speed + pause;
         float t = Time.unscaledTime % cycle;
         float k = t < 1f / speed ? Mathf.Sin(t * speed * Mathf.PI * 2f) : 0f;
+        float hop = Mathf.Clamp01((Time.unscaledTime - hopStarted) / 0.4f);
 
         // k < 0: bẹp xuống, k > 0: giãn lên. Khi tách ảnh thì không bóp ngang, để chỗ nối 2 phần khớp nhau
-        float sy = 1f + squash * k;
+        float sy = 1f + squash * k + 0.085f * Mathf.Sin(hop * Mathf.PI);
         float sx = splitAt > 0f ? 1f : 1f - squash * 0.6f * k;
         target.localScale = new Vector3(baseScale.x * sx, baseScale.y * sy, baseScale.z);
 

@@ -46,6 +46,35 @@ public class UIParticleEmitter : MonoBehaviour
     private RectTransform area;
     private RectTransform container;
     private float spawnTimer;
+    private float rimCurve;
+
+    internal static void AddRimBubbles(RectTransform cauldron)
+    {
+        var obj = new GameObject("Cauldron Rim Bubbles", typeof(RectTransform));
+        obj.SetActive(false);
+        obj.layer = cauldron.gameObject.layer;
+        var rect = (RectTransform)obj.transform;
+        rect.SetParent(cauldron, false);
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+        var emitter = obj.AddComponent<UIParticleEmitter>();
+        emitter.shape = Shape.Bubble;
+        emitter.color = new Color32(156, 247, 198, 230);
+        emitter.emitPoint = new Vector2(0.5f, 0.60f);
+        emitter.emitSpread = new Vector2(0.38f, 0.018f);
+        emitter.rimCurve = 0.11f;
+        emitter.rate = 4.5f;
+        emitter.maxParticles = 12;
+        emitter.lifetime = new Vector2(0.38f, 0.82f);
+        emitter.velocityMin = new Vector2(-9f, 9f);
+        emitter.velocityMax = new Vector2(9f, 40f);
+        emitter.wobble = 1.5f;
+        emitter.size = new Vector2(9f, 18f);
+        emitter.spin = 0f;
+        emitter.twinkle = false;
+        obj.SetActive(true);
+    }
 
     private void Awake()
     {
@@ -118,6 +147,7 @@ public class UIParticleEmitter : MonoBehaviour
 
             float s = p.size;
             if (twinkle) s *= 0.6f + 0.4f * Mathf.Abs(Mathf.Sin(p.age * 8f + p.phase));
+            if (shape == Shape.Bubble) s *= Mathf.Lerp(0.65f, 1.2f, k);
             p.rect.sizeDelta = new Vector2(s, s);
             p.rect.localRotation = Quaternion.Euler(0f, 0f, p.phase * 57f + spin * p.age);
         }
@@ -131,6 +161,7 @@ public class UIParticleEmitter : MonoBehaviour
         // Vị trí phát tính theo khung của object (emitPoint 0..1), đổi sang toạ độ trong container
         Rect r = area.rect;
         Vector2 n = emitPoint + new Vector2(Random.Range(-emitSpread.x, emitSpread.x), Random.Range(-emitSpread.y, emitSpread.y));
+        n.y += rimCurve * Mathf.Pow((n.x - 0.5f) * 2f, 2f);
         Vector2 local = new Vector2(r.xMin + r.width * n.x, r.yMin + r.height * n.y);
 
         p.rect.anchorMin = p.rect.anchorMax = new Vector2(0.5f, 0.5f);
